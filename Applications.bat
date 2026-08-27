@@ -259,9 +259,9 @@ if /I %input% EQU 97DA set input=Alert-97DA&if exist Defraggler_A.lnk (start Def
 if /I %input% EQU 97DR set input=Alert-97DR&if exist Defraggler_R.lnk (start Defraggler_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 97DI set input=Alert-97DI&if exist Defraggler_I.exe (start Defraggler_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 97DO set input=Alert-97DO&if exist Defraggler_O.lnk (start Defraggler_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 98VA set input=Alert-98VA&if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 98VR set input=Alert-98VR&if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 98VI set input=Alert-98VI&if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 98VA set input=Alert-98VA&if exist ShieldApps_Anti_Malware_A.lnk (start ShieldApps_Anti_Malware_A.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 98VR set input=Alert-98VR&if exist ShieldApps_Anti_Malware_R.lnk (start ShieldApps_Anti_Malware_R.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 98VI set input=Alert-98VI&if exist ShieldApps_Anti_Malware_I.exe (start ShieldApps_Anti_Malware_I.exe&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 98VO cls&set input=Alert-98VO&goto startUninstallationInstructions
 if /I %input% EQU 98IA set input=Alert-98IA&if exist ShieldApps_ID_Theft_Prevention_A.lnk (start ShieldApps_ID_Theft_Prevention_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 98IR set input=Alert-98IR&if exist ShieldApps_ID_Theft_Prevention_R.lnk (start ShieldApps_ID_Theft_Prevention_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -1319,9 +1319,9 @@ if /I %input% EQU 7DA set input=Alert-97DA&if exist Defraggler_A.lnk (start Defr
 if /I %input% EQU 7DR set input=Alert-97DR&if exist Defraggler_R.lnk (start Defraggler_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 7DI set input=Alert-97DI&if exist Defraggler_I.exe (start Defraggler_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 7DO set input=Alert-97DO&if exist Defraggler_O.lnk (start Defraggler_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 8VA set input=Alert-98VA&if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 8VR set input=Alert-98VR&if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 8VI set input=Alert-98VI&if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8VA set input=Alert-98VA&if exist ShieldApps_Anti_Malware_A.lnk (start ShieldApps_Anti_Malware_A.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8VR set input=Alert-98VR&if exist ShieldApps_Anti_Malware_R.lnk (start ShieldApps_Anti_Malware_R.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8VI set input=Alert-98VI&if exist ShieldApps_Anti_Malware_I.exe (start ShieldApps_Anti_Malware_I.exe&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8VO cls&set input=Alert-98VO&goto startUninstallationInstructions
 if /I %input% EQU 8IA set input=Alert-98IA&if exist ShieldApps_ID_Theft_Prevention_A.lnk (start ShieldApps_ID_Theft_Prevention_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8IR set input=Alert-98IR&if exist ShieldApps_ID_Theft_Prevention_R.lnk (start ShieldApps_ID_Theft_Prevention_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -3252,9 +3252,9 @@ if /I %input% EQU I goto :eof
 if /I %input% EQU R goto :eof
 if /I %input% EQU U goto :eof
 if /I %input% EQU S goto :eof
-if /I %input% EQU VA set input=Alert-98VA&if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU VR set input=Alert-98VR&if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU VI set input=Alert-98VI&if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU VA set input=Alert-98VA&if exist ShieldApps_Anti_Malware_A.lnk (start ShieldApps_Anti_Malware_A.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU VR set input=Alert-98VR&if exist ShieldApps_Anti_Malware_R.lnk (start ShieldApps_Anti_Malware_R.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU VI set input=Alert-98VI&if exist ShieldApps_Anti_Malware_I.exe (start ShieldApps_Anti_Malware_I.exe&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU VO cls&set input=Alert-98VO&goto startUninstallationInstructions
 if /I %input% EQU IA set input=Alert-98IA&if exist ShieldApps_ID_Theft_Prevention_A.lnk (start ShieldApps_ID_Theft_Prevention_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU IR set input=Alert-98IR&if exist ShieldApps_ID_Theft_Prevention_R.lnk (start ShieldApps_ID_Theft_Prevention_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -3348,7 +3348,7 @@ cls&goto startShieldAppsAntivirusPromptDialerMode
 :menuShieldAppsAntivirusPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
 echo  Author/Developer: ShieldApps
-echo     Software Type: Premium Antivirus Software
+echo     Software Type: Premium Anti Malware/Antivirus Software; Anti Malware software is prioritized for businesses
 echo          Category: Trialware
 echo      License Type: Proprietary
 echo           Website: https://shieldapps.com/
@@ -3357,21 +3357,21 @@ echo         Publicity: Public
 echo            Status: Active
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: ShieldApps_Antivirus_R.lnk, ShieldApps_Antivirus_I.exe
+echo  Target Filenames: ShieldApps_{Anti_Malware/Antivirus}_R.lnk, ShieldApps_{Anti_Malware/Antivirus}_I.exe
 echo   Additional Info: Does not, itself, include the capability of notifying the user when a hacker terminates this program.
 echo                 +: Fortunately, with the help of PowerShell ^& Batch Script, there is a way to add the needed utility in.
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Would you like to run/install/uninstall ShieldApps Antivirus ("R/I/O")? Input zero ("0") to cancel.
+echo Would you like to run/install/uninstall ShieldApps Anti Malware/Antivirus ("R/I/O")? Input zero ("0") to cancel.
 echo.
 goto :eof
 :menuShieldAppsAntivirus
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=Alert-98VA&if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU R set input=Alert-98VR&if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU I set input=Alert-98VI&if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A set input=Alert-98VA&if exist ShieldApps_Anti_Malware_A.lnk (start ShieldApps_Anti_Malware_A.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Alert-98VR&if exist ShieldApps_Anti_Malware_R.lnk (start ShieldApps_Anti_Malware_R.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Alert-98VI&if exist ShieldApps_Anti_Malware_I.exe (start ShieldApps_Anti_Malware_I.exe&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O cls&set input=Alert-98VO&goto startUninstallationInstructions
 goto :eof
 :startShieldAppsIDtheftPreventionPrompt1
@@ -115614,9 +115614,9 @@ if /I %input% EQU alert-97DA set input=Alert-97DA&if exist Defraggler_A.lnk (sta
 if /I %input% EQU alert-97DR set input=Alert-97DR&if exist Defraggler_R.lnk (start Defraggler_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-97DI set input=Alert-97DI&if exist Defraggler_I.exe (start Defraggler_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-97DO set input=Alert-97DO&if exist Defraggler_O.lnk (start Defraggler_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-98VA set input=Alert-98VA&if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-98VR set input=Alert-98VR&if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-98VI set input=Alert-98VI&if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-98VA set input=Alert-98VA&if exist ShieldApps_Anti_Malware_A.lnk (start ShieldApps_Anti_Malware_A.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-98VR set input=Alert-98VR&if exist ShieldApps_Anti_Malware_R.lnk (start ShieldApps_Anti_Malware_R.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-98VI set input=Alert-98VI&if exist ShieldApps_Anti_Malware_I.exe (start ShieldApps_Anti_Malware_I.exe&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-98VO cls&set input=Alert-98VO&goto startUninstallationInstructions
 if /I %input% EQU alert-98IA set input=Alert-98IA&if exist ShieldApps_ID_Theft_Prevention_A.lnk (start ShieldApps_ID_Theft_Prevention_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-98IR set input=Alert-98IR&if exist ShieldApps_ID_Theft_Prevention_R.lnk (start ShieldApps_ID_Theft_Prevention_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -124416,9 +124416,9 @@ if /I %input% EQU ShieldApps-I cls&goto startShieldAppsIDtheftPreventionPromptDi
 if /I %input% EQU ShieldApps-R cls&goto startShieldAppsPCprivacyShieldPromptDialerMode
 if /I %input% EQU ShieldApps-U cls&goto startShieldAppsPCcleaningUtilityPromptDialerMode
 if /I %input% EQU ShieldApps-S cls&goto startShieldAppsCyberPrivacySuitePromptDialerMode
-if /I %input% EQU ShieldApps-VA set input=Alert-98VA&if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ShieldApps-VR set input=Alert-98VR&if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ShieldApps-VI set input=Alert-98VI&if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ShieldApps-VA set input=Alert-98VA&if exist ShieldApps_Anti_Malware_A.lnk (start ShieldApps_Anti_Malware_A.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ShieldApps-VR set input=Alert-98VR&if exist ShieldApps_Anti_Malware_R.lnk (start ShieldApps_Anti_Malware_R.lnk&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ShieldApps-VI set input=Alert-98VI&if exist ShieldApps_Anti_Malware_I.exe (start ShieldApps_Anti_Malware_I.exe&goto startPreExitPrompt) else if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ShieldApps-VO cls&set input=Alert-98VO&goto startUninstallationInstructions
 if /I %input% EQU ShieldApps-IA set input=Alert-98IA&if exist ShieldApps_ID_Theft_Prevention_A.lnk (start ShieldApps_ID_Theft_Prevention_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ShieldApps-IR set input=Alert-98IR&if exist ShieldApps_ID_Theft_Prevention_R.lnk (start ShieldApps_ID_Theft_Prevention_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -132018,9 +132018,9 @@ if /I %input% EQU ShieldApps-I cls&goto startShieldAppsIDtheftPreventionPromptDi
 if /I %input% EQU ShieldApps-R cls&goto startShieldAppsPCprivacyShieldPromptDialerMode
 if /I %input% EQU ShieldApps-U cls&goto startShieldAppsPCcleaningUtilityPromptDialerMode
 if /I %input% EQU ShieldApps-S cls&goto startShieldAppsCyberPrivacySuitePromptDialerMode
-if /I %input% EQU ShieldApps-VA set input=Alert-98VA&if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU ShieldApps-VR set input=Alert-98VR&if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU ShieldApps-VI set input=Alert-98VI&if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ShieldApps-VA set input=Alert-98VA&if exist ShieldApps_Anti_Malware_A.lnk (start ShieldApps_Anti_Malware_A.lnk&goto startPreExitAlphabetized1Prompt) else if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ShieldApps-VR set input=Alert-98VR&if exist ShieldApps_Anti_Malware_R.lnk (start ShieldApps_Anti_Malware_R.lnk&goto startPreExitAlphabetized1Prompt) else if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ShieldApps-VI set input=Alert-98VI&if exist ShieldApps_Anti_Malware_I.exe (start ShieldApps_Anti_Malware_I.exe&goto startPreExitAlphabetized1Prompt) else if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU ShieldApps-VO cls&set input=Alert-98VO&goto startUninstallationInstructions
 if /I %input% EQU ShieldApps-IA set input=Alert-98IA&if exist ShieldApps_ID_Theft_Prevention_A.lnk (start ShieldApps_ID_Theft_Prevention_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU ShieldApps-IR set input=Alert-98IR&if exist ShieldApps_ID_Theft_Prevention_R.lnk (start ShieldApps_ID_Theft_Prevention_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -136468,9 +136468,9 @@ if /I %input% EQU ShieldApps-I cls&goto startShieldAppsIDtheftPreventionPromptDi
 if /I %input% EQU ShieldApps-R cls&goto startShieldAppsPCprivacyShieldPromptDialerMode
 if /I %input% EQU ShieldApps-U cls&goto startShieldAppsPCcleaningUtilityPromptDialerMode
 if /I %input% EQU ShieldApps-S cls&goto startShieldAppsCyberPrivacySuitePromptDialerMode
-if /I %input% EQU ShieldApps-VA set input=Alert-98VA&if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU ShieldApps-VR set input=Alert-98VR&if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU ShieldApps-VI set input=Alert-98VI&if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ShieldApps-VA set input=Alert-98VA&if exist ShieldApps_Anti_Malware_A.lnk (start ShieldApps_Anti_Malware_A.lnk&goto startPreExitAlphabetized2Prompt) else if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ShieldApps-VR set input=Alert-98VR&if exist ShieldApps_Anti_Malware_R.lnk (start ShieldApps_Anti_Malware_R.lnk&goto startPreExitAlphabetized2Prompt) else if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ShieldApps-VI set input=Alert-98VI&if exist ShieldApps_Anti_Malware_I.exe (start ShieldApps_Anti_Malware_I.exe&goto startPreExitAlphabetized2Prompt) else if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU ShieldApps-VO cls&set input=Alert-98VO&goto startUninstallationInstructions
 if /I %input% EQU ShieldApps-IA set input=Alert-98IA&if exist ShieldApps_ID_Theft_Prevention_A.lnk (start ShieldApps_ID_Theft_Prevention_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU ShieldApps-IR set input=Alert-98IR&if exist ShieldApps_ID_Theft_Prevention_R.lnk (start ShieldApps_ID_Theft_Prevention_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -140918,9 +140918,9 @@ if /I %input% EQU ShieldApps-I cls&goto startShieldAppsIDtheftPreventionPromptDi
 if /I %input% EQU ShieldApps-R cls&goto startShieldAppsPCprivacyShieldPromptDialerMode
 if /I %input% EQU ShieldApps-U cls&goto startShieldAppsPCcleaningUtilityPromptDialerMode
 if /I %input% EQU ShieldApps-S cls&goto startShieldAppsCyberPrivacySuitePromptDialerMode
-if /I %input% EQU ShieldApps-VA set input=Alert-98VA&if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU ShieldApps-VR set input=Alert-98VR&if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU ShieldApps-VI set input=Alert-98VI&if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ShieldApps-VA set input=Alert-98VA&if exist ShieldApps_Anti_Malware_A.lnk (start ShieldApps_Anti_Malware_A.lnk&goto startPreExitAlphabetized3Prompt) else if exist ShieldApps_Antivirus_A.lnk (start ShieldApps_Antivirus_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ShieldApps-VR set input=Alert-98VR&if exist ShieldApps_Anti_Malware_R.lnk (start ShieldApps_Anti_Malware_R.lnk&goto startPreExitAlphabetized3Prompt) else if exist ShieldApps_Antivirus_R.lnk (start ShieldApps_Antivirus_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ShieldApps-VI set input=Alert-98VI&if exist ShieldApps_Anti_Malware_I.exe (start ShieldApps_Anti_Malware_I.exe&goto startPreExitAlphabetized3Prompt) else if exist ShieldApps_Antivirus_I.exe (start ShieldApps_Antivirus_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU ShieldApps-VO cls&set input=Alert-98VO&goto startUninstallationInstructions
 if /I %input% EQU ShieldApps-IA set input=Alert-98IA&if exist ShieldApps_ID_Theft_Prevention_A.lnk (start ShieldApps_ID_Theft_Prevention_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU ShieldApps-IR set input=Alert-98IR&if exist ShieldApps_ID_Theft_Prevention_R.lnk (start ShieldApps_ID_Theft_Prevention_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -157574,6 +157574,11 @@ if exist Defraggler_I.exe (
 ) else (
     echo "Defraggler_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist ShieldApps_Anti_Malware_I.exe (
+    echo "ShieldApps_Anti_Malware_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "ShieldApps_Anti_Malware_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist ShieldApps_Antivirus_I.exe (
     echo "ShieldApps_Antivirus_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -161892,7 +161897,7 @@ echo Opera Add-ons: "https://addons.opera.com/en/extensions"
 echo.
 echo.
 echo.
-echo More will follow....
+echo More will follow.....
 echo.
 powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
 goto :eof
@@ -162269,6 +162274,16 @@ if exist Defraggler_O.lnk (
     echo "Defraggler_O.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Defraggler_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist ShieldApps_Anti_Malware_A.lnk (
+    echo "ShieldApps_Anti_Malware_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "ShieldApps_Anti_Malware_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist ShieldApps_Anti_Malware_R.lnk (
+    echo "ShieldApps_Anti_Malware_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "ShieldApps_Anti_Malware_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist ShieldApps_Antivirus_A.lnk (
     echo "ShieldApps_Antivirus_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -172867,11 +172882,11 @@ goto :eof
 :: Size Section
 :Size
 echo.
-echo Lines used: 175,238
+echo Lines used: 175,259
 echo.
-echo Size on file: ~11.5 MiB (~11,761 KiB, or 12,043,936 bytes)
+echo Size on file: ~11.5 MiB (~11,765 KiB, or 12,047,658 bytes)
 echo.
-echo Size on Disk: ~11.5 MiB (~11,764 KiB, or 12,046,336 bytes)
+echo Size on Disk: ~11.5 MiB (~11,768 KiB, or 12,050,432 bytes)
 echo.
 goto :eof
 :: Tree Section
