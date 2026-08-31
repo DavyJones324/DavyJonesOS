@@ -1,3 +1,14 @@
+Patch 1.9.0.3
+
+* Added Avira Antivirus and AVG Antivirus to the AlertAlt menu alongside Avast Antivirus.
+* Added cross-support for ShieldApps Antivirus users by merging it with ShieldApps Anti Malware (same product but for businesses)
+* Added DNS Jumper, NetSetMan, YogaDNS, and Proxifier to the Network menu alongside Gobuster, Burp Suite, and Zed Attack Proxy.
+* Added a reference for downloading DriverPack components manually and a recreational reference to jinteki.net, the online website for
+  playing Android: Netrunner games.
+* Added a reference to Nyxt: the Hacker's Browser, which is currently under development for over two years.
+* Fixed a minor issue with the Forensic Toolkit prompts.
+* Fixed a minor issue with some missing info.
+
 Patch 1.9.0.2
 
 * Added MicroSIP and Brie Solo (formerly called X-Lite) to the Workspace menu alongside Zoom and Slack.

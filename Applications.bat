@@ -161,7 +161,7 @@ if /I %input% EQU 91 cls&goto startAuraPromptDeepSubDialerMode
 if /I %input% EQU 92 cls&goto startESETNOD32AVpromptDeepSubDialerMode
 if /I %input% EQU 93 cls&goto startMBSetupPromptDeepSubDialerMode
 if /I %input% EQU 94 cls&goto startBitdefenderPromptDeepSubDialerMode
-if /I %input% EQU 95 cls&goto startAvastAntivirusPromptDeepSubDialerMode
+if /I %input% EQU 95 cls&goto startAvastAviraAndAVGantivirusPromptDeepSubDialerMode
 if /I %input% EQU 96 cls&goto startEndpointDefensePromptDeepSubDialerMode
 if /I %input% EQU 97 cls&goto startCCleanerBundlePromptDeepSubDialerMode
 if /I %input% EQU 98 cls&goto startShieldAppsPromptDeepSubDialerMode
@@ -206,10 +206,9 @@ if /I %input% EQU 94A set input=Alert-94A&if exist Bitdefender_A.lnk (start Bitd
 if /I %input% EQU 94R set input=Alert-94R&if exist Bitdefender_R.lnk (start Bitdefender_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94I set input=Alert-94I&if exist Bitdefender_I.exe (start Bitdefender_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94O cls&set input=Alert-94O&goto startUninstallationInstructions
-if /I %input% EQU 95A set input=Alert-95A&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 95R set input=Alert-95R&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 95I set input=Alert-95I&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 95O cls&set input=Alert-95O&goto startUninstallationInstructions
+if /I %input% EQU 95A cls&goto startAvastAntivirusPromptDeepSubDialerMode
+if /I %input% EQU 95V cls&goto startAviraAntivirusPromptDeepSubDialerMode
+if /I %input% EQU 95G cls&goto startAVGantivirusPromptDeepSubDialerMode
 if /I %input% EQU 96C cls&goto startCrowdStrikePromptDeepSubDialerMode
 if /I %input% EQU 96S cls&goto startSentinelOnePromptDeepSubDialerMode
 if /I %input% EQU 96T cls&goto startThreatLockerPromptDeepSubDialerMode
@@ -227,6 +226,18 @@ if /I %input% EQU 99A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_
 if /I %input% EQU 99R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 99I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 99O cls&set input=Alert-99O&goto startUninstallationInstructions
+if /I %input% EQU 95AA set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 95AR set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 95AI set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 95AO cls&set input=Alert-95AO&goto startUninstallationInstructions
+if /I %input% EQU 95VA set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 95VR set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 95VI set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 95VO cls&set input=Alert-95VO&goto startUninstallationInstructions
+if /I %input% EQU 95GA set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 95GR set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 95GI set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 95GO set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 96CA set input=Alert-96CA&if exist CrowdStrike_A.lnk (start CrowdStrike_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 96CR set input=Alert-96CR&if exist CrowdStrike_R.lnk (start CrowdStrike_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 96CI set input=Alert-96CI&if exist CrowdStrike_I.exe (start CrowdStrike_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -1220,7 +1231,7 @@ echo        [38;2;102;255;102m╠════3) Malwarebytes Antivirus         
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠[0m
 echo        [38;2;51;255;51m╠═════4) Bitdefender Antivirus         ⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿[0m
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧[0m
-echo        [38;2;0;255;0m╠══════5) Avast Antivirus              ⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿[0m
+echo        [38;2;0;255;0m╠══════5) Avast/Avira/AVG Antivirus    ⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿[0m
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇[0m
 echo        [38;2;51;255;51m╠═══════6) Endpoint Defense Utilities  ⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉[0m
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉[0m
@@ -1245,7 +1256,7 @@ if /I %input% EQU 1 cls&goto startAuraPrompt
 if /I %input% EQU 2 cls&goto startESETNOD32AVprompt
 if /I %input% EQU 3 cls&goto startMBSetupPrompt
 if /I %input% EQU 4 cls&goto startBitdefenderPrompt
-if /I %input% EQU 5 cls&goto startAvastAntivirusPrompt
+if /I %input% EQU 5 cls&goto startAvastAviraAndAVGantivirusPrompt
 if /I %input% EQU 6 cls&goto startEndpointDefensePrompt
 if /I %input% EQU 7 cls&goto startCCleanerBundlePrompt
 if /I %input% EQU 8 cls&goto startShieldAppsPrompt
@@ -1266,10 +1277,9 @@ if /I %input% EQU 4A set input=Alert-94A&if exist Bitdefender_A.lnk (start Bitde
 if /I %input% EQU 4R set input=Alert-94R&if exist Bitdefender_R.lnk (start Bitdefender_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4I set input=Alert-94I&if exist Bitdefender_I.exe (start Bitdefender_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4O cls&set input=Alert-94O&goto startUninstallationInstructions
-if /I %input% EQU 5A set input=Alert-95A&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 5R set input=Alert-95R&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 5I set input=Alert-95I&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 5O cls&set input=Alert-95O&goto startUninstallationInstructions
+if /I %input% EQU 5A cls&goto startAvastAntivirusPromptSubDialerMode
+if /I %input% EQU 5V cls&goto startAviraAntivirusPromptSubDialerMode
+if /I %input% EQU 5G cls&goto startAVGantivirusPromptSubDialerMode
 if /I %input% EQU 6C cls&goto startCrowdStrikePromptSubDialerMode
 if /I %input% EQU 6S cls&goto startSentinelOnePromptSubDialerMode
 if /I %input% EQU 6T cls&goto startThreatLockerPromptSubDialerMode
@@ -1287,6 +1297,18 @@ if /I %input% EQU 9A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_D
 if /I %input% EQU 9R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 9I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 9O cls&set input=Alert-99O&goto startUninstallationInstructions
+if /I %input% EQU 5AA set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5AR set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5AI set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5AO cls&set input=Alert-95AO&goto startUninstallationInstructions
+if /I %input% EQU 5VA set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5VR set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5VI set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5VO cls&set input=Alert-95VO&goto startUninstallationInstructions
+if /I %input% EQU 5GA set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5GR set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5GI set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5GO set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6CA set input=Alert-96CA&if exist CrowdStrike_A.lnk (start CrowdStrike_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6CR set input=Alert-96CR&if exist CrowdStrike_R.lnk (start CrowdStrike_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6CI set input=Alert-96CI&if exist CrowdStrike_I.exe (start CrowdStrike_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -1606,7 +1628,128 @@ if /I %input% EQU R set input=Alert-94R&if exist Bitdefender_R.lnk (start Bitdef
 if /I %input% EQU I set input=Alert-94I&if exist Bitdefender_I.exe (start Bitdefender_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O cls&set input=Alert-94O&goto startUninstallationInstructions
 goto :eof
-:startAvastAntivirusPrompt
+:startAvastAviraAndAVGantivirusPrompt
+call :banner
+call :menuAvastAviraAndAVGantivirusPrompt
+call :menuAvastAviraAndAVGantivirus
+if /I %input% EQU 0 cls&goto startAlertAlt
+if /I %input% EQU A cls&goto startAvastAntivirusPrompt1
+if /I %input% EQU V cls&goto startAviraAntivirusPrompt1
+if /I %input% EQU G cls&goto startAVGantivirusPrompt1
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAvastAviraAndAVGantivirusPrompt
+:startAvastAviraAndAVGantivirusPromptDeepSubDialerMode
+call :banner
+call :menuAvastAviraAndAVGantivirusPrompt
+call :menuAvastAviraAndAVGantivirus
+if /I %input% EQU 0 cls&goto startAlert
+if /I %input% EQU A cls&goto startAvastAntivirusPrompt2
+if /I %input% EQU V cls&goto startAviraAntivirusPrompt2
+if /I %input% EQU G cls&goto startAVGantivirusPrompt2
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAvastAviraAndAVGantivirusPromptDeepSubDialerMode
+:startAvastAviraAndAVGantivirusPromptDialerMode
+call :banner
+call :menuAvastAviraAndAVGantivirusPrompt
+call :menuAvastAviraAndAVGantivirus
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU A cls&goto startAvastAntivirusPrompt3
+if /I %input% EQU V cls&goto startAviraAntivirusPrompt3
+if /I %input% EQU G cls&goto startAVGantivirusPrompt3
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAvastAviraAndAVGantivirusPromptDialerMode
+:menuAvastAviraAndAVGantivirusPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Depends
+echo     Software Type: Depends
+echo          Category: Depends
+echo      License Type: Proprietary
+echo           Website: Depends
+echo  Founded/Released: Depends
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Avast_R.lnk, Avast_I.exe, Avira_R.lnk, Avira_I.exe, AVG_R.lnk, AVG_I.exe, AVG_O.exe
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter for Avast/Avira/AVG Antivirus ("A/V/G"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuAvastAviraAndAVGantivirus
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A goto :eof
+if /I %input% EQU V goto :eof
+if /I %input% EQU G goto :eof
+if /I %input% EQU AA set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AR set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AI set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AO cls&set input=Alert-95AO&goto startUninstallationInstructions
+if /I %input% EQU VA set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU VR set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU VI set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU VO cls&set input=Alert-95VO&goto startUninstallationInstructions
+if /I %input% EQU GA set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GR set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GI set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GO set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startAvastAntivirusPrompt1
+call :banner
+call :menuAvastAntivirusPrompt
+call :menuAvastAntivirus
+if /I %input% EQU 0 cls&goto startAvastAviraAndAVGantivirusPrompt
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAvastAntivirusPrompt1
+:startAvastAntivirusPrompt2
+call :banner
+call :menuAvastAntivirusPrompt
+call :menuAvastAntivirus
+if /I %input% EQU 0 cls&goto startAvastAviraAndAVGantivirusPromptDeepSubDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAvastAntivirusPrompt2
+:startAvastAntivirusPrompt3
+call :banner
+call :menuAvastAntivirusPrompt
+call :menuAvastAntivirus
+if /I %input% EQU 0 cls&goto startAvastAviraAndAVGantivirusPromptDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAvastAntivirusPrompt3
+:startAvastAntivirusPromptSubDialerMode
 call :banner
 call :menuAvastAntivirusPrompt
 call :menuAvastAntivirus
@@ -1617,7 +1760,7 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startAvastAntivirusPrompt
+cls&goto startAvastAntivirusPromptSubDialerMode
 :startAvastAntivirusPromptDeepSubDialerMode
 call :banner
 call :menuAvastAntivirusPrompt
@@ -1659,17 +1802,219 @@ echo   Additional Info:
 echo                 +: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Would you like to run/install/uninstall Avast Premier Antivirus ("R/I/O")? Input zero ("0") to cancel.
+echo Would you like to run/install/uninstall Avast Antivirus ("R/I/O")? Input zero ("0") to cancel.
 echo.
 goto :eof
 :menuAvastAntivirus
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=Alert-95A&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU R set input=Alert-95R&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU I set input=Alert-95I&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU O cls&set input=Alert-95O&goto startUninstallationInstructions
+if /I %input% EQU A set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O cls&set input=Alert-95AO&goto startUninstallationInstructions
+goto :eof
+:startAviraAntivirusPrompt1
+call :banner
+call :menuAviraAntivirusPrompt
+call :menuAviraAntivirus
+if /I %input% EQU 0 cls&goto startAvastAviraAndAVGantivirusPrompt
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAviraAntivirusPrompt1
+:startAviraAntivirusPrompt2
+call :banner
+call :menuAviraAntivirusPrompt
+call :menuAviraAntivirus
+if /I %input% EQU 0 cls&goto startAvastAviraAndAVGantivirusPromptDeepSubDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAviraAntivirusPrompt2
+:startAviraAntivirusPrompt3
+call :banner
+call :menuAviraAntivirusPrompt
+call :menuAviraAntivirus
+if /I %input% EQU 0 cls&goto startAvastAviraAndAVGantivirusPromptDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAviraAntivirusPrompt3
+:startAviraAntivirusPromptSubDialerMode
+call :banner
+call :menuAviraAntivirusPrompt
+call :menuAviraAntivirus
+if /I %input% EQU 0 cls&goto startAlertAlt
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAviraAntivirusPromptSubDialerMode
+:startAviraAntivirusPromptDeepSubDialerMode
+call :banner
+call :menuAviraAntivirusPrompt
+call :menuAviraAntivirus
+if /I %input% EQU 0 cls&goto startAlert
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAviraAntivirusPromptDeepSubDialerMode
+:startAviraAntivirusPromptDialerMode
+call :banner
+call :menuAviraAntivirusPrompt
+call :menuAviraAntivirus
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAviraAntivirusPromptDialerMode
+:menuAviraAntivirusPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Avira Operations GmbH ^& Co. KG
+echo     Software Type: Cybersecurity Software Suite
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.avira.com/
+echo  Founded/Released: 1986
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Avira_R.lnk, Avira_I.exe
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall Avira Antivirus ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuAviraAntivirus
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O cls&set input=Alert-95VO&goto startUninstallationInstructions
+goto :eof
+:startAVGantivirusPrompt1
+call :banner
+call :menuAVGantivirusPrompt
+call :menuAVGantivirus
+if /I %input% EQU 0 cls&goto startAvastAviraAndAVGantivirusPrompt
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAVGantivirusPrompt1
+:startAVGantivirusPrompt2
+call :banner
+call :menuAVGantivirusPrompt
+call :menuAVGantivirus
+if /I %input% EQU 0 cls&goto startAvastAviraAndAVGantivirusPromptDeepSubDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAVGantivirusPrompt2
+:startAVGantivirusPrompt3
+call :banner
+call :menuAVGantivirusPrompt
+call :menuAVGantivirus
+if /I %input% EQU 0 cls&goto startAvastAviraAndAVGantivirusPromptDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAVGantivirusPrompt3
+:startAVGantivirusPromptSubDialerMode
+call :banner
+call :menuAVGantivirusPrompt
+call :menuAVGantivirus
+if /I %input% EQU 0 cls&goto startAlertAlt
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAVGantivirusPromptSubDialerMode
+:startAVGantivirusPromptDeepSubDialerMode
+call :banner
+call :menuAVGantivirusPrompt
+call :menuAVGantivirus
+if /I %input% EQU 0 cls&goto startAlert
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAVGantivirusPromptDeepSubDialerMode
+:startAVGantivirusPromptDialerMode
+call :banner
+call :menuAVGantivirusPrompt
+call :menuAVGantivirus
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAVGantivirusPromptDialerMode
+:menuAVGantivirusPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Gen Digital Inc./AVG Technologies
+echo     Software Type: Antivirus Software
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.avg.com/en-us/homepage
+echo  Founded/Released: 1992
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: AVG_R.lnk, AVG_I.exe, AVG_O.exe
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall AVG Antivirus ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuAVGantivirus
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startEndpointDefensePrompt
 call :banner
@@ -20349,7 +20694,7 @@ echo        [38;2;255;255;255m╔═0) Exit Network Menu                 ⠀⠀
 echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟[0m
 echo        [38;2;204;255;204m╠══1) GitHub Tools                     ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀[0m
 echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹[0m
-echo        [38;2;153;255;153m╠═══2) Gobuster/Burp Suite/ZAP         ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
+echo        [38;2;153;255;153m╠═══2) Gobuster/Burp Suite/ZAP/DNS     ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
 echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁[0m
 echo        [38;2;102;255;102m╠════3) WinUtil/Nmap/NC/WMT/Bloodhound ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇[0m
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠[0m
@@ -20375,7 +20720,7 @@ if /I %input% EQU + cls&goto startOmega
 if /I %input% EQU ++ cls&goto startWorkspace
 if /I %input% EQU +++ cls&goto startAlert
 if /I %input% EQU 1 cls&goto startGitToolsPrompt
-if /I %input% EQU 2 cls&goto startGobusterBurpAndZAPprompt
+if /I %input% EQU 2 cls&goto startGobusterBurpZAPandDNSprompt
 if /I %input% EQU 3 cls&goto startWinUtilNmapNetcatWMTandBloodHoundPrompt
 if /I %input% EQU 4 cls&goto startPuTTYtortoiseSVNandTURNtPrompt
 if /I %input% EQU 5 cls&goto startBitviseSecureCRTandXmingPrompt
@@ -20389,6 +20734,10 @@ if /I %input% EQU 1F cls&goto startGitBashPromptSubDialerMode
 if /I %input% EQU 2G cls&goto startGobusterPromptSubDialerMode
 if /I %input% EQU 2B cls&goto startBurpSuitePromptSubDialerMode
 if /I %input% EQU 2Z cls&goto startZAPpromptSubDialerMode
+if /I %input% EQU 2J cls&goto startDNSjumperPromptSubDialerMode
+if /I %input% EQU 2N cls&goto startNetSetManPromptSubDialerMode
+if /I %input% EQU 2Y cls&goto startYogaDNSpromptSubDialerMode
+if /I %input% EQU 2P cls&goto startProxifierPromptSubDialerMode
 if /I %input% EQU 3U cls&goto startWinUtilPromptSubDialerMode
 if /I %input% EQU 3N cls&goto startNmapPromptSubDialerMode
 if /I %input% EQU 3C cls&goto startNetcatPromptSubDialerMode
@@ -20433,15 +20782,29 @@ if /I %input% EQU 1BA set input=Network-1BA&if exist GitHub_Bash_A.lnk (start Gi
 if /I %input% EQU 1BR set input=Network-1BR&if exist GitHub_Bash_R.lnk (start GitHub_Bash_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1BI set input=Network-1BI&if exist GitHub_Bash_I.exe (start GitHub_Bash_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1BO set input=Network-1BO&if exist GitHub_Bash_O.lnk (start GitHub_Bash_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2GA set input=Network-2GA&if exist Gobuster_A.lnk (start Gobuster_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2GR set input=Network-2GR&if exist Gobuster_R.lnk (start Gobuster_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2BJ cls&goto startBurpSuitePortablePromptSubDialerMode
 if /I %input% EQU 2BC cls&goto startBurpSuiteCommunityPromptSubDialerMode
 if /I %input% EQU 2BP cls&goto startBurpSuiteProfessionalPromptSubDialerMode
-if /I %input% EQU 2GA set input=Network-2GA&if exist Gobuster_A.lnk (start Gobuster_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 2GR set input=Network-2GR&if exist Gobuster_R.lnk (start Gobuster_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2ZA set input=Network-2ZA&if exist ZAP_A.lnk (start ZAP_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2ZR set input=Network-2ZR&if exist ZAP_R.lnk (start ZAP_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2ZI set input=Network-2ZI&if exist ZAP_I.exe (start ZAP_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2ZO set input=Network-2ZO&if exist ZAP_O.lnk (start ZAP_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2JA set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2JR set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2NA set input=Network-2NA&if exist NetSetMan_A.lnk (start NetSetMan_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2NR set input=Network-2NR&if exist NetSetMan_R.lnk (start NetSetMan_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2NI set input=Network-2NI&if exist NetSetMan_I.exe (start NetSetMan_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2NO set input=Network-2NO&if exist NetSetMan_O.lnk (start NetSetMan_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2YA set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2YR set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2YI set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2YO set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2PA set input=Network-2PA&if exist Proxifier_A.lnk (start Proxifier_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2PR set input=Network-2PR&if exist Proxifier_R.lnk (start Proxifier_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2PI set input=Network-2PI&if exist Proxifier_I.exe (start Proxifier_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2PO set input=Network-2PO&if exist Proxifier_O.lnk (start Proxifier_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3UA set input=Network-3UA&if exist WinUtil_A.lnk (start WinUtil_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3UR set input=Network-3UR&if exist WinUtil_R.lnk (start WinUtil_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3NA set input=Network-3NA&if exist Zenmap_A.lnk (start Zenmap_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -20940,14 +21303,18 @@ if /I %input% EQU R set input=Network-1BR&if exist GitHub_Bash_R.lnk (start GitH
 if /I %input% EQU I set input=Network-1BI&if exist GitHub_Bash_I.exe (start GitHub_Bash_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O set input=Network-1BO&if exist GitHub_Bash_O.lnk (start GitHub_Bash_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
-:startGobusterBurpAndZAPprompt
+:startGobusterBurpZAPandDNSprompt
 call :banner
-call :menuGobusterBurpAndZAPprompt
-call :menuGobusterBurpAndZAP
+call :menuGobusterBurpZAPandDNSprompt
+call :menuGobusterBurpZAPandDNS
 if /I %input% EQU 0 cls&goto startNetwork
 if /I %input% EQU G cls&goto startGobusterPrompt1
 if /I %input% EQU B cls&goto startBurpSuitePrompt1
 if /I %input% EQU Z cls&goto startZAPprompt1
+if /I %input% EQU J cls&goto startDNSjumperPrompt1
+if /I %input% EQU N cls&goto startNetSetManPrompt1
+if /I %input% EQU Y cls&goto startYogaDNSprompt1
+if /I %input% EQU P cls&goto startProxifierPrompt1
 if /I %input% EQU BJ cls&goto startBurpSuitePortablePrompt1
 if /I %input% EQU BC cls&goto startBurpSuiteCommunityPrompt1
 if /I %input% EQU BP cls&goto startBurpSuiteProfessionalPrompt1
@@ -20957,15 +21324,19 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startGobusterBurpAndZAPprompt
-:startGobusterBurpAndZAPpromptDialerMode
+cls&goto startGobusterBurpZAPandDNSprompt
+:startGobusterBurpZAPandDNSpromptDialerMode
 call :banner
-call :menuGobusterBurpAndZAPprompt
-call :menuGobusterBurpAndZAP
+call :menuGobusterBurpZAPandDNSprompt
+call :menuGobusterBurpZAPandDNS
 if /I %input% EQU 0 cls&goto startStatusRedirectManager
 if /I %input% EQU G cls&goto startGobusterPrompt2
 if /I %input% EQU B cls&goto startBurpSuitePrompt2
 if /I %input% EQU Z cls&goto startZAPprompt2
+if /I %input% EQU J cls&goto startDNSjumperPrompt2
+if /I %input% EQU N cls&goto startNetSetManPrompt2
+if /I %input% EQU Y cls&goto startYogaDNSprompt2
+if /I %input% EQU P cls&goto startProxifierPrompt2
 if /I %input% EQU BJ cls&goto startBurpSuitePortablePrompt2
 if /I %input% EQU BC cls&goto startBurpSuiteCommunityPrompt2
 if /I %input% EQU BP cls&goto startBurpSuiteProfessionalPrompt2
@@ -20975,8 +21346,8 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startGobusterBurpAndZAPpromptDialerMode
-:menuGobusterBurpAndZAPprompt
+cls&goto startGobusterBurpZAPandDNSpromptDialerMode
+:menuGobusterBurpZAPandDNSprompt
 echo ------------------------------------------------------------------------------------------------------------------------
 echo  Author/Developer: Depends
 echo     Software Type: Depends
@@ -20993,16 +21364,20 @@ echo   Additional Info:
 echo                 +: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for Gobuster/Burp Suite/ZAP ("G/B/Z"). Input zero ("0") to cancel.
+echo Input the letter for Gobuster/Burp/ZAP/DNSJ/NetSetMan/YogaDNS/Proxifier ("G/B/Z/J/N/Y/P"). Input zero ("0") to cancel.
 echo.
 goto :eof
-:menuGobusterBurpAndZAP
+:menuGobusterBurpZAPandDNS
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU G goto :eof
 if /I %input% EQU B goto :eof
 if /I %input% EQU Z goto :eof
+if /I %input% EQU J goto :eof
+if /I %input% EQU N goto :eof
+if /I %input% EQU Y goto :eof
+if /I %input% EQU P goto :eof
 if /I %input% EQU BJ goto :eof
 if /I %input% EQU BC goto :eof
 if /I %input% EQU BP goto :eof
@@ -21012,6 +21387,20 @@ if /I %input% EQU ZA set input=Network-2ZA&if exist ZAP_A.lnk (start ZAP_A.lnk&g
 if /I %input% EQU ZR set input=Network-2ZR&if exist ZAP_R.lnk (start ZAP_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ZI set input=Network-2ZI&if exist ZAP_I.exe (start ZAP_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ZO set input=Network-2ZO&if exist ZAP_O.lnk (start ZAP_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU JA set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU JR set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU NA set input=Network-2NA&if exist NetSetMan_A.lnk (start NetSetMan_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU NR set input=Network-2NR&if exist NetSetMan_R.lnk (start NetSetMan_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU NI set input=Network-2NI&if exist NetSetMan_I.exe (start NetSetMan_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU NO set input=Network-2NO&if exist NetSetMan_O.lnk (start NetSetMan_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU YA set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU YR set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU YI set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU YO set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PA set input=Network-2PA&if exist Proxifier_A.lnk (start Proxifier_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PR set input=Network-2PR&if exist Proxifier_R.lnk (start Proxifier_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PI set input=Network-2PI&if exist Proxifier_I.exe (start Proxifier_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PO set input=Network-2PO&if exist Proxifier_O.lnk (start Proxifier_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU BJA set input=Network-2BJA&if exist Burp_Suite_Portable_A.lnk (start /min Burp_Suite_Portable_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU BJR set input=Network-2BJR&if exist Burp_Suite_Portable_R.lnk (start /min Burp_Suite_Portable_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU BCA set input=Network-2BCA&if exist Burp_Suite_Community_A.lnk (start Burp_Suite_Community_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -21027,7 +21416,7 @@ goto :eof
 call :banner
 call :menuGobusterPrompt
 call :menuGobuster
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPprompt
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSprompt
 if /I %input% EQU -+ cls&goto startNetwork
 if /I %input% EQU +- cls&goto startNetwork
 call :menuAuxiliaryCommands
@@ -21039,7 +21428,7 @@ cls&goto startGobusterPrompt1
 call :banner
 call :menuGobusterPrompt
 call :menuGobuster
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPpromptDialerMode
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSpromptDialerMode
 if /I %input% EQU -+ cls&goto startNetwork
 if /I %input% EQU +- cls&goto startNetwork
 call :menuAuxiliaryCommands
@@ -21102,7 +21491,7 @@ goto :eof
 call :banner
 call :menuBurpSuitePrompt
 call :menuBurpSuite
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPprompt
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSprompt
 if /I %input% EQU J cls&goto startBurpSuitePortablePromptA
 if /I %input% EQU C cls&goto startBurpSuiteCommunityPromptA
 if /I %input% EQU P cls&goto startBurpSuiteProfessionalPromptA
@@ -21117,7 +21506,7 @@ cls&goto startBurpSuitePrompt1
 call :banner
 call :menuBurpSuitePrompt
 call :menuBurpSuite
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPpromptDialerMode
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSpromptDialerMode
 if /I %input% EQU J cls&goto startBurpSuitePortablePromptB
 if /I %input% EQU C cls&goto startBurpSuiteCommunityPromptB
 if /I %input% EQU P cls&goto startBurpSuiteProfessionalPromptB
@@ -21248,7 +21637,7 @@ cls&goto startBurpSuitePortablePromptD
 call :banner
 call :menuBurpSuitePortablePrompt
 call :menuBurpSuitePortable
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPprompt
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSprompt
 if /I %input% EQU -+ cls&goto startNetwork
 if /I %input% EQU +- cls&goto startNetwork
 call :menuAuxiliaryCommands
@@ -21260,7 +21649,7 @@ cls&goto startBurpSuitePortablePrompt1
 call :banner
 call :menuBurpSuitePortablePrompt
 call :menuBurpSuitePortable
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPpromptDialerMode
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSpromptDialerMode
 if /I %input% EQU -+ cls&goto startNetwork
 if /I %input% EQU +- cls&goto startNetwork
 call :menuAuxiliaryCommands
@@ -21371,7 +21760,7 @@ cls&goto startBurpSuiteCommunityPromptD
 call :banner
 call :menuBurpSuiteCommunityPrompt
 call :menuBurpSuiteCommunity
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPprompt
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSprompt
 if /I %input% EQU -+ cls&goto startNetwork
 if /I %input% EQU +- cls&goto startNetwork
 call :menuAuxiliaryCommands
@@ -21383,7 +21772,7 @@ cls&goto startBurpSuiteCommunityPrompt1
 call :banner
 call :menuBurpSuiteCommunityPrompt
 call :menuBurpSuiteCommunity
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPpromptDialerMode
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSpromptDialerMode
 if /I %input% EQU -+ cls&goto startNetwork
 if /I %input% EQU +- cls&goto startNetwork
 call :menuAuxiliaryCommands
@@ -21496,7 +21885,7 @@ cls&goto startBurpSuiteProfessionalPromptD
 call :banner
 call :menuBurpSuiteProfessionalPrompt
 call :menuBurpSuiteProfessional
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPprompt
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSprompt
 if /I %input% EQU -+ cls&goto startNetwork
 if /I %input% EQU +- cls&goto startNetwork
 call :menuAuxiliaryCommands
@@ -21508,7 +21897,7 @@ cls&goto startBurpSuiteProfessionalPrompt1
 call :banner
 call :menuBurpSuiteProfessionalPrompt
 call :menuBurpSuiteProfessional
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPpromptDialerMode
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSpromptDialerMode
 if /I %input% EQU -+ cls&goto startNetwork
 if /I %input% EQU +- cls&goto startNetwork
 call :menuAuxiliaryCommands
@@ -21573,7 +21962,7 @@ goto :eof
 call :banner
 call :menuZAPprompt
 call :menuZAP
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPprompt
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSprompt
 if /I %input% EQU -+ cls&goto startNetwork
 if /I %input% EQU +- cls&goto startNetwork
 call :menuAuxiliaryCommands
@@ -21585,7 +21974,7 @@ cls&goto startZAPprompt1
 call :banner
 call :menuZAPprompt
 call :menuZAP
-if /I %input% EQU 0 cls&goto startGobusterBurpAndZAPpromptDialerMode
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSpromptDialerMode
 if /I %input% EQU -+ cls&goto startNetwork
 if /I %input% EQU +- cls&goto startNetwork
 call :menuAuxiliaryCommands
@@ -21645,6 +22034,312 @@ if /I %input% EQU A set input=Network-2ZA&if exist ZAP_A.lnk (start ZAP_A.lnk&go
 if /I %input% EQU R set input=Network-2ZR&if exist ZAP_R.lnk (start ZAP_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU I set input=Network-2ZI&if exist ZAP_I.exe (start ZAP_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O set input=Network-2ZO&if exist ZAP_O.lnk (start ZAP_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startDNSjumperPrompt1
+call :banner
+call :menuDNSjumperPrompt
+call :menuDNSjumper
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSprompt
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDNSjumperPrompt1
+:startDNSjumperPrompt2
+call :banner
+call :menuDNSjumperPrompt
+call :menuDNSjumper
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSpromptDialerMode
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDNSjumperPrompt2
+:startDNSjumperPromptSubDialerMode
+call :banner
+call :menuDNSjumperPrompt
+call :menuDNSjumper
+if /I %input% EQU 0 cls&goto startNetwork
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDNSjumperPromptSubDialerMode
+:startDNSjumperPromptDialerMode
+call :banner
+call :menuDNSjumperPrompt
+call :menuDNSjumper
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDNSjumperPromptDialerMode
+:menuDNSjumperPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Sordium.org
+echo     Software Type: Lightweight, DNS Server Settings Manager
+echo          Category: Freeware
+echo      License Type: Proprietary
+echo           Website: https://www.sordum.org/7952/dns-jumper-v2-3/
+echo  Founded/Released: 12/07/2009
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: DNS_Jumper_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run DNS Jumper ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuDNSjumper
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startNetSetManPrompt1
+call :banner
+call :menuNetSetManPrompt
+call :menuNetSetMan
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSprompt
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startNetSetManPrompt1
+:startNetSetManPrompt2
+call :banner
+call :menuNetSetManPrompt
+call :menuNetSetMan
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSpromptDialerMode
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startNetSetManPrompt2
+:startNetSetManPromptSubDialerMode
+call :banner
+call :menuNetSetManPrompt
+call :menuNetSetMan
+if /I %input% EQU 0 cls&goto startNetwork
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startNetSetManPromptSubDialerMode
+:startNetSetManPromptDialerMode
+call :banner
+call :menuNetSetManPrompt
+call :menuNetSetMan
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startNetSetManPromptDialerMode
+:menuNetSetManPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Ilja Herlein
+echo     Software Type: Network Settings Manager
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.netsetman.com/en/freeware
+echo  Founded/Released: 2005
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: NetSetMan_R.lnk, NetSetMan_I.exe, NetSetMan_O.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall NetSetMan ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuNetSetMan
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Network-2NA&if exist NetSetMan_A.lnk (start NetSetMan_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Network-2NR&if exist NetSetMan_R.lnk (start NetSetMan_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Network-2NI&if exist NetSetMan_I.exe (start NetSetMan_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=Network-2NO&if exist NetSetMan_O.lnk (start NetSetMan_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startYogaDNSprompt1
+call :banner
+call :menuYogaDNSprompt
+call :menuYogaDNS
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSprompt
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startYogaDNSprompt1
+:startYogaDNSprompt2
+call :banner
+call :menuYogaDNSprompt
+call :menuYogaDNS
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSpromptDialerMode
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startYogaDNSprompt2
+:startYogaDNSpromptSubDialerMode
+call :banner
+call :menuYogaDNSprompt
+call :menuYogaDNS
+if /I %input% EQU 0 cls&goto startNetwork
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startYogaDNSpromptSubDialerMode
+:startYogaDNSpromptDialerMode
+call :banner
+call :menuYogaDNSprompt
+call :menuYogaDNS
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startYogaDNSpromptDialerMode
+:menuYogaDNSprompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Initex Software
+echo     Software Type: Advanced, System-Level DNS Client
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://yogadns.com/
+echo  Founded/Released: 02/22/2019
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: YogaDNS_R.lnk, YogaDNS_I.exe, YogaDNS_O.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall YogaDNS ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuYogaDNS
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startProxifierPrompt1
+call :banner
+call :menuProxifierPrompt
+call :menuProxifier
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSprompt
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startProxifierPrompt1
+:startProxifierPrompt2
+call :banner
+call :menuProxifierPrompt
+call :menuProxifier
+if /I %input% EQU 0 cls&goto startGobusterBurpZAPandDNSpromptDialerMode
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startProxifierPrompt2
+:startProxifierPromptSubDialerMode
+call :banner
+call :menuProxifierPrompt
+call :menuProxifier
+if /I %input% EQU 0 cls&goto startNetwork
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startProxifierPromptSubDialerMode
+:startProxifierPromptDialerMode
+call :banner
+call :menuProxifierPrompt
+call :menuProxifier
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startProxifierPromptDialerMode
+:menuProxifierPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Initex Software
+echo     Software Type: Advanced Proxy Client Software
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.proxifier.com/
+echo  Founded/Released: 2004
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Proxifier_R.lnk, Proxifier_I.exe, Proxifier_O.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall Proxifier ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuProxifier
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Network-2PA&if exist Proxifier_A.lnk (start Proxifier_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Network-2PR&if exist Proxifier_R.lnk (start Proxifier_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Network-2PI&if exist Proxifier_I.exe (start Proxifier_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=Network-2PO&if exist Proxifier_O.lnk (start Proxifier_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startWinUtilNmapNetcatWMTandBloodHoundPrompt
 call :banner
@@ -61591,7 +62286,7 @@ cls&goto startSymetrixJupiterPromptDialerMode
 :menuSymetrixJupiterPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
 echo  Author/Developer: Symetrix
-echo     Software Type: 
+echo     Software Type: Turn-Key Digital Signal Processor Configuration Manager
 echo          Category: Freeware
 echo      License Type: Per-User Software License
 echo           Website: https://www.symetrix.co/software-downloads
@@ -65657,7 +66352,7 @@ if /I %input% EQU 5A set input=75A&if exist PowerArchiver_A.lnk (start PowerArch
 if /I %input% EQU 5R set input=75R&if exist PowerArchiver_R.lnk (start PowerArchiver_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5I set input=75I&if exist PowerArchiver_I.exe (start PowerArchiver_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5O set input=75O&if exist PowerArchiver_O.lnk (start PowerArchiver_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 6T cls&goto startForensicToolkitPromptSubDialerMode1
+if /I %input% EQU 6T cls&goto startForensicToolkitWithLanguagePromptSubDialerMode1
 if /I %input% EQU 6M cls&goto startMaltegoPromptSubDialerMode1
 if /I %input% EQU 6E cls&goto startEvidenceCenterPromptSubDialerMode1
 if /I %input% EQU 6A cls&goto startMagnetPromptSubDialerMode1
@@ -66473,7 +67168,7 @@ call :banner
 call :menuForensicsAnalysisSuitesPrompt
 call :menuForensicsAnalysisSuites
 if /I %input% EQU 0 cls&goto start7a
-if /I %input% EQU T cls&goto startForensicToolkitPrompt1
+if /I %input% EQU T cls&goto startForensicToolkitWithLanguagePrompt1
 if /I %input% EQU M cls&goto startMaltegoPrompt1
 if /I %input% EQU E cls&goto startEvidenceCenterPrompt1
 if /I %input% EQU A cls&goto startMagnetPrompt1
@@ -66494,7 +67189,7 @@ call :banner
 call :menuForensicsAnalysisSuitesPrompt
 call :menuForensicsAnalysisSuites
 if /I %input% EQU 0 cls&goto start7b
-if /I %input% EQU T cls&goto startForensicToolkitPrompt2
+if /I %input% EQU T cls&goto startForensicToolkitWithLanguagePrompt2
 if /I %input% EQU M cls&goto startMaltegoPrompt2
 if /I %input% EQU E cls&goto startEvidenceCenterPrompt2
 if /I %input% EQU A cls&goto startMagnetPrompt2
@@ -66515,7 +67210,7 @@ call :banner
 call :menuForensicsAnalysisSuitesPrompt
 call :menuForensicsAnalysisSuites
 if /I %input% EQU 0 cls&goto startMain
-if /I %input% EQU T cls&goto startForensicToolkitPrompt3
+if /I %input% EQU T cls&goto startForensicToolkitWithLanguagePrompt3
 if /I %input% EQU M cls&goto startMaltegoPrompt3
 if /I %input% EQU E cls&goto startEvidenceCenterPrompt3
 if /I %input% EQU A cls&goto startMagnetPrompt3
@@ -68168,7 +68863,7 @@ if /I %input% EQU 95A set input=75A&if exist PowerArchiver_A.lnk (start PowerArc
 if /I %input% EQU 95R set input=75R&if exist PowerArchiver_R.lnk (start PowerArchiver_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 95I set input=75I&if exist PowerArchiver_I.exe (start PowerArchiver_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 95O set input=75O&if exist PowerArchiver_O.lnk (start PowerArchiver_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 96T cls&goto startForensicToolkitPromptSubDialerMode2
+if /I %input% EQU 96T cls&goto startForensicToolkitWithLanguagePromptSubDialerMode2
 if /I %input% EQU 96M cls&goto startMaltegoPromptSubDialerMode2
 if /I %input% EQU 96E cls&goto startEvidenceCenterPromptSubDialerMode2
 if /I %input% EQU 96A cls&goto startMagnetPromptSubDialerMode2
@@ -113592,7 +114287,7 @@ if /I %input% EQU 75A set input=75A&if exist PowerArchiver_A.lnk (start PowerArc
 if /I %input% EQU 75R set input=75R&if exist PowerArchiver_R.lnk (start PowerArchiver_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 75I set input=75I&if exist PowerArchiver_I.exe (start PowerArchiver_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 75O set input=75O&if exist PowerArchiver_O.lnk (start PowerArchiver_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 76T cls&goto startForensicToolkitPromptDialerMode
+if /I %input% EQU 76T cls&goto startForensicToolkitWithLanguagePromptDialerMode
 if /I %input% EQU 76M cls&goto startMaltegoPromptDialerMode
 if /I %input% EQU 76E cls&goto startEvidenceCenterPromptDialerMode
 if /I %input% EQU 76A cls&goto startMagnetPromptDialerMode
@@ -115516,7 +116211,7 @@ if /I %input% EQU alert-91 cls&goto startAuraPromptDialerMode
 if /I %input% EQU alert-92 cls&goto startESETNOD32AVpromptDialerMode
 if /I %input% EQU alert-93 cls&goto startMBSetupPromptDialerMode
 if /I %input% EQU alert-94 cls&goto startBitdefenderPromptDialerMode
-if /I %input% EQU alert-95 cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU alert-95 cls&goto startAvastAviraAndAVGantivirusPromptDialerMode
 if /I %input% EQU alert-96 cls&goto startEndpointDefensePromptDialerMode
 if /I %input% EQU alert-97 cls&goto startCCleanerBundlePromptDialerMode
 if /I %input% EQU alert-98 cls&goto startShieldAppsPromptDialerMode
@@ -115561,10 +116256,9 @@ if /I %input% EQU alert-94A set input=Alert-94A&if exist Bitdefender_A.lnk (star
 if /I %input% EQU alert-94R set input=Alert-94R&if exist Bitdefender_R.lnk (start Bitdefender_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-94I set input=Alert-94I&if exist Bitdefender_I.exe (start Bitdefender_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-94O cls&set input=Alert-94O&goto startUninstallationInstructions
-if /I %input% EQU alert-95A set input=Alert-95A&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-95R set input=Alert-95R&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-95I set input=Alert-95I&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-95O cls&set input=Alert-95O&goto startUninstallationInstructions
+if /I %input% EQU alert-95A cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU alert-95V cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU alert-95G cls&goto startAVGantivirusPromptDialerMode
 if /I %input% EQU alert-96C cls&goto startCrowdStrikePromptDialerMode
 if /I %input% EQU alert-96S cls&goto startSentinelOnePromptDialerMode
 if /I %input% EQU alert-96T cls&goto startThreatLockerPromptDialerMode
@@ -115582,6 +116276,18 @@ if /I %input% EQU alert-99A set input=Alert-99A&if exist Disk_Drill_A.lnk (start
 if /I %input% EQU alert-99R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-99I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-99O cls&set input=Alert-99O&goto startUninstallationInstructions
+if /I %input% EQU alert-95AA set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-95AR set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-95AI set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-95AO cls&set input=Alert-95AO&goto startUninstallationInstructions
+if /I %input% EQU alert-95VA set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-95VR set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-95VI set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-95VO cls&set input=Alert-95VO&goto startUninstallationInstructions
+if /I %input% EQU alert-95GA set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-95GR set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-95GI set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-95GO set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-96CA set input=Alert-96CA&if exist CrowdStrike_A.lnk (start CrowdStrike_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-96CR set input=Alert-96CR&if exist CrowdStrike_R.lnk (start CrowdStrike_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-96CI set input=Alert-96CI&if exist CrowdStrike_I.exe (start CrowdStrike_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116199,7 +116905,7 @@ goto :eof
 if /I %input% EQU network cls&set input=Network&goto startNetwork
 if /I %input% EQU network- cls&set input=Network&goto startNetwork
 if /I %input% EQU network-1 cls&goto startGitToolsPromptDialerMode
-if /I %input% EQU network-2 cls&goto startGobusterBurpAndZAPpromptDialerMode
+if /I %input% EQU network-2 cls&goto startGobusterBurpZAPandDNSpromptDialerMode
 if /I %input% EQU network-3 cls&goto startWinUtilNmapNetcatWMTandBloodHoundPromptDialerMode
 if /I %input% EQU network-4 cls&goto startPuTTYtortoiseSVNandTURNtPromptDialerMode
 if /I %input% EQU network-5 cls&goto startBitviseSecureCRTandXmingPromptDialerMode
@@ -116213,6 +116919,10 @@ if /I %input% EQU network-1B cls&goto startGitBashPromptDialerMode
 if /I %input% EQU network-2G cls&goto startGobusterPromptDialerMode
 if /I %input% EQU network-2B cls&goto startBurpSuitePromptDialerMode
 if /I %input% EQU network-2Z cls&goto startZAPpromptDialerMode
+if /I %input% EQU network-2J cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU network-2N cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU network-2Y cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU network-2P cls&goto startProxifierPromptDialerMode
 if /I %input% EQU network-3U cls&goto startWinUtilPromptDialerMode
 if /I %input% EQU network-3N cls&goto startNmapPromptDialerMode
 if /I %input% EQU network-3C cls&goto startNetcatPromptDialerMode
@@ -116257,15 +116967,29 @@ if /I %input% EQU network-1BA set input=Network-1BA&if exist GitHub_Bash_A.lnk (
 if /I %input% EQU network-1BR set input=Network-1BR&if exist GitHub_Bash_R.lnk (start GitHub_Bash_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-1BI set input=Network-1BI&if exist GitHub_Bash_I.exe (start GitHub_Bash_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-1BO set input=Network-1BO&if exist GitHub_Bash_O.lnk (start GitHub_Bash_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2GA set input=Network-2GA&if exist Gobuster_A.lnk (start Gobuster_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2GR set input=Network-2GR&if exist Gobuster_R.lnk (start Gobuster_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-2BJ cls&goto startBurpSuitePortablePromptDialerMode
 if /I %input% EQU network-2BC cls&goto startBurpSuiteCommunityPromptDialerMode
 if /I %input% EQU network-2BP cls&goto startBurpSuiteProfessionalPromptDialerMode
-if /I %input% EQU network-2GA set input=Network-2GA&if exist Gobuster_A.lnk (start Gobuster_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU network-2GR set input=Network-2GR&if exist Gobuster_R.lnk (start Gobuster_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-2ZA set input=Network-2ZA&if exist ZAP_A.lnk (start ZAP_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-2ZR set input=Network-2ZR&if exist ZAP_R.lnk (start ZAP_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-2ZI set input=Network-2ZI&if exist ZAP_I.exe (start ZAP_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-2ZO set input=Network-2ZO&if exist ZAP_O.lnk (start ZAP_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2JA set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2JR set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2NA set input=Network-2NA&if exist NetSetMan_A.lnk (start NetSetMan_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2NR set input=Network-2NR&if exist NetSetMan_R.lnk (start NetSetMan_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2NI set input=Network-2NI&if exist NetSetMan_I.exe (start NetSetMan_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2NO set input=Network-2NO&if exist NetSetMan_O.lnk (start NetSetMan_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2YA set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2YR set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2YI set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2YO set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2PA set input=Network-2PA&if exist Proxifier_A.lnk (start Proxifier_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2PR set input=Network-2PR&if exist Proxifier_R.lnk (start Proxifier_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2PI set input=Network-2PI&if exist Proxifier_I.exe (start Proxifier_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-2PO set input=Network-2PO&if exist Proxifier_O.lnk (start Proxifier_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-3UA set input=Network-3UA&if exist WinUtil_A.lnk (start WinUtil_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-3UR set input=Network-3UR&if exist WinUtil_R.lnk (start WinUtil_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-3NA set input=Network-3NA&if exist Zenmap_A.lnk (start Zenmap_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -118591,10 +119315,28 @@ if /I %input% EQU AutoIt-RE set input=99796ARE&if exist SciTE_Lite_R.lnk (start 
 if /I %input% EQU AutoIt-RF set input=99796ARF&if exist AutoItHelp_R.lnk (start AutoItHelp_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Avast cls&goto startAvastAntivirusPromptDialerMode
 if /I %input% EQU Avast- cls&goto startAvastAntivirusPromptDialerMode
-if /I %input% EQU Avast-A set input=Alert-95A&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Avast-R set input=Alert-95R&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Avast-I set input=Alert-95I&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Avast-O cls&set input=Alert-95O&goto startUninstallationInstructions
+if /I %input% EQU Avast-A set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avast-R set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avast-I set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avast-O cls&set input=Alert-95AO&goto startUninstallationInstructions
+if /I %input% EQU Avast-Antivirus cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivirus- cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivirus-A set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avast-Antivirus-R set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avast-Antivirus-I set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avast-Antivirus-O cls&set input=Alert-95AO&goto startUninstallationInstructions
+if /I %input% EQU AVG cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG- cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-A set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AVG-R set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AVG-I set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AVG-O set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AVG-Antivirus cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivirus- cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivirus-A set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AVG-Antivirus-R set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AVG-Antivirus-I set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AVG-Antivirus-O set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Avid cls&goto startAvidProToolsPromptDialerMode
 if /I %input% EQU Avid- cls&goto startAvidProToolsPromptDialerMode
 if /I %input% EQU Avid-A set input=52VA&if exist Avid_Pro_Tools_A.lnk (start Avid_Pro_Tools_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -118607,6 +119349,18 @@ if /I %input% EQU Avid-Pro-Tools-A set input=52VA&if exist Avid_Pro_Tools_A.lnk 
 if /I %input% EQU Avid-Pro-Tools-R set input=52VR&if exist Avid_Pro_Tools_R.lnk (start Avid_Pro_Tools_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Avid-Pro-Tools-I set input=52VI&if exist Avid_Pro_Tools_I.lnk (start Avid_Pro_Tools_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Avid-Pro-Tools-O cls&set input=52VO&goto startUninstallationInstructions
+if /I %input% EQU Avira cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira- cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-A set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avira-R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avira-I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avira-O cls&set input=Alert-95VO&goto startUninstallationInstructions
+if /I %input% EQU Avira-Antivirus cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivirus- cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivirus-A set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avira-Antivirus-R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avira-Antivirus-I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Avira-Antivirus-O cls&set input=Alert-95VO&goto startUninstallationInstructions
 if /I %input% EQU Aware cls&goto startInstallAwarePromptDialerMode
 if /I %input% EQU Aware- cls&goto startInstallAwarePromptDialerMode
 if /I %input% EQU Aware-A set input=Installer-9A&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -119545,6 +120299,14 @@ if /I %input% EQU Ditto-A set input=99796DA&if exist Ditto_A.lnk (start Ditto_A.
 if /I %input% EQU Ditto-R set input=99796DR&if exist Ditto_R.lnk (start Ditto_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Ditto-I set input=99796DI&if exist Ditto_I.exe (start Ditto_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Ditto-O set input=99796DO&if exist Ditto_O.lnk (start Ditto_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNS-Jump cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jump- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jump-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNS-Jump-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNS-Jumper cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jumper- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jumper-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNS-Jumper-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU dnSpy cls&goto startdnSpyPromptDialerMode
 if /I %input% EQU dnSpy- cls&goto startdnSpyPromptDialerMode
 if /I %input% EQU dnSpy-1A set input=99711A&if exist dnSpy_x32_A.lnk (start dnSpy_x32_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -121599,6 +122361,14 @@ if /I %input% EQU JRiver-Media-Center-A set input=78A&if exist JRiver_Media_Cent
 if /I %input% EQU JRiver-Media-Center-R set input=78R&if exist JRiver_Media_Center_R.lnk (start JRiver_Media_Center_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU JRiver-Media-Center-I set input=78I&if exist JRiver_Media_Center_I.exe (start JRiver_Media_Center_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU JRiver-Media-Center-O set input=78O&if exist JRiver_Media_Center_O.lnk (start JRiver_Media_Center_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Jump cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jump- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jump-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Jump-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Jumper cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jumper- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jumper-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Jumper-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Jupiter cls&goto startSymetrixJupiterPromptDialerMode
 if /I %input% EQU Jupiter- cls&goto startSymetrixJupiterPromptDialerMode
 if /I %input% EQU Jupiter-A set input=59JA&if exist Symetrix_Jupiter_A.lnk (start Symetrix_Jupiter_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -122333,6 +123103,12 @@ if /I %input% EQU NetFlow-Analyzer-A set input=986AAB&if exist NetFlow_Analyzer_
 if /I %input% EQU NetFlow-Analyzer-R set input=986ARB&if exist NetFlow_Analyzer_R.lnk (start NetFlow_Analyzer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU NetFlow-Analyzer-I set input=986AIB&if exist NetFlow_Analyzer_I.exe (start NetFlow_Analyzer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU NetFlow-Analyzer-O cls&set input=986AO&goto startUninstallationInstructions
+if /I %input% EQU NetSetMan cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetMan- cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetMan-A set input=Network-2NA&if exist NetSetMan_A.lnk (start NetSetMan_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU NetSetMan-R set input=Network-2NR&if exist NetSetMan_R.lnk (start NetSetMan_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU NetSetMan-I set input=Network-2NI&if exist NetSetMan_I.exe (start NetSetMan_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU NetSetMan-O set input=Network-2NO&if exist NetSetMan_O.lnk (start NetSetMan_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU NetSpot cls&goto startNetSpotPromptDialerMode
 if /I %input% EQU NetSpot- cls&goto startNetSpotPromptDialerMode
 if /I %input% EQU NetSpot-A set input=986NA&if exist NetSpot_A.lnk (start NetSpot_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -123190,6 +123966,12 @@ if /I %input% EQU Proton-Drive-A set input=992DA&if exist Proton_Drive_A.lnk (st
 if /I %input% EQU Proton-Drive-R set input=992DR&if exist Proton_Drive_R.lnk (start Proton_Drive_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Proton-I set input=992VI&if exist Proton_I.exe (start Proton_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Proton-O set input=992VO&if exist Proton_O.lnk (start Proton_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Proxifier cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifier- cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifier-A set input=Network-2PA&if exist Proxifier_A.lnk (start Proxifier_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Proxifier-R set input=Network-2PR&if exist Proxifier_R.lnk (start Proxifier_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Proxifier-I set input=Network-2PI&if exist Proxifier_I.exe (start Proxifier_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Proxifier-O set input=Network-2PO&if exist Proxifier_O.lnk (start Proxifier_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Prusa cls&goto startSlic3rToolsPromptDialerMode
 if /I %input% EQU Prusa- cls&goto startSlic3rToolsPromptDialerMode
 if /I %input% EQU Prusa-G cls&goto startPrusaG-codeViewerPromptDialerMode
@@ -126175,6 +126957,18 @@ if /I %input% EQU yEd-A set input=983YA&if exist yEd_A.lnk (start yEd_A.lnk&goto
 if /I %input% EQU yEd-R set input=983YR&if exist yEd_R.lnk (start yEd_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU yEd-I set input=983YI&if exist yEd_I.exe (start yEd_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU yEd-O set input=983YO&if exist yEd_O.lnk (start yEd_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Yoga cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU Yoga- cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU Yoga-A set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Yoga-R set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Yoga-I set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Yoga-O set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU YogaDNS cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaDNS- cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaDNS-A set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU YogaDNS-R set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU YogaDNS-I set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU YogaDNS-O set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 ::# Search Engine Start With Z
 :menuSearchEngineStartWithZ
@@ -126304,6 +127098,8 @@ if /I %input% EQU Zenm cls&goto startNmapPromptDialerMode
 goto :eof
 ::# Search Engine Fragments Start With Y
 :menuSearchEngineFragmentsStartWithY
+if /I %input% EQU YogaDN cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaD cls&goto startYogaDNSpromptDialerMode
 goto :eof
 ::# Search Engine Fragments Start With X
 :menuSearchEngineFragmentsStartWithX
@@ -127517,6 +128313,11 @@ if /I %input% EQU Proton-Dr cls&goto startProtonDrivePromptDialerMode
 if /I %input% EQU Proton-VP cls&goto startProtonVPNpromptDialerMode
 if /I %input% EQU Proto cls&goto startProtonPromptDialerMode
 if /I %input% EQU Prot cls&goto startProtonPromptDialerMode
+if /I %input% EQU Proxifie cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifi cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxif cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxi cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Prox cls&goto startProxifierPromptDialerMode
 if /I %input% EQU Prusa-G-code-Viewe cls&goto startPrusaG-codeViewerPromptDialerMode
 if /I %input% EQU Prusa-G-code-View cls&goto startPrusaG-codeViewerPromptDialerMode
 if /I %input% EQU Prusa-G-code-Vie cls&goto startPrusaG-codeViewerPromptDialerMode
@@ -127682,6 +128483,10 @@ if /I %input% EQU NetFlow-An cls&goto startOpManagerPromptDialerMode
 if /I %input% EQU NetFlo cls&goto startOpManagerPromptDialerMode
 if /I %input% EQU NetFl cls&goto startOpManagerPromptDialerMode
 if /I %input% EQU NetF cls&goto startOpManagerPromptDialerMode
+if /I %input% EQU NetSetMa cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetM cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSet cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSe cls&goto startNetSetManPromptDialerMode
 if /I %input% EQU NetSpo cls&goto startNetSpotPromptDialerMode
 if /I %input% EQU NetSp cls&goto startNetSpotPromptDialerMode
 if /I %input% EQU NetSupport-Manage cls&goto startNetSupportManagerPromptDialerMode
@@ -128212,6 +129017,7 @@ if /I %input% EQU JRiver-Me cls&goto startJRiverMediaCenterPromptDialerMode
 if /I %input% EQU JRiver-M cls&goto startJRiverMediaCenterPromptDialerMode
 if /I %input% EQU JRive cls&goto startJRiverMediaCenterPromptDialerMode
 if /I %input% EQU JRiv cls&goto startJRiverMediaCenterPromptDialerMode
+if /I %input% EQU Jumpe cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU Jupite cls&goto startSymetrixJupiterPromptDialerMode
 if /I %input% EQU Jupit cls&goto startSymetrixJupiterPromptDialerMode
 if /I %input% EQU Jupi cls&goto startSymetrixJupiterPromptDialerMode
@@ -128938,6 +129744,10 @@ if /I %input% EQU Disk-Dri cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-Dr cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-D cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Ditt cls&goto startDittoPromptDialerMode
+if /I %input% EQU DNS-Jumpe cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jum cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Ju cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-J cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU dnSpy-x3 cls&goto startdnSpy_x32_PromptDialerMode
 if /I %input% EQU dnSpy-x6 cls&goto startdnSpy_x64_PromptDialerMode
 if /I %input% EQU dnSpy-x cls&goto startSpecificationPrompt
@@ -129656,7 +130466,21 @@ if /I %input% EQU AutoHot cls&goto startAutoHotkey_UX_PromptDialerMode
 if /I %input% EQU AutoHo cls&goto startAutoHotkey_UX_PromptDialerMode
 if /I %input% EQU AutoI cls&goto startAutoItPromptDialerMode
 if /I %input% EQU Auto cls&goto startSpecificationPrompt
+if /I %input% EQU Avast-Antiviru cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivir cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivi cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antiv cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Anti cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Ant cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-An cls&goto startAvastAntivirusPromptDialerMode
 if /I %input% EQU Avas cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU AVG-Antiviru cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivir cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivi cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antiv cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Anti cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Ant cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-An cls&goto startAVGantivirusPromptDialerMode
 if /I %input% EQU Avid-Pro-Tool cls&goto startAvidProToolsPromptDialerMode
 if /I %input% EQU Avid-Pro-Too cls&goto startAvidProToolsPromptDialerMode
 if /I %input% EQU Avid-Pro-To cls&goto startAvidProToolsPromptDialerMode
@@ -129665,6 +130489,13 @@ if /I %input% EQU Avid-Pro- cls&goto startAvidProToolsPromptDialerMode
 if /I %input% EQU Avid-Pro cls&goto startAvidProToolsPromptDialerMode
 if /I %input% EQU Avid-Pr cls&goto startAvidProToolsPromptDialerMode
 if /I %input% EQU Avid-P cls&goto startAvidProToolsPromptDialerMode
+if /I %input% EQU Avira-Antiviru cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivir cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivi cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antiv cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Anti cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Ant cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-An cls&goto startAviraAntivirusPromptDialerMode
 if /I %input% EQU Awar cls&goto startInstallAwarePromptDialerMode
 if /I %input% EQU AxCryp cls&goto startAxCryptPromptDialerMode
 if /I %input% EQU AxCry cls&goto startAxCryptPromptDialerMode
@@ -130021,10 +130852,40 @@ if /I %input% EQU AutoDock-Vina-A set input=Omega-6VA&if exist AutoDock_Vina_A.l
 if /I %input% EQU AutoDock-Vina-R set input=Omega-6VR&if exist AutoDock_Vina_R.lnk (start AutoDock_Vina_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Avast cls&goto startAvastAntivirusPromptDialerMode
 if /I %input% EQU Avast- cls&goto startAvastAntivirusPromptDialerMode
-if /I %input% EQU Avast-A set input=Alert-95A&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Avast-R set input=Alert-95R&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Avast-I set input=Alert-95I&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Avast-O cls&set input=Alert-95O&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU Avast-A set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avast-R set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avast-I set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avast-O cls&set input=Alert-95AO&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU Avast-Antivirus cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivirus- cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivirus-A set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avast-Antivirus-R set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avast-Antivirus-I set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avast-Antivirus-O cls&set input=Alert-95AO&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU AVG cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG- cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-A set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU AVG-R set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU AVG-I set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU AVG-O set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU AVG-Antivirus cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivirus- cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivirus-A set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU AVG-Antivirus-R set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU AVG-Antivirus-I set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU AVG-Antivirus-O set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avira cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira- cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-A set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avira-R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avira-I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avira-O cls&set input=Alert-95VO&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU Avira-Antivirus cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivirus- cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivirus-A set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avira-Antivirus-R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avira-Antivirus-I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Avira-Antivirus-O cls&set input=Alert-95VO&goto startUninstallationAlphabetized1Instructions
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With B
 :menuSearchEngineAlphabetized1StartWithB
@@ -130481,6 +131342,14 @@ if /I %input% EQU Disk-Drill-A set input=Alert-99A&if exist Disk_Drill_A.lnk (st
 if /I %input% EQU Disk-Drill-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Disk-Drill-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Disk-Drill-O cls&set input=Alert-99O&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU DNS-Jump cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jump- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jump-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNS-Jump-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNS-Jumper cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jumper- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jumper-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNS-Jumper-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU dotN cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Version cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotNET cls&goto startdotNETframeworkPromptDialerMode
@@ -131078,6 +131947,14 @@ if /I %input% EQU JPtch cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPtch- cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPtch-A set input=CLI-97JA&if exist JojoDiff_A.lnk (start JojoDiff_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU JPtch-R set input=CLI-97JR&if exist JojoDiff_R.lnk (start JojoDiff_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Jump cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jump- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jump-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Jump-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Jumper cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jumper- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jumper-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Jumper-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With K
 :menuSearchEngineAlphabetized1StartWithK
@@ -131360,6 +132237,12 @@ if /I %input% EQU Netcat cls&goto startNetcatPromptDialerMode
 if /I %input% EQU Netcat- cls&goto startNetcatPromptDialerMode
 if /I %input% EQU Netcat-A set input=Network-3CA&if exist Netcat_A.lnk (start Netcat_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Netcat-R set input=Network-3CR&if exist Netcat_R.lnk (start Netcat_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU NetSetMan cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetMan- cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetMan-A set input=Network-2NA&if exist NetSetMan_A.lnk (start NetSetMan_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU NetSetMan-R set input=Network-2NR&if exist NetSetMan_R.lnk (start NetSetMan_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU NetSetMan-I set input=Network-2NI&if exist NetSetMan_I.exe (start NetSetMan_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU NetSetMan-O set input=Network-2NO&if exist NetSetMan_O.lnk (start NetSetMan_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU NetSupport cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport- cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport-A set input=Workspace-91NA&if exist NetSupport_Manager_A.lnk (start NetSupport_Manager_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -131551,6 +132434,12 @@ if /I %input% EQU Piriform- cls&goto startPiriformPromptDialerMode
 if /I %input% EQU Piriform-I set input=Alert-97CIB&if exist Piriform_I.exe (start Piriform_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU PowerS-Version cls&goto startPowerShellVersionPromptDialerMode
 if /I %input% EQU PowerShell-Version cls&goto startPowerShellVersionPromptDialerMode
+if /I %input% EQU Proxifier cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifier- cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifier-A set input=Network-2PA&if exist Proxifier_A.lnk (start Proxifier_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Proxifier-R set input=Network-2PR&if exist Proxifier_R.lnk (start Proxifier_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Proxifier-I set input=Network-2PI&if exist Proxifier_I.exe (start Proxifier_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Proxifier-O set input=Network-2PO&if exist Proxifier_O.lnk (start Proxifier_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU PTerm cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PTerm- cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PTerm-A set input=Network-4PAE&if exist PTerm_A.lnk (start PTerm_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -132622,6 +133511,18 @@ if /I %input% EQU XZ-R set input=CLI-8XR&if exist XZ_R.lnk (start XZ_R.lnk&goto 
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With Y
 :menuSearchEngineAlphabetized1StartWithY
+if /I %input% EQU Yoga cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU Yoga- cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU Yoga-A set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Yoga-R set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Yoga-I set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Yoga-O set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU YogaDNS cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaDNS- cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaDNS-A set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU YogaDNS-R set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU YogaDNS-I set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU YogaDNS-O set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With Z
 :menuSearchEngineAlphabetized1StartWithZ
@@ -132751,6 +133652,8 @@ if /I %input% EQU Zenm cls&goto startNmapPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Fragments Start With Y
 :menuSearchEngineAlphabetized1FragmentsStartWithY
+if /I %input% EQU YogaDN cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaD cls&goto startYogaDNSpromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Fragments Start With X
 :menuSearchEngineAlphabetized1FragmentsStartWithX
@@ -133226,6 +134129,11 @@ if /I %input% EQU PowerShell-Vers cls&goto startPowerShellVersionPromptDialerMod
 if /I %input% EQU PowerShell-Ver cls&goto startPowerShellVersionPromptDialerMode
 if /I %input% EQU PowerShell-Ve cls&goto startPowerShellVersionPromptDialerMode
 if /I %input% EQU PowerShell-V cls&goto startPowerShellVersionPromptDialerMode
+if /I %input% EQU Proxifie cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifi cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxif cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxi cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Prox cls&goto startProxifierPromptDialerMode
 if /I %input% EQU PTer cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PuTTY-CL cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PuTTY-C cls&goto startPuTTYpromptDialerMode
@@ -133280,6 +134188,10 @@ if /I %input% EQU Nessu cls&goto startNessusPromptDialerMode
 if /I %input% EQU Ness cls&goto startNessusPromptDialerMode
 if /I %input% EQU Netca cls&goto startNetcatPromptDialerMode
 if /I %input% EQU Netc cls&goto startNetcatPromptDialerMode
+if /I %input% EQU NetSetMa cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetM cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSet cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSe cls&goto startNetSetManPromptDialerMode
 if /I %input% EQU NetSupport-Manage cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport-Manag cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport-Mana cls&goto startNetSupportManagerPromptDialerMode
@@ -133552,6 +134464,7 @@ if /I %input% EQU JojoD cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPatc cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPat cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPtc cls&goto startJojoDiffPromptDialerMode
+if /I %input% EQU Jumpe cls&goto startDNSjumperPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Fragments Start With I
 :menuSearchEngineAlphabetized1FragmentsStartWithI
@@ -133860,6 +134773,10 @@ if /I %input% EQU Disk-Dril cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-Dri cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-Dr cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-D cls&goto startDiskDrillPromptDialerMode
+if /I %input% EQU DNS-Jumpe cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jum cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Ju cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-J cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU dotN-Versio cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Versi cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Vers cls&goto startdotNETframeworkPromptDialerMode
@@ -134132,7 +135049,28 @@ if /I %input% EQU AutoDock- cls&goto startSpecificationAlphabetized1Prompt
 if /I %input% EQU AutoDock cls&goto startSpecificationAlphabetized1Prompt
 if /I %input% EQU AutoDoc cls&goto startSpecificationAlphabetized1Prompt
 if /I %input% EQU AutoDo cls&goto startSpecificationAlphabetized1Prompt
+if /I %input% EQU Avast-Antiviru cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivir cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivi cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antiv cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Anti cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Ant cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-An cls&goto startAvastAntivirusPromptDialerMode
 if /I %input% EQU Avas cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU AVG-Antiviru cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivir cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivi cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antiv cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Anti cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Ant cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-An cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU Avira-Antiviru cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivir cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivi cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antiv cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Anti cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Ant cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-An cls&goto startAviraAntivirusPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Fragments Start With 9
 :menuSearchEngineAlphabetized1FragmentsStartWith9
@@ -134471,10 +135409,40 @@ if /I %input% EQU AutoDock-Vina-A set input=Omega-6VA&if exist AutoDock_Vina_A.l
 if /I %input% EQU AutoDock-Vina-R set input=Omega-6VR&if exist AutoDock_Vina_R.lnk (start AutoDock_Vina_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Avast cls&goto startAvastAntivirusPromptDialerMode
 if /I %input% EQU Avast- cls&goto startAvastAntivirusPromptDialerMode
-if /I %input% EQU Avast-A set input=Alert-95A&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Avast-R set input=Alert-95R&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Avast-I set input=Alert-95I&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Avast-O cls&set input=Alert-95O&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU Avast-A set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avast-R set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avast-I set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avast-O cls&set input=Alert-95AO&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU Avast-Antivirus cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivirus- cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivirus-A set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avast-Antivirus-R set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avast-Antivirus-I set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avast-Antivirus-O cls&set input=Alert-95AO&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU AVG cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG- cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-A set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU AVG-R set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU AVG-I set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU AVG-O set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU AVG-Antivirus cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivirus- cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivirus-A set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU AVG-Antivirus-R set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU AVG-Antivirus-I set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU AVG-Antivirus-O set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avira cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira- cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-A set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avira-R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avira-I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avira-O cls&set input=Alert-95VO&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU Avira-Antivirus cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivirus- cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivirus-A set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avira-Antivirus-R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avira-Antivirus-I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Avira-Antivirus-O cls&set input=Alert-95VO&goto startUninstallationAlphabetized2Instructions
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With B
 :menuSearchEngineAlphabetized2StartWithB
@@ -134931,6 +135899,14 @@ if /I %input% EQU Disk-Drill-A set input=Alert-99A&if exist Disk_Drill_A.lnk (st
 if /I %input% EQU Disk-Drill-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Disk-Drill-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Disk-Drill-O cls&set input=Alert-99O&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU DNS-Jump cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jump- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jump-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNS-Jump-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNS-Jumper cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jumper- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jumper-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNS-Jumper-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU dotN cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Version cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotNET cls&goto startdotNETframeworkPromptDialerMode
@@ -135528,6 +136504,14 @@ if /I %input% EQU JPtch cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPtch- cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPtch-A set input=CLI-97JA&if exist JojoDiff_A.lnk (start JojoDiff_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU JPtch-R set input=CLI-97JR&if exist JojoDiff_R.lnk (start JojoDiff_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Jump cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jump- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jump-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Jump-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Jumper cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jumper- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jumper-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Jumper-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With K
 :menuSearchEngineAlphabetized2StartWithK
@@ -135810,6 +136794,12 @@ if /I %input% EQU Netcat cls&goto startNetcatPromptDialerMode
 if /I %input% EQU Netcat- cls&goto startNetcatPromptDialerMode
 if /I %input% EQU Netcat-A set input=Network-3CA&if exist Netcat_A.lnk (start Netcat_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Netcat-R set input=Network-3CR&if exist Netcat_R.lnk (start Netcat_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU NetSetMan cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetMan- cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetMan-A set input=Network-2NA&if exist NetSetMan_A.lnk (start NetSetMan_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU NetSetMan-R set input=Network-2NR&if exist NetSetMan_R.lnk (start NetSetMan_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU NetSetMan-I set input=Network-2NI&if exist NetSetMan_I.exe (start NetSetMan_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU NetSetMan-O set input=Network-2NO&if exist NetSetMan_O.lnk (start NetSetMan_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU NetSupport cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport- cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport-A set input=Workspace-91NA&if exist NetSupport_Manager_A.lnk (start NetSupport_Manager_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -136001,6 +136991,12 @@ if /I %input% EQU Piriform- cls&goto startPiriformPromptDialerMode
 if /I %input% EQU Piriform-I set input=Alert-97CIB&if exist Piriform_I.exe (start Piriform_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU PowerS-Version cls&goto startPowerShellVersionPromptDialerMode
 if /I %input% EQU PowerShell-Version cls&goto startPowerShellVersionPromptDialerMode
+if /I %input% EQU Proxifier cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifier- cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifier-A set input=Network-2PA&if exist Proxifier_A.lnk (start Proxifier_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Proxifier-R set input=Network-2PR&if exist Proxifier_R.lnk (start Proxifier_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Proxifier-I set input=Network-2PI&if exist Proxifier_I.exe (start Proxifier_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Proxifier-O set input=Network-2PO&if exist Proxifier_O.lnk (start Proxifier_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU PTerm cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PTerm- cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PTerm-A set input=Network-4PAE&if exist PTerm_A.lnk (start PTerm_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -137072,6 +138068,18 @@ if /I %input% EQU XZ-R set input=CLI-8XR&if exist XZ_R.lnk (start XZ_R.lnk&goto 
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With Y
 :menuSearchEngineAlphabetized2StartWithY
+if /I %input% EQU Yoga cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU Yoga- cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU Yoga-A set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Yoga-R set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Yoga-I set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Yoga-O set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU YogaDNS cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaDNS- cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaDNS-A set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU YogaDNS-R set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU YogaDNS-I set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU YogaDNS-O set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With Z
 :menuSearchEngineAlphabetized2StartWithZ
@@ -137201,6 +138209,8 @@ if /I %input% EQU Zenm cls&goto startNmapPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Fragments Start With Y
 :menuSearchEngineAlphabetized2FragmentsStartWithY
+if /I %input% EQU YogaDN cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaD cls&goto startYogaDNSpromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Fragments Start With X
 :menuSearchEngineAlphabetized2FragmentsStartWithX
@@ -137676,6 +138686,11 @@ if /I %input% EQU PowerShell-Vers cls&goto startPowerShellVersionPromptDialerMod
 if /I %input% EQU PowerShell-Ver cls&goto startPowerShellVersionPromptDialerMode
 if /I %input% EQU PowerShell-Ve cls&goto startPowerShellVersionPromptDialerMode
 if /I %input% EQU PowerShell-V cls&goto startPowerShellVersionPromptDialerMode
+if /I %input% EQU Proxifie cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifi cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxif cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxi cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Prox cls&goto startProxifierPromptDialerMode
 if /I %input% EQU PTer cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PuTTY-CL cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PuTTY-C cls&goto startPuTTYpromptDialerMode
@@ -137730,6 +138745,10 @@ if /I %input% EQU Nessu cls&goto startNessusPromptDialerMode
 if /I %input% EQU Ness cls&goto startNessusPromptDialerMode
 if /I %input% EQU Netca cls&goto startNetcatPromptDialerMode
 if /I %input% EQU Netc cls&goto startNetcatPromptDialerMode
+if /I %input% EQU NetSetMa cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetM cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSet cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSe cls&goto startNetSetManPromptDialerMode
 if /I %input% EQU NetSupport-Manage cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport-Manag cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport-Mana cls&goto startNetSupportManagerPromptDialerMode
@@ -138002,6 +139021,7 @@ if /I %input% EQU JojoD cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPatc cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPat cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPtc cls&goto startJojoDiffPromptDialerMode
+if /I %input% EQU Jumpe cls&goto startDNSjumperPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Fragments Start With I
 :menuSearchEngineAlphabetized2FragmentsStartWithI
@@ -138310,6 +139330,10 @@ if /I %input% EQU Disk-Dril cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-Dri cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-Dr cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-D cls&goto startDiskDrillPromptDialerMode
+if /I %input% EQU DNS-Jumpe cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jum cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Ju cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-J cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU dotN-Versio cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Versi cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Vers cls&goto startdotNETframeworkPromptDialerMode
@@ -138582,7 +139606,28 @@ if /I %input% EQU AutoDock- cls&goto startSpecificationAlphabetized2Prompt
 if /I %input% EQU AutoDock cls&goto startSpecificationAlphabetized2Prompt
 if /I %input% EQU AutoDoc cls&goto startSpecificationAlphabetized2Prompt
 if /I %input% EQU AutoDo cls&goto startSpecificationAlphabetized2Prompt
+if /I %input% EQU Avast-Antiviru cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivir cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivi cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antiv cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Anti cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Ant cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-An cls&goto startAvastAntivirusPromptDialerMode
 if /I %input% EQU Avas cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU AVG-Antiviru cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivir cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivi cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antiv cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Anti cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Ant cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-An cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU Avira-Antiviru cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivir cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivi cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antiv cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Anti cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Ant cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-An cls&goto startAviraAntivirusPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Fragments Start With 9
 :menuSearchEngineAlphabetized2FragmentsStartWith9
@@ -138921,10 +139966,40 @@ if /I %input% EQU AutoDock-Vina-A set input=Omega-6VA&if exist AutoDock_Vina_A.l
 if /I %input% EQU AutoDock-Vina-R set input=Omega-6VR&if exist AutoDock_Vina_R.lnk (start AutoDock_Vina_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Avast cls&goto startAvastAntivirusPromptDialerMode
 if /I %input% EQU Avast- cls&goto startAvastAntivirusPromptDialerMode
-if /I %input% EQU Avast-A set input=Alert-95A&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Avast-R set input=Alert-95R&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Avast-I set input=Alert-95I&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Avast-O cls&set input=Alert-95O&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU Avast-A set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avast-R set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avast-I set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avast-O cls&set input=Alert-95AO&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU Avast-Antivirus cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivirus- cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivirus-A set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avast-Antivirus-R set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avast-Antivirus-I set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avast-Antivirus-O cls&set input=Alert-95AO&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU AVG cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG- cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-A set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU AVG-R set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU AVG-I set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU AVG-O set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU AVG-Antivirus cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivirus- cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivirus-A set input=Alert-95GA&if exist AVG_A.lnk (start AVG_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU AVG-Antivirus-R set input=Alert-95GR&if exist AVG_R.lnk (start AVG_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU AVG-Antivirus-I set input=Alert-95GI&if exist AVG_I.exe (start AVG_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU AVG-Antivirus-O set input=Alert-95GO&if exist AVG_O.exe (start AVG_O.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avira cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira- cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-A set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avira-R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avira-I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avira-O cls&set input=Alert-95VO&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU Avira-Antivirus cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivirus- cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivirus-A set input=Alert-95VA&if exist Avira_A.lnk (start Avira_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avira-Antivirus-R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avira-Antivirus-I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Avira-Antivirus-O cls&set input=Alert-95VO&goto startUninstallationAlphabetized3Instructions
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With B
 :menuSearchEngineAlphabetized3StartWithB
@@ -139381,6 +140456,14 @@ if /I %input% EQU Disk-Drill-A set input=Alert-99A&if exist Disk_Drill_A.lnk (st
 if /I %input% EQU Disk-Drill-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Disk-Drill-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Disk-Drill-O cls&set input=Alert-99O&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU DNS-Jump cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jump- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jump-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNS-Jump-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNS-Jumper cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jumper- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jumper-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNS-Jumper-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU dotN cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Version cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotNET cls&goto startdotNETframeworkPromptDialerMode
@@ -139978,6 +141061,14 @@ if /I %input% EQU JPtch cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPtch- cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPtch-A set input=CLI-97JA&if exist JojoDiff_A.lnk (start JojoDiff_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU JPtch-R set input=CLI-97JR&if exist JojoDiff_R.lnk (start JojoDiff_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Jump cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jump- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jump-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Jump-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Jumper cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jumper- cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU Jumper-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Jumper-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With K
 :menuSearchEngineAlphabetized3StartWithK
@@ -140260,6 +141351,12 @@ if /I %input% EQU Netcat cls&goto startNetcatPromptDialerMode
 if /I %input% EQU Netcat- cls&goto startNetcatPromptDialerMode
 if /I %input% EQU Netcat-A set input=Network-3CA&if exist Netcat_A.lnk (start Netcat_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Netcat-R set input=Network-3CR&if exist Netcat_R.lnk (start Netcat_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU NetSetMan cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetMan- cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetMan-A set input=Network-2NA&if exist NetSetMan_A.lnk (start NetSetMan_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU NetSetMan-R set input=Network-2NR&if exist NetSetMan_R.lnk (start NetSetMan_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU NetSetMan-I set input=Network-2NI&if exist NetSetMan_I.exe (start NetSetMan_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU NetSetMan-O set input=Network-2NO&if exist NetSetMan_O.lnk (start NetSetMan_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU NetSupport cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport- cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport-A set input=Workspace-91NA&if exist NetSupport_Manager_A.lnk (start NetSupport_Manager_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -140451,6 +141548,12 @@ if /I %input% EQU Piriform- cls&goto startPiriformPromptDialerMode
 if /I %input% EQU Piriform-I set input=Alert-97CIB&if exist Piriform_I.exe (start Piriform_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU PowerS-Version cls&goto startPowerShellVersionPromptDialerMode
 if /I %input% EQU PowerShell-Version cls&goto startPowerShellVersionPromptDialerMode
+if /I %input% EQU Proxifier cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifier- cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifier-A set input=Network-2PA&if exist Proxifier_A.lnk (start Proxifier_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Proxifier-R set input=Network-2PR&if exist Proxifier_R.lnk (start Proxifier_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Proxifier-I set input=Network-2PI&if exist Proxifier_I.exe (start Proxifier_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Proxifier-O set input=Network-2PO&if exist Proxifier_O.lnk (start Proxifier_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU PTerm cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PTerm- cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PTerm-A set input=Network-4PAE&if exist PTerm_A.lnk (start PTerm_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -141522,6 +142625,18 @@ if /I %input% EQU XZ-R set input=CLI-8XR&if exist XZ_R.lnk (start XZ_R.lnk&goto 
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With Y
 :menuSearchEngineAlphabetized3StartWithY
+if /I %input% EQU Yoga cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU Yoga- cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU Yoga-A set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Yoga-R set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Yoga-I set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Yoga-O set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU YogaDNS cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaDNS- cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaDNS-A set input=Network-2YA&if exist YogaDNS_A.lnk (start YogaDNS_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU YogaDNS-R set input=Network-2YR&if exist YogaDNS_R.lnk (start YogaDNS_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU YogaDNS-I set input=Network-2YI&if exist YogaDNS_I.exe (start YogaDNS_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU YogaDNS-O set input=Network-2YO&if exist YogaDNS_O.lnk (start YogaDNS_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With Z
 :menuSearchEngineAlphabetized3StartWithZ
@@ -141651,6 +142766,8 @@ if /I %input% EQU Zenm cls&goto startNmapPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Fragments Start With Y
 :menuSearchEngineAlphabetized3FragmentsStartWithY
+if /I %input% EQU YogaDN cls&goto startYogaDNSpromptDialerMode
+if /I %input% EQU YogaD cls&goto startYogaDNSpromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Fragments Start With X
 :menuSearchEngineAlphabetized3FragmentsStartWithX
@@ -142126,6 +143243,11 @@ if /I %input% EQU PowerShell-Vers cls&goto startPowerShellVersionPromptDialerMod
 if /I %input% EQU PowerShell-Ver cls&goto startPowerShellVersionPromptDialerMode
 if /I %input% EQU PowerShell-Ve cls&goto startPowerShellVersionPromptDialerMode
 if /I %input% EQU PowerShell-V cls&goto startPowerShellVersionPromptDialerMode
+if /I %input% EQU Proxifie cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxifi cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxif cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Proxi cls&goto startProxifierPromptDialerMode
+if /I %input% EQU Prox cls&goto startProxifierPromptDialerMode
 if /I %input% EQU PTer cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PuTTY-CL cls&goto startPuTTYpromptDialerMode
 if /I %input% EQU PuTTY-C cls&goto startPuTTYpromptDialerMode
@@ -142180,6 +143302,10 @@ if /I %input% EQU Nessu cls&goto startNessusPromptDialerMode
 if /I %input% EQU Ness cls&goto startNessusPromptDialerMode
 if /I %input% EQU Netca cls&goto startNetcatPromptDialerMode
 if /I %input% EQU Netc cls&goto startNetcatPromptDialerMode
+if /I %input% EQU NetSetMa cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSetM cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSet cls&goto startNetSetManPromptDialerMode
+if /I %input% EQU NetSe cls&goto startNetSetManPromptDialerMode
 if /I %input% EQU NetSupport-Manage cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport-Manag cls&goto startNetSupportManagerPromptDialerMode
 if /I %input% EQU NetSupport-Mana cls&goto startNetSupportManagerPromptDialerMode
@@ -142452,6 +143578,7 @@ if /I %input% EQU JojoD cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPatc cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPat cls&goto startJojoDiffPromptDialerMode
 if /I %input% EQU JPtc cls&goto startJojoDiffPromptDialerMode
+if /I %input% EQU Jumpe cls&goto startDNSjumperPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Fragments Start With I
 :menuSearchEngineAlphabetized3FragmentsStartWithI
@@ -142760,6 +143887,10 @@ if /I %input% EQU Disk-Dril cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-Dri cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-Dr cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-D cls&goto startDiskDrillPromptDialerMode
+if /I %input% EQU DNS-Jumpe cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Jum cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Ju cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-J cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU dotN-Versio cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Versi cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Vers cls&goto startdotNETframeworkPromptDialerMode
@@ -143032,7 +144163,28 @@ if /I %input% EQU AutoDock- cls&goto startSpecificationAlphabetized3Prompt
 if /I %input% EQU AutoDock cls&goto startSpecificationAlphabetized3Prompt
 if /I %input% EQU AutoDoc cls&goto startSpecificationAlphabetized3Prompt
 if /I %input% EQU AutoDo cls&goto startSpecificationAlphabetized3Prompt
+if /I %input% EQU Avast-Antiviru cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivir cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antivi cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Antiv cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Anti cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-Ant cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU Avast-An cls&goto startAvastAntivirusPromptDialerMode
 if /I %input% EQU Avas cls&goto startAvastAntivirusPromptDialerMode
+if /I %input% EQU AVG-Antiviru cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivir cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antivi cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Antiv cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Anti cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-Ant cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU AVG-An cls&goto startAVGantivirusPromptDialerMode
+if /I %input% EQU Avira-Antiviru cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivir cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antivi cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Antiv cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Anti cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-Ant cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Avira-An cls&goto startAviraAntivirusPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Fragments Start With 9
 :menuSearchEngineAlphabetized3FragmentsStartWith9
@@ -147831,8 +148983,8 @@ echo           Website: https://github.com/DavyJones324/DavyJonesOS; Custom Dire
 echo  Founded/Released: 04/18/2025
 echo         Publicity: Public
 echo            Status: Inactive
-echo    Current Update: 1.9.0.2
-echo        Patch Date: 08/17/2026
+echo    Current Update: 1.9.0.3
+echo        Patch Date: 08/31/2026
 echo  Target Filenames: Applications.bat
 echo   Additional Info: Compatible with Windows 10 ^& 11. No administrator privilages required.
 echo                 +: Art Design taken from https://patorjk.com. Dot Art does not show for Windows 10.
@@ -148024,6 +149176,19 @@ echo.
 echo Universal Search Engine:
 echo.
 echo                    Shodan:"https://www.shodan.io/"
+echo.
+echo.
+echo.
+echo  Hacker's Search Engine: (under development)
+echo.
+echo                      Nyxt:"https://nyxt.atlas.engineer/"
+echo.
+echo.
+echo.
+echo Jinteki.net Website:
+echo.
+echo 'Android: Netrunner' Game:"https://www.jinteki.net/"
+echo.
 echo.
 echo.
 echo List of System32 executables:
@@ -157529,6 +158694,16 @@ if exist Avast_I.exe (
 ) else (
     echo "Avast_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist Avira_I.exe (
+    echo "Avira_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Avira_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist AVG_I.exe (
+    echo "AVG_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "AVG_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist CrowdStrike_I.exe (
     echo "CrowdStrike_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -157963,6 +159138,21 @@ if exist ZAP_I.exe (
     echo "ZAP_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "ZAP_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist NetSetMan_I.exe (
+    echo "NetSetMan_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "NetSetMan_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist YogaDNS_I.exe (
+    echo "YogaDNS_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "YogaDNS_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Proxifier_I.exe (
+    echo "Proxifier_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Proxifier_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist Nmap_I.exe (
     echo "Nmap_I.exe" [38;2;0;255;0mcurrently exists[0m.
@@ -161147,6 +162337,8 @@ echo [38;2;0;0;255mAlfa-eBook-Manager[0m
 echo [38;2;0;0;255mAlfa-Reader[0m
 echo [38;2;0;0;255mAnythingLLM[0m
 echo [38;2;0;0;255mAsperite[0m
+echo [38;2;0;0;255mAVG[0m
+echo [38;2;0;0;255mAvira[0m
 echo [38;2;0;0;255mAxCrypt[0m
 echo [38;2;0;0;255mBandizip[0m
 echo [38;2;0;0;255mBinary-Ninja[0m
@@ -161179,12 +162371,14 @@ echo [38;2;0;0;255mMaltego[0m
 echo [38;2;0;0;255mMalwarebytes[0m
 echo [38;2;0;0;255mMassTube[0m
 echo [38;2;0;0;255mMetasploit[0m
+echo [38;2;0;0;255mNetSetMan[0m
 echo [38;2;0;0;255mNetSpot[0m
 echo [38;2;0;0;255mOneDrive[0m
 echo [38;2;0;0;255mPiriform[0m
 echo [38;2;0;0;255mPowerBI[0m
 echo [38;2;0;0;255mProton-VPN[0m
 echo [38;2;0;0;255mProton-Drive[0m
+echo [38;2;0;0;255mProxifier[0m
 echo [38;2;0;0;255mPyMOL[0m
 echo [38;2;0;0;255mRecuva[0m
 echo [38;2;0;0;255mRokoko-Studio[0m
@@ -161198,6 +162392,7 @@ echo [38;2;0;0;255mVisual-Studio[0m
 echo [38;2;0;0;255mWhatsUp-Gold[0m
 echo [38;2;0;0;255mWire[0m
 echo [38;2;0;0;255mX-Lite[0m
+echo [38;2;0;0;255mYogaDNS[0m
 echo [38;2;0;0;255mZoom[0m
 echo.
 echo.
@@ -161285,6 +162480,7 @@ echo [38;2;0;255;0mDependency-Walker[0m
 echo [38;2;0;255;0mDiscord[0m
 echo [38;2;0;255;0mDitto[0m
 echo [38;2;0;255;0mDLC-Unlocker[0m
+echo [38;2;0;255;0mDNS-Jumper[0m
 echo [38;2;0;255;0mdnSpy-x32[0m
 echo [38;2;0;255;0mdnSpy-x64[0m
 echo [38;2;0;255;0mdnSpy-NET[0m
@@ -161897,7 +163093,7 @@ echo Opera Add-ons: "https://addons.opera.com/en/extensions"
 echo.
 echo.
 echo.
-echo More will follow.....
+echo More will follow....
 echo.
 powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
 goto :eof
@@ -162174,6 +163370,31 @@ if exist Avast_R.lnk (
     echo "Avast_R.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Avast_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Avira_A.lnk (
+    echo "Avira_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Avira_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Avira_R.lnk (
+    echo "Avira_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Avira_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist AVG_A.lnk (
+    echo "AVG_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "AVG_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist AVG_R.lnk (
+    echo "AVG_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "AVG_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist AVG_O.exe (
+    echo "AVG_O.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "AVG_O.exe" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist CrowdStrike_A.lnk (
     echo "CrowdStrike_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -163594,6 +164815,61 @@ if exist ZAP_O.lnk (
     echo "ZAP_O.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "ZAP_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist DNS_Jumper_A.lnk (
+    echo "DNS_Jumper_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "DNS_Jumper_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist DNS_Jumper_R.lnk (
+    echo "DNS_Jumper_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "DNS_Jumper_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist NetSetMan_A.lnk (
+    echo "NetSetMan_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "NetSetMan_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist NetSetMan_R.lnk (
+    echo "NetSetMan_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "NetSetMan_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist NetSetMan_O.lnk (
+    echo "NetSetMan_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "NetSetMan_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist YogaDNS_A.lnk (
+    echo "YogaDNS_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "YogaDNS_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist YogaDNS_R.lnk (
+    echo "YogaDNS_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "YogaDNS_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist YogaDNS_O.lnk (
+    echo "YogaDNS_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "YogaDNS_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Proxifier_A.lnk (
+    echo "Proxifier_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Proxifier_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Proxifier_R.lnk (
+    echo "Proxifier_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Proxifier_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Proxifier_O.lnk (
+    echo "Proxifier_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Proxifier_O.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist WinUtil_A.lnk (
     echo "WinUtil_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -172882,11 +174158,11 @@ goto :eof
 :: Size Section
 :Size
 echo.
-echo Lines used: 175,259
+echo Lines used: 176,556
 echo.
-echo Size on file: ~11.5 MiB (~11,765 KiB, or 12,047,658 bytes)
+echo Size on file: ~11.5 MiB (~11,852 KiB, or 12,137,100 bytes)
 echo.
-echo Size on Disk: ~11.5 MiB (~11,768 KiB, or 12,050,432 bytes)
+echo Size on Disk: ~11.5 MiB (~11,856 KiB, or 12,140,544 bytes)
 echo.
 goto :eof
 :: Tree Section
@@ -173255,10 +174531,17 @@ echo [38;2;255;0;0mAutoIt-O[0m
 echo [38;2;0;0;255mAvast-A[0m
 echo [38;2;0;255;0mAvast-R[0m
 echo [38;2;255;255;0mAvast-I[0m
+echo [38;2;0;0;255mAVG-A[0m
+echo [38;2;0;255;0mAVG-R[0m
+echo [38;2;255;255;0mAVG-I[0m
+echo [38;2;255;0;0mAVG-O[0m
 echo [38;2;0;0;255mAvid-Pro-Tools-A[0m
 echo [38;2;0;255;0mAvid-Pro-Tools-R[0m
 echo [38;2;255;255;0mAvid-Pro-Tools-I[0m
 echo [38;2;255;0;0mAvid-Pro-Tools-O[0m
+echo [38;2;0;0;255mAvira-A[0m
+echo [38;2;0;255;0mAvira-R[0m
+echo [38;2;255;255;0mAvira-I[0m
 echo [38;2;0;0;255mAxCrypt-A[0m
 echo [38;2;0;255;0mAxCrypt-R[0m
 echo [38;2;255;255;0mAxCrypt-I[0m
@@ -173502,6 +174785,8 @@ echo [38;2;0;0;255mDLC-Unlocker-A[0m
 echo [38;2;0;255;0mDLC-Unlocker-R[0m
 echo [38;2;255;255;0mDLC-Unlocker-I[0m
 echo [38;2;255;0;0mDLC-Unlocker-O[0m
+echo [38;2;0;0;255mDNS-Jumper-A[0m
+echo [38;2;0;255;0mDNS-Jumper-R[0m
 echo [38;2;0;0;255mdnSpy-x32-A[0m
 echo [38;2;0;255;0mdnSpy-x32-R[0m
 echo [38;2;0;0;255mdnSpy-x64-A[0m
@@ -174183,6 +175468,10 @@ echo [38;2;0;255;0mNetcat-R[0m
 echo [38;2;0;0;255mNetFlow-Analyzer-A[0m
 echo [38;2;0;255;0mNetFlow-Analyzer-R[0m
 echo [38;2;255;255;0mNetFlow-Analyzer-I[0m
+echo [38;2;0;0;255mNetSetMan-A[0m
+echo [38;2;0;255;0mNetSetMan-R[0m
+echo [38;2;255;255;0mNetSetMan-I[0m
+echo [38;2;255;0;0mNetSetMan-O[0m
 echo [38;2;0;0;255mNetSpot-A[0m
 echo [38;2;0;255;0mNetSpot-R[0m
 echo [38;2;255;255;0mNetSpot-I[0m
@@ -174423,6 +175712,10 @@ echo [38;2;0;0;255mProton-Drive-A[0m
 echo [38;2;0;255;0mProton-Drive-R[0m
 echo [38;2;255;255;0mProton-I[0m
 echo [38;2;255;0;0mProton-O[0m
+echo [38;2;0;0;255mProxifier-A[0m
+echo [38;2;0;255;0mProxifier-R[0m
+echo [38;2;255;255;0mProxifier-I[0m
+echo [38;2;255;0;0mProxifier-O[0m
 echo [38;2;0;0;255mPrusaSlicer-A[0m
 echo [38;2;0;255;0mPrusaSlicer-R[0m
 echo [38;2;0;0;255mPrusa-G-code-Viewer-A[0m
@@ -175136,6 +176429,10 @@ echo [38;2;0;0;255myEd-A[0m
 echo [38;2;0;255;0myEd-R[0m
 echo [38;2;255;255;0myEd-I[0m
 echo [38;2;255;0;0myEd-O[0m
+echo [38;2;0;0;255mYogaDNS-A[0m
+echo [38;2;0;255;0mYogaDNS-R[0m
+echo [38;2;255;255;0mYogaDNS-I[0m
+echo [38;2;255;0;0mYogaDNS-O[0m
 echo [38;2;0;0;255mZed-Attack-Proxy-A[0m
 echo [38;2;0;255;0mZed-Attack-Proxy-R[0m
 echo [38;2;255;255;0mZed-Attack-Proxy-I[0m
