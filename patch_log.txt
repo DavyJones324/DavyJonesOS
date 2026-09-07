@@ -1,3 +1,20 @@
+Patch 1.9.0.4
+
+* Added HD Tune and Hard Disk Sentinel to the AlertAlt menu alongside Disk Drill.
+* Added Everything to the Background menu alongside UltraSearch.
+* Added QRVPN to the Background menu alongside Wireguard and OpenVPN.
+* Added Orca to the Installer menu alongside IExpress.
+* Added InstallForge to the Installer menu alongside InstallShield and SSE Setup.
+* Added Master Packager and Master Packager Developer to the Installer menu alongside Advanced Installer and Setup Factory.
+* Added PACE Suite to the Installer menu alongside InstallAware.
+* Added DNSQuerySniffer to the Network menu alongside the Network Monitoring Utilities.
+* Added Octo Browser to Menu 1 alongside the other Web Crawlers and Scrapers.
+* Added MongoDB and its shell option to Menu 3 alongside Metasploit and Cygwin, including the corresponding setPath template.
+* Added the FTP Comparison and the lists of all TCP and UDP port numbers as well as IP and network protocols in the Comparisons section.
+* Added a brief list of software download aggregator websites to the Comparisons section (for the truly curious).
+* Added The Pirate Bay website to the Comparisons section.
+* Minor fixes.
+
 Patch 1.9.0.3
 
 * Added Avira Antivirus and AVG Antivirus to the AlertAlt menu alongside Avast Antivirus.

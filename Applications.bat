@@ -165,7 +165,7 @@ if /I %input% EQU 95 cls&goto startAvastAviraAndAVGantivirusPromptDeepSubDialerM
 if /I %input% EQU 96 cls&goto startEndpointDefensePromptDeepSubDialerMode
 if /I %input% EQU 97 cls&goto startCCleanerBundlePromptDeepSubDialerMode
 if /I %input% EQU 98 cls&goto startShieldAppsPromptDeepSubDialerMode
-if /I %input% EQU 99 cls&goto startDiskDrillPromptDeepSubDialerMode
+if /I %input% EQU 99 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPromptDeepSubDialerMode
 if /I %input% EQU 1SA set input=Alert-1SA&if exist HitmanPro_A.lnk (start HitmanPro_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1SR set input=Alert-1SR&if exist HitmanPro_R.lnk (start HitmanPro_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1SI set input=Alert-1SI&if exist HitmanPro_I.exe (start HitmanPro_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -222,10 +222,9 @@ if /I %input% EQU 98I cls&goto startShieldAppsIDtheftPreventionPromptDeepSubDial
 if /I %input% EQU 98R cls&goto startShieldAppsPCprivacyShieldPromptDeepSubDialerMode
 if /I %input% EQU 98U cls&goto startShieldAppsPCcleaningUtilityPromptDeepSubDialerMode
 if /I %input% EQU 98S cls&goto startShieldAppsCyberPrivacySuitePromptDeepSubDialerMode
-if /I %input% EQU 99A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 99R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 99I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 99O cls&set input=Alert-99O&goto startUninstallationInstructions
+if /I %input% EQU 99H cls&goto startHDtunePromptDeepSubDialerMode
+if /I %input% EQU 99S cls&goto startHardDiskSentinelPromptDeepSubDialerMode
+if /I %input% EQU 99D cls&goto startDiskDrillPromptDeepSubDialerMode
 if /I %input% EQU 95AA set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 95AR set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 95AI set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -290,6 +289,18 @@ if /I %input% EQU 98SA set input=Alert-98SA&if exist ShieldApps_Cyber_Privacy_Su
 if /I %input% EQU 98SR set input=Alert-98SR&if exist ShieldApps_Cyber_Privacy_Suite_R.lnk (start ShieldApps_Cyber_Privacy_Suite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 98SI set input=Alert-98SI&if exist ShieldApps_Cyber_Privacy_Suite_I.exe (start ShieldApps_Cyber_Privacy_Suite_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 98SO cls&set input=Alert-98SO&goto startUninstallationInstructions
+if /I %input% EQU 99HA set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 99HR set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 99HI set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 99HO set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 99SA set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 99SR set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 99SI set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 99SO set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 99DA set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 99DR set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 99DI set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 99DO cls&set input=Alert-99DO&goto startUninstallationInstructions
 if /I %input% EQU 97CIA set input=Alert-97CIA&if exist CCleaner_I.exe (start CCleaner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 97CIB set input=Alert-97CIB&if exist Piriform_I.exe (start Piriform_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 97RIA set input=Alert-97RIA&if exist Recuva_I.exe (start Recuva_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -1239,7 +1250,7 @@ echo        [38;2;102;255;102m╠════════7) CCleaner/Recuva/Spe
 echo        [38;2;128;255;128m║[0m
 echo        [38;2;153;255;153m╠═════════8) ShieldApps Suite[0m
 echo        [38;2;179;255;179m║[0m
-echo        [38;2;204;255;204m╚╦═════════9) Disk Drill[0m
+echo        [38;2;204;255;204m╚╦═════════9) HD Tune/Hard Disk Sentinel/Disk Drill[0m
 echo        [38;2;230;255;230m ║[0m
 goto :eof
 :menuAlertAlt
@@ -1260,7 +1271,7 @@ if /I %input% EQU 5 cls&goto startAvastAviraAndAVGantivirusPrompt
 if /I %input% EQU 6 cls&goto startEndpointDefensePrompt
 if /I %input% EQU 7 cls&goto startCCleanerBundlePrompt
 if /I %input% EQU 8 cls&goto startShieldAppsPrompt
-if /I %input% EQU 9 cls&goto startDiskDrillPrompt
+if /I %input% EQU 9 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPrompt
 if /I %input% EQU 1A set input=Alert-91A&if exist Aura_A.lnk (start Aura_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1R set input=Alert-91R&if exist Aura_R.lnk (start Aura_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1I set input=Alert-91I&if exist Aura_I.exe (start Aura_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -1293,10 +1304,9 @@ if /I %input% EQU 8I cls&goto startShieldAppsIDtheftPreventionPromptSubDialerMod
 if /I %input% EQU 8R cls&goto startShieldAppsPCprivacyShieldPromptSubDialerMode
 if /I %input% EQU 8U cls&goto startShieldAppsPCcleaningUtilityPromptSubDialerMode
 if /I %input% EQU 8S cls&goto startShieldAppsCyberPrivacySuitePromptSubDialerMode
-if /I %input% EQU 9A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 9R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 9I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 9O cls&set input=Alert-99O&goto startUninstallationInstructions
+if /I %input% EQU 9H cls&goto startHDtunePromptSubDialerMode
+if /I %input% EQU 9S cls&goto startHardDiskSentinelPromptSubDialerMode
+if /I %input% EQU 9D cls&goto startDiskDrillPromptSubDialerMode
 if /I %input% EQU 5AA set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5AR set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5AI set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -1361,6 +1371,18 @@ if /I %input% EQU 8SA set input=Alert-98SA&if exist ShieldApps_Cyber_Privacy_Sui
 if /I %input% EQU 8SR set input=Alert-98SR&if exist ShieldApps_Cyber_Privacy_Suite_R.lnk (start ShieldApps_Cyber_Privacy_Suite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8SI set input=Alert-98SI&if exist ShieldApps_Cyber_Privacy_Suite_I.exe (start ShieldApps_Cyber_Privacy_Suite_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8SO cls&set input=Alert-98SO&goto startUninstallationInstructions
+if /I %input% EQU 9HA set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9HR set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9HI set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9HO set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9SA set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9SR set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9SI set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9SO set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9DA set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9DR set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9DI set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9DO cls&set input=Alert-99DO&goto startUninstallationInstructions
 if /I %input% EQU 7CIA set input=Alert-97CIA&if exist CCleaner_I.exe (start CCleaner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 7CIB set input=Alert-97CIB&if exist Piriform_I.exe (start Piriform_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 7RIA set input=Alert-97RIA&if exist Recuva_I.exe (start Recuva_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -4123,7 +4145,330 @@ if /I %input% EQU R set input=Alert-98SR&if exist ShieldApps_Cyber_Privacy_Suite
 if /I %input% EQU I set input=Alert-98SI&if exist ShieldApps_Cyber_Privacy_Suite_I.exe (start ShieldApps_Cyber_Privacy_Suite_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O cls&set input=Alert-98SO&goto startUninstallationInstructions
 goto :eof
-:startDiskDrillPrompt
+:startHDtuneHardDiskSentinelAndDiskDrillPrompt
+call :banner
+call :menuHDtuneHardDiskSentinelAndDiskDrillPrompt
+call :menuHDtuneHardDiskSentinelAndDiskDrill
+if /I %input% EQU 0 cls&goto startAlertAlt
+if /I %input% EQU H cls&goto startHDtunePrompt1
+if /I %input% EQU S cls&goto startHardDiskSentinelPrompt1
+if /I %input% EQU D cls&goto startDiskDrillPrompt1
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHDtuneHardDiskSentinelAndDiskDrillPrompt
+:startHDtuneHardDiskSentinelAndDiskDrillPromptDeepSubDialerMode
+call :banner
+call :menuHDtuneHardDiskSentinelAndDiskDrillPrompt
+call :menuHDtuneHardDiskSentinelAndDiskDrill
+if /I %input% EQU 0 cls&goto startAlert
+if /I %input% EQU H cls&goto startHDtunePrompt2
+if /I %input% EQU S cls&goto startHardDiskSentinelPrompt2
+if /I %input% EQU D cls&goto startDiskDrillPrompt2
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHDtuneHardDiskSentinelAndDiskDrillPromptDeepSubDialerMode
+:startHDtuneHardDiskSentinelAndDiskDrillPromptDialerMode
+call :banner
+call :menuHDtuneHardDiskSentinelAndDiskDrillPrompt
+call :menuHDtuneHardDiskSentinelAndDiskDrill
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU H cls&goto startHDtunePrompt3
+if /I %input% EQU S cls&goto startHardDiskSentinelPrompt3
+if /I %input% EQU D cls&goto startDiskDrillPrompt3
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHDtuneHardDiskSentinelAndDiskDrillPromptDialerMode
+:menuHDtuneHardDiskSentinelAndDiskDrillPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Depends
+echo     Software Type: Depends
+echo          Category: Depends
+echo      License Type: Proprietary
+echo           Website: Depends
+echo  Founded/Released: Depends
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: HD_Tune_R.lnk, HD_Tune_I.exe, HD_Tune_O.lnk, Hard_Disk_Sentinel_R.lnk, Hard_Disk_Sentinel_I.exe,
+echo                 +: Hard_Disk_Sentinel_O.lnk, Disk_Drill_R.lnk, Disk_Drill_I.exe
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter for HD Tune/Hard Disk Sentinel/Disk Drill ("H/S/D"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuHDtuneHardDiskSentinelAndDiskDrill
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU H goto :eof
+if /I %input% EQU S goto :eof
+if /I %input% EQU D goto :eof
+if /I %input% EQU HA set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HR set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HI set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HO set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SA set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SR set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SI set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SO set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DA set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DR set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DI set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DO cls&set input=Alert-99DO&goto startUninstallationInstructions
+goto :eof
+:startHDtunePrompt1
+call :banner
+call :menuHDtunePrompt
+call :menuHDtune
+if /I %input% EQU 0 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPrompt
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHDtunePrompt1
+:startHDtunePrompt2
+call :banner
+call :menuHDtunePrompt
+call :menuHDtune
+if /I %input% EQU 0 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPromptDeepSubDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHDtunePrompt2
+:startHDtunePrompt3
+call :banner
+call :menuHDtunePrompt
+call :menuHDtune
+if /I %input% EQU 0 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPromptDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHDtunePrompt3
+:startHDtunePromptSubDialerMode
+call :banner
+call :menuHDtunePrompt
+call :menuHDtune
+if /I %input% EQU 0 cls&goto startAlertAlt
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHDtunePromptSubDialerMode
+:startHDtunePromptDeepSubDialerMode
+call :banner
+call :menuHDtunePrompt
+call :menuHDtune
+if /I %input% EQU 0 cls&goto startAlert
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHDtunePromptDeepSubDialerMode
+:startHDtunePromptDialerMode
+call :banner
+call :menuHDtunePrompt
+call :menuHDtune
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHDtunePromptDialerMode
+:menuHDtunePrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: EFD Software
+echo     Software Type: Hard Disk Drive ^& Solid State Drive Utility
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.hdtune.com/
+echo  Founded/Released: 2004
+echo         Publicity: Public
+echo            Status: Inactive
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: HD_Tune_R.lnk, HD_Tune_I.exe, HD_Tune_O.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall HD Tune ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuHDtune
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startHardDiskSentinelPrompt1
+call :banner
+call :menuHardDiskSentinelPrompt
+call :menuHardDiskSentinel
+if /I %input% EQU 0 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPrompt
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHardDiskSentinelPrompt1
+:startHardDiskSentinelPrompt2
+call :banner
+call :menuHardDiskSentinelPrompt
+call :menuHardDiskSentinel
+if /I %input% EQU 0 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPromptDeepSubDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHardDiskSentinelPrompt2
+:startHardDiskSentinelPrompt3
+call :banner
+call :menuHardDiskSentinelPrompt
+call :menuHardDiskSentinel
+if /I %input% EQU 0 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPromptDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHardDiskSentinelPrompt3
+:startHardDiskSentinelPromptSubDialerMode
+call :banner
+call :menuHardDiskSentinelPrompt
+call :menuHardDiskSentinel
+if /I %input% EQU 0 cls&goto startAlertAlt
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHardDiskSentinelPromptSubDialerMode
+:startHardDiskSentinelPromptDeepSubDialerMode
+call :banner
+call :menuHardDiskSentinelPrompt
+call :menuHardDiskSentinel
+if /I %input% EQU 0 cls&goto startAlert
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHardDiskSentinelPromptDeepSubDialerMode
+:startHardDiskSentinelPromptDialerMode
+call :banner
+call :menuHardDiskSentinelPrompt
+call :menuHardDiskSentinel
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHardDiskSentinelPromptDialerMode
+:menuHardDiskSentinelPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Janos Mathe/Heartfelt Development Services
+echo     Software Type: Computer Hard Disk Drive ^& Solid State Drive Monitoring Software
+echo          Category: Trialware
+echo      License Type: Proprietary
+echo           Website: http://hdsentinel.com/
+echo  Founded/Released: 11/01/2005
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Hard_Disk_Sentinel_R.lnk, Hard_Disk_Sentinel_I.exe, Hard_Disk_Sentinel_O.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall Hard Disk Sentinel ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuHardDiskSentinel
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startDiskDrillPrompt1
+call :banner
+call :menuDiskDrillPrompt
+call :menuDiskDrill
+if /I %input% EQU 0 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPrompt
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDiskDrillPrompt1
+:startDiskDrillPrompt2
+call :banner
+call :menuDiskDrillPrompt
+call :menuDiskDrill
+if /I %input% EQU 0 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPromptDeepSubDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDiskDrillPrompt2
+:startDiskDrillPrompt3
+call :banner
+call :menuDiskDrillPrompt
+call :menuDiskDrill
+if /I %input% EQU 0 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPromptDialerMode
+if /I %input% EQU -+ cls&goto startAlertAlt
+if /I %input% EQU +- cls&goto startAlertAlt
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDiskDrillPrompt3
+:startDiskDrillPromptSubDialerMode
 call :banner
 call :menuDiskDrillPrompt
 call :menuDiskDrill
@@ -4134,7 +4479,7 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startDiskDrillPrompt
+cls&goto startDiskDrillPromptSubDialerMode
 :startDiskDrillPromptDeepSubDialerMode
 call :banner
 call :menuDiskDrillPrompt
@@ -4183,10 +4528,10 @@ goto :eof
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU O cls&set input=Alert-99O&goto startUninstallationInstructions
+if /I %input% EQU A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O cls&set input=Alert-99DO&goto startUninstallationInstructions
 goto :eof
 :: Background Section
 :startBackground
@@ -4216,9 +4561,9 @@ echo        [38;2;0;255;0m╠══════5) Advanced File Managers       
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇[0m
 echo        [38;2;51;255;51m╠═══════6) Opera Browser/GX            ⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉[0m
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉[0m
-echo        [38;2;102;255;102m╠════════7) UltraSearch[0m
+echo        [38;2;102;255;102m╠════════7) Everything/UltraSearch[0m
 echo        [38;2;128;255;128m║[0m
-echo        [38;2;153;255;153m╠═════════8) Wireguard/OpenVPN[0m
+echo        [38;2;153;255;153m╠═════════8) Wireguard/OpenVPN/QRVPN[0m
 echo        [38;2;179;255;179m║[0m
 echo        [38;2;204;255;204m╚╦═════════9) Basic Unicode/Hex Editors[0m
 echo        [38;2;230;255;230m ║[0m
@@ -4237,7 +4582,7 @@ if /I %input% EQU 3 cls&goto startQuickFlowPrompt
 if /I %input% EQU 4 cls&goto startSamsungAndMotorolaPrompt
 if /I %input% EQU 5 cls&goto startAdvancedFileManagerPrompt
 if /I %input% EQU 6 cls&goto startOperaPrompt
-if /I %input% EQU 7 cls&goto startUltraSearchPrompt
+if /I %input% EQU 7 cls&goto startEverythingAndUltraSearchPrompt
 if /I %input% EQU 8 cls&goto startManualVPNprompt
 if /I %input% EQU 9 cls&goto startBasicUnicodeAndHexEditorsPrompt
 if /I %input% EQU 1Z cls&goto start7-ZipFMpromptSubDialerMode
@@ -4267,12 +4612,11 @@ if /I %input% EQU 5K cls&goto startKeyRemapperPromptSubDialerMode
 if /I %input% EQU 5H cls&goto startSharpKeysPromptSubDialerMode
 if /I %input% EQU 6B cls&goto startOperaBrowserPrompt
 if /I %input% EQU 6G cls&goto startOperaGXprompt
-if /I %input% EQU 7A set input=Background-7A&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 7R set input=Background-7R&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 7I set input=Background-7I&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 7O set input=Background-7O&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7E cls&goto startEverythingPromptSubDialerMode
+if /I %input% EQU 7U cls&goto startUltraSearchPromptSubDialerMode
 if /I %input% EQU 8W cls&goto startWireGuardPromptSubDialerMode
 if /I %input% EQU 8O cls&goto startOpenVPNpromptSubDialerMode
+if /I %input% EQU 8Q cls&goto startQRVPNpromptSubDialerMode
 if /I %input% EQU 9M cls&goto startNotepadPromptSubDialerMode
 if /I %input% EQU 9P cls&goto startNotepadPlusPlusPromptSubDialerMode
 if /I %input% EQU 9B cls&goto startBabelPadPromptSubDialerMode
@@ -4339,6 +4683,14 @@ if /I %input% EQU 6GA set input=Background-6GA&if exist Opera_GX_A.lnk (start Op
 if /I %input% EQU 6GR set input=Background-6GR&if exist Opera_GX_R.lnk (start Opera_GX_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6GI set input=Background-6GI&if exist Opera_GX_I.exe (start Opera_GX_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6GO cls&set input=Background-6GO&goto startUninstallationInstructions
+if /I %input% EQU 7EA set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7ER set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7EI set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7EO set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7UA set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7UR set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7UI set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7UO set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8WA set input=Background-8WA&if exist WireGuard_A.lnk (start WireGuard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8WR set input=Background-8WR&if exist WireGuard_R.lnk (start WireGuard_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8WI set input=Background-8WI&if exist WireGuard_I.exe (start WireGuard_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -4347,6 +4699,10 @@ if /I %input% EQU 8OA set input=Background-8OA&if exist OpenVPN_A.lnk (start Ope
 if /I %input% EQU 8OR set input=Background-8OR&if exist OpenVPN_R.lnk (start OpenVPN_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8OI set input=Background-8OI&if exist OpenVPN_I.msi (start OpenVPN_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8OO set input=Background-8OO&if exist OpenVPN_I.msi (start OpenVPN_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8QA set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8QR set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8QI set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8QO set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 9MA set input=Background-9MA&if exist Notepad_A.lnk (start Notepad_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 9MR set input=Background-9MR&if exist Notepad_R.lnk (start Notepad_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 9PA set input=Background-9PA&if exist Notepad++_A.lnk (start Notepad++_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -7565,7 +7921,171 @@ if /I %input% EQU R set input=Background-6GR&if exist Opera_GX_R.lnk (start Oper
 if /I %input% EQU I set input=Background-6GI&if exist Opera_GX_I.exe (start Opera_GX_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O cls&set input=Background-6GO&goto startUninstallationInstructions
 goto :eof
-:startUltraSearchPrompt
+:startEverythingAndUltraSearchPrompt
+call :banner
+call :menuEverythingAndUltraSearchPrompt
+call :menuEverythingAndUltraSearch
+if /I %input% EQU 0 cls&goto startBackground
+if /I %input% EQU E cls&goto startEverythingPrompt1
+if /I %input% EQU U cls&goto startUltraSearchPrompt1
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startEverythingAndUltraSearchPrompt
+:startEverythingAndUltraSearchPromptDialerMode
+call :banner
+call :menuEverythingAndUltraSearchPrompt
+call :menuEverythingAndUltraSearch
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU E cls&goto startEverythingPrompt2
+if /I %input% EQU U cls&goto startUltraSearchPrompt2
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startEverythingAndUltraSearchPromptDialerMode
+:menuEverythingAndUltraSearchPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Depends
+echo     Software Type: Depends
+echo          Category: Depends
+echo      License Type: Depends
+echo           Website: Depends
+echo  Founded/Released: Depends
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Everything_R.lnk, Everything_I.exe, Everything_O.lnk,
+echo                 +: UltraSearch_R.lnk, UltraSearch_I.exe, UltraSearch_O.lnk
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter for Everything/UltraSearch ("E/U"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuEverythingAndUltraSearch
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU E goto :eof
+if /I %input% EQU U goto :eof
+if /I %input% EQU EA set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ER set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU EI set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU EO set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UA set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UR set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UI set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UO set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startEverythingPrompt1
+call :banner
+call :menuEverythingPrompt
+call :menuEverything
+if /I %input% EQU 0 cls&goto startEverythingAndUltraSearchPrompt
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startEverythingPrompt1
+:startEverythingPrompt2
+call :banner
+call :menuEverythingPrompt
+call :menuEverything
+if /I %input% EQU 0 cls&goto startEverythingAndUltraSearchPromptDialerMode
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startEverythingPrompt2
+:startEverythingPromptSubDialerMode
+call :banner
+call :menuEverythingPrompt
+call :menuEverything
+if /I %input% EQU 0 cls&goto startBackground
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startEverythingPromptSubDialerMode
+:startEverythingPromptDialerMode
+call :banner
+call :menuEverythingPrompt
+call :menuEverything
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startEverythingPromptDialerMode
+:menuEverythingPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: David Carpenter/voidtools
+echo     Software Type: Desktop Search Utility for Windows
+echo          Category: Freeware
+echo      License Type: MIT License
+echo           Website: https://www.voidtools.com/
+echo  Founded/Released: 12/22/2004
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Everything_R.lnk, Everything_I.exe, Everything_O.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall Everything ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuEverything
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startUltraSearchPrompt1
+call :banner
+call :menuUltraSearchPrompt
+call :menuUltraSearch
+if /I %input% EQU 0 cls&goto startEverythingAndUltraSearchPrompt
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startUltraSearchPrompt1
+:startUltraSearchPrompt2
+call :banner
+call :menuUltraSearchPrompt
+call :menuUltraSearch
+if /I %input% EQU 0 cls&goto startEverythingAndUltraSearchPromptDialerMode
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startUltraSearchPrompt2
+:startUltraSearchPromptSubDialerMode
 call :banner
 call :menuUltraSearchPrompt
 call :menuUltraSearch
@@ -7576,7 +8096,7 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startUltraSearchPrompt
+cls&goto startUltraSearchPromptSubDialerMode
 :startUltraSearchPromptDialerMode
 call :banner
 call :menuUltraSearchPrompt
@@ -7613,10 +8133,10 @@ goto :eof
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=Background-7A&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU R set input=Background-7R&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU I set input=Background-7I&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU O set input=Background-7O&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startManualVPNprompt
 call :banner
@@ -7625,6 +8145,7 @@ call :menuManualVPN
 if /I %input% EQU 0 cls&goto startBackground
 if /I %input% EQU W cls&goto startWireGuardPrompt1
 if /I %input% EQU O cls&goto startOpenVPNprompt1
+if /I %input% EQU Q cls&goto startQRVPNprompt1
 if /I %input% EQU -+ cls&goto startBackground
 if /I %input% EQU +- cls&goto startBackground
 call :menuAuxiliaryCommands
@@ -7639,6 +8160,7 @@ call :menuManualVPN
 if /I %input% EQU 0 cls&goto startStatusRedirectManager
 if /I %input% EQU W cls&goto startWireGuardPrompt2
 if /I %input% EQU O cls&goto startOpenVPNprompt2
+if /I %input% EQU Q cls&goto startQRVPNprompt2
 if /I %input% EQU -+ cls&goto startBackground
 if /I %input% EQU +- cls&goto startBackground
 call :menuAuxiliaryCommands
@@ -7649,21 +8171,21 @@ cls&goto startManualVPNpromptDialerMode
 :menuManualVPNprompt
 echo ------------------------------------------------------------------------------------------------------------------------
 echo  Author/Developer: Depends
-echo     Software Type: Programmable VPN
+echo     Software Type: Depends
 echo          Category: Freeware
-echo      License Type: GNU GPL-2.0
+echo      License Type: Depends
 echo           Website: Depends
 echo  Founded/Released: Depends
 echo         Publicity: Public
 echo            Status: Active
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: WireGuard_R.lnk, WireGuard_I.exe
+echo  Target Filenames: WireGuard_R.lnk, WireGuard_I.exe, OpenVPN_R.lnk, OpenVPN_I.msi, QRVPN_R.lnk, QRVPN_I.exe, QRVPN_O.lnk
 echo   Additional Info: 
 echo                 +: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for WireGuard/OpenVPN ("W/O"). Input zero ("0") to cancel.
+echo Input the letter for WireGuard/OpenVPN/QRVPN ("W/O/Q"). Input zero ("0") to cancel.
 echo.
 goto :eof
 :menuManualVPN
@@ -7672,6 +8194,7 @@ set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU W goto :eof
 if /I %input% EQU O goto :eof
+if /I %input% EQU Q goto :eof
 if /I %input% EQU WA set input=Background-8WA&if exist WireGuard_A.lnk (start WireGuard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU WR set input=Background-8WR&if exist WireGuard_R.lnk (start WireGuard_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU WI set input=Background-8WI&if exist WireGuard_I.exe (start WireGuard_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -7680,6 +8203,10 @@ if /I %input% EQU OA set input=Background-8OA&if exist OpenVPN_A.lnk (start Open
 if /I %input% EQU OR set input=Background-8OR&if exist OpenVPN_R.lnk (start OpenVPN_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU OI set input=Background-8OI&if exist OpenVPN_I.msi (start OpenVPN_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU OO set input=Background-8OO&if exist OpenVPN_I.msi (start OpenVPN_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QA set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QR set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QI set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QO set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startWireGuardPrompt1
 call :banner
@@ -7834,6 +8361,83 @@ if /I %input% EQU A set input=Background-8OA&if exist OpenVPN_A.lnk (start OpenV
 if /I %input% EQU R set input=Background-8OR&if exist OpenVPN_R.lnk (start OpenVPN_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU I set input=Background-8OI&if exist OpenVPN_I.msi (start OpenVPN_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O set input=Background-8OO&if exist OpenVPN_I.msi (start OpenVPN_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startQRVPNprompt1
+call :banner
+call :menuQRVPNprompt
+call :menuQRVPN
+if /I %input% EQU 0 cls&goto startManualVPNprompt
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startQRVPNprompt1
+:startQRVPNprompt2
+call :banner
+call :menuQRVPNprompt
+call :menuQRVPN
+if /I %input% EQU 0 cls&goto startManualVPNpromptDialerMode
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startQRVPNprompt2
+:startQRVPNpromptSubDialerMode
+call :banner
+call :menuQRVPNprompt
+call :menuQRVPN
+if /I %input% EQU 0 cls&goto startBackground
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startQRVPNpromptSubDialerMode
+:startQRVPNpromptDialerMode
+call :banner
+call :menuQRVPNprompt
+call :menuQRVPN
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startBackground
+if /I %input% EQU +- cls&goto startBackground
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startQRVPNpromptDialerMode
+:menuQRVPNprompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: VentoByte SL
+echo     Software Type: Multi-Platform Application for Self-Deployment of VPN Clients/Servers
+echo          Category: Freeware
+echo      License Type: MIT License
+echo           Website: https://qrvpn.com/
+echo  Founded/Released: 04/03/2025
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: QRVPN_R.lnk, QRVPN_I.exe, QRVPN_O.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall QRVPN ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuQRVPN
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startBasicUnicodeAndHexEditorsPrompt
 call :banner
@@ -18855,7 +19459,7 @@ echo        [38;2;255;255;255m╔═0) Exit Installer Menu               ⠀⠀
 echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟[0m
 echo        [38;2;204;255;204m╠══1) InstalledPackagesView            ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀[0m
 echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹[0m
-echo        [38;2;153;255;153m╠═══2) IExpress                        ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
+echo        [38;2;153;255;153m╠═══2) IExpress/Orca                   ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
 echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁[0m
 echo        [38;2;102;255;102m╠════3) Inno Tools                     ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇[0m
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠[0m
@@ -18865,11 +19469,11 @@ echo        [38;2;0;255;0m╠══════5) WiX Toolset                  
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇[0m
 echo        [38;2;51;255;51m╠═══════6) CreateInstall/DRPU Tools    ⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉[0m
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉[0m
-echo        [38;2;102;255;102m╠════════7) InstallShield/SSE Setup[0m
+echo        [38;2;102;255;102m╠════════7) InstallForge/InstallShield/SSE Setup[0m
 echo        [38;2;128;255;128m║[0m
-echo        [38;2;153;255;153m╠═════════8) Advanced Installer/Setup Factory[0m
+echo        [38;2;153;255;153m╠═════════8) Advanced Installer/Setup Factory/Master Packager[0m
 echo        [38;2;179;255;179m║[0m
-echo        [38;2;204;255;204m╚╦═════════9) InstallAware[0m
+echo        [38;2;204;255;204m╚╦═════════9) PACE Suite/InstallAware[0m
 echo        [38;2;230;255;230m ║[0m
 goto :eof
 :menuInstaller
@@ -18881,18 +19485,18 @@ if /I %input% EQU + cls&goto startNetwork
 if /I %input% EQU ++ cls&goto startOmega
 if /I %input% EQU +++ cls&goto startWorkspace
 if /I %input% EQU 1 cls&goto startInstalledPackagesViewPrompt
-if /I %input% EQU 2 cls&goto startIExpressPrompt
+if /I %input% EQU 2 cls&goto startIExpressAndOrcaPrompt
 if /I %input% EQU 3 cls&goto startInnoToolsPrompt
 if /I %input% EQU 4 cls&goto startNSISAndInstall4jPrompt
 if /I %input% EQU 5 cls&goto startWiXtoolsetPrompt
 if /I %input% EQU 6 cls&goto startCreateInstallAndDRPUtoolsPrompt
-if /I %input% EQU 7 cls&goto startInstallShieldAndSSEsetupPrompt
-if /I %input% EQU 8 cls&goto startAdvancedInstallerAndSetupFactoryPrompt
-if /I %input% EQU 9 cls&goto startInstallAwarePrompt
+if /I %input% EQU 7 cls&goto startInstallForgeInstallShieldAndSSEsetupPrompt
+if /I %input% EQU 8 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
+if /I %input% EQU 9 cls&goto startPACEandInstallAwarePrompt
 if /I %input% EQU 1A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1R set input=Installer-1R&if exist InstalledPackagesView_R.lnk (start InstalledPackagesView_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 2A set input=Installer-2A&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 2R set input=Installer-2R&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2I cls&goto startIExpressPromptSubDialerMode
+if /I %input% EQU 2O cls&goto startOrcaPromptSubDialerMode
 if /I %input% EQU 3I cls&goto startInnoSetupPromptSubDialerMode
 if /I %input% EQU 3P cls&goto startISXPMpromptSubDialerMode
 if /I %input% EQU 3E cls&goto startInnoExtractorPromptSubDialerMode
@@ -18907,14 +19511,18 @@ if /I %input% EQU 5O cls&set input=Installer-5O&goto startUninstallationInstruct
 if /I %input% EQU 6C cls&goto startCreateInstallPromptSubDialerMode
 if /I %input% EQU 6S cls&goto startSetupCreatorPromptSubDialerMode
 if /I %input% EQU 6M cls&goto startMSItoEXEcreatorPromptSubDialerMode
+if /I %input% EQU 7F cls&goto startInstallForgePromptSubDialerMode
 if /I %input% EQU 7I cls&goto startInstallShieldPromptSubDialerMode
 if /I %input% EQU 7S cls&goto startSSEsetupPromptSubDialerMode
 if /I %input% EQU 8A cls&goto startAdvancedInstallerPromptSubDialerMode
 if /I %input% EQU 8S cls&goto startSetupFactoryPromptSubDialerMode
-if /I %input% EQU 9A set input=Installer-9A&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 9R set input=Installer-9R&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 9I set input=Installer-9I&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 9O set input=Installer-9O&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8M cls&goto startMasterPackagerPromptSubDialerMode
+if /I %input% EQU 9P cls&goto startPACEsuitePromptSubDialerMode
+if /I %input% EQU 9I cls&goto startInstallAwarePromptSubDialerMode
+if /I %input% EQU 2IA set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2IR set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2OA set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2OR set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3IA set input=Installer-3IA&if exist Inno_Setup_A.lnk (start Inno_Setup_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3IR set input=Installer-3IR&if exist Inno_Setup_R.lnk (start Inno_Setup_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3II set input=Installer-3II&if exist Inno_Setup_I.exe (start Inno_Setup_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -18955,6 +19563,8 @@ if /I %input% EQU 6MA set input=Installer-6MA&if exist MSI_to_EXE_Creator_A.lnk 
 if /I %input% EQU 6MR set input=Installer-6MR&if exist MSI_to_EXE_Creator_R.lnk (start MSI_to_EXE_Creator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6MI set input=Installer-6MI&if exist MSI_to_EXE_Creator_I.exe (start MSI_to_EXE_Creator_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6MO set input=Installer-6MO&if exist MSI_to_EXE_Creator_O.lnk (start MSI_to_EXE_Creator_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FG cls&goto startInstallForgeGUIpromptSubDialerMode
+if /I %input% EQU 7FC cls&goto startInstallForgeCLIpromptSubDialerMode
 if /I %input% EQU 7IA set input=Installer-7IA&if exist InstallShield_A.lnk (start InstallShield_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 7IR set input=Installer-7IR&if exist InstallShield_R.lnk (start InstallShield_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 7II set input=Installer-7II&if exist InstallShield_I.exe (start InstallShield_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -18963,6 +19573,10 @@ if /I %input% EQU 7SA set input=Installer-7SA&if exist SSE_Setup_A.lnk (start SS
 if /I %input% EQU 7SR set input=Installer-7SR&if exist SSE_Setup_R.lnk (start SSE_Setup_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 7SI set input=Installer-7SI&if exist SSE_Setup_I.exe (start SSE_Setup_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 7SO set input=Installer-7SO&if exist SSE_Setup_O.lnk (start SSE_Setup_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MA cls&goto startMasterPackagerRunAdminPromptSubDialerMode
+if /I %input% EQU 8MR cls&goto startMasterPackagerRunPromptSubDialerMode
+if /I %input% EQU 8MI cls&goto startMasterPackagerInstallPromptSubDialerMode
+if /I %input% EQU 8MO cls&goto startMasterPackagerUninstallPromptSubDialerMode
 if /I %input% EQU 8AA set input=Installer-8AA&if exist Advanced_Installer_A.lnk (start Advanced_Installer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8AR set input=Installer-8AR&if exist Advanced_Installer_R.lnk (start Advanced_Installer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8AI set input=Installer-8AI&if exist Advanced_Installer_I.msi (start Advanced_Installer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -18971,6 +19585,52 @@ if /I %input% EQU 8SA set input=Installer-8SA&if exist Setup_Factory_A.lnk (star
 if /I %input% EQU 8SR set input=Installer-8SR&if exist Setup_Factory_R.lnk (start Setup_Factory_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8SI set input=Installer-8SI&if exist Setup_Factory_I.exe (start Setup_Factory_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8SO cls&set input=Installer-8SO&goto startUninstallationInstructions
+if /I %input% EQU 9PA cls&goto startPACEsuiteRunAdminPromptSubDialerMode
+if /I %input% EQU 9PR cls&goto startPACEsuiteRunPromptSubDialerMode
+if /I %input% EQU 9PI set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PO set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9IA set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9IR set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9II set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9IO set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FGA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FGR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FGI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FGO cls&set input=Installer-7FGO&goto startUninstallationInstructions
+if /I %input% EQU 7FCA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FCR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FCI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FCO cls&set input=Installer-7FCO&goto startUninstallationInstructions
+if /I %input% EQU 8MAP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MAR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MAT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MAW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MAD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MRP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MRR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MRT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MRW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MRD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MIP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MOP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8MOD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PAS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PAD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PAM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PAX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PAP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PAQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PAL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PAR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PRS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PRD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PRM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PRX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PRP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PRQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PRL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9PRR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startInstalledPackagesViewPrompt
 call :banner
@@ -19023,7 +19683,90 @@ if /I %input% EQU 0 goto :eof
 if /I %input% EQU A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU R set input=Installer-1R&if exist InstalledPackagesView_R.lnk (start InstalledPackagesView_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
-:startIExpressPrompt
+:startIExpressAndOrcaPrompt
+call :banner
+call :menuIExpressAndOrcaPrompt
+call :menuIExpressAndOrca
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU I cls&goto startIExpressPrompt1
+if /I %input% EQU O cls&goto startOrcaPrompt1
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startIExpressAndOrcaPrompt
+:startIExpressAndOrcaPromptDialerMode
+call :banner
+call :menuIExpressAndOrcaPrompt
+call :menuIExpressAndOrca
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU I cls&goto startIExpressPrompt2
+if /I %input% EQU O cls&goto startOrcaPrompt2
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startIExpressAndOrcaPromptDialerMode
+:menuIExpressAndOrcaPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Microsoft Corporation
+echo     Software Type: Default EXE Installer Manager and MSI Database Editor for Windows
+echo          Category: Freeware
+echo      License Type: Proprietary
+echo           Website: N/A
+echo  Founded/Released: 1983
+echo         Publicity: N/A
+echo            Status: N/A
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: IExpress_R.lnk, Orca_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter for IExpress/Orca ("I/O"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuIExpressAndOrca
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU I goto :eof
+if /I %input% EQU O goto :eof
+if /I %input% EQU IA set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IR set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OA set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OR set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startIExpressPrompt1
+call :banner
+call :menuIExpressPrompt
+call :menuIExpress
+if /I %input% EQU 0 cls&goto startIExpressAndOrcaPrompt
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startIExpressPrompt1
+:startIExpressPrompt2
+call :banner
+call :menuIExpressPrompt
+call :menuIExpress
+if /I %input% EQU 0 cls&goto startIExpressAndOrcaPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startIExpressPrompt2
+:startIExpressPromptSubDialerMode
 call :banner
 call :menuIExpressPrompt
 call :menuIExpress
@@ -19034,7 +19777,7 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startIExpressPrompt
+cls&goto startIExpressPromptSubDialerMode
 :startIExpressPromptDialerMode
 call :banner
 call :menuIExpressPrompt
@@ -19071,8 +19814,83 @@ goto :eof
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=Installer-2A&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU R set input=Installer-2R&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startOrcaPrompt1
+call :banner
+call :menuOrcaPrompt
+call :menuOrca
+if /I %input% EQU 0 cls&goto startIExpressAndOrcaPrompt
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startOrcaPrompt1
+:startOrcaPrompt2
+call :banner
+call :menuOrcaPrompt
+call :menuOrca
+if /I %input% EQU 0 cls&goto startIExpressAndOrcaPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startOrcaPrompt2
+:startOrcaPromptSubDialerMode
+call :banner
+call :menuOrcaPrompt
+call :menuOrca
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startOrcaPromptSubDialerMode
+:startOrcaPromptDialerMode
+call :banner
+call :menuOrcaPrompt
+call :menuOrca
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startOrcaPromptDialerMode
+:menuOrcaPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Microsoft Corporation
+echo     Software Type: MSI Database Editor for Windows (requires Windows SDK installation)
+echo          Category: Freeware
+echo      License Type: Proprietary
+echo           Website: N/A
+echo  Founded/Released: 1983
+echo         Publicity: N/A
+echo            Status: N/A
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Orca_R.lnk
+echo   Additional Info: Orca does have an installer, but it only exists/executes from its original Windows SDK folder.
+echo                 +: Installer Directory: "C:\Program Files (x86)\Windows Kits\10\bin\SDK_VERSION\x86"
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run Orca ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuOrca
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startInnoToolsPrompt
 call :banner
@@ -20189,35 +21007,41 @@ if /I %input% EQU R set input=Installer-6MR&if exist MSI_to_EXE_Creator_R.lnk (s
 if /I %input% EQU I set input=Installer-6MI&if exist MSI_to_EXE_Creator_I.exe (start MSI_to_EXE_Creator_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O set input=Installer-6MO&if exist MSI_to_EXE_Creator_O.lnk (start MSI_to_EXE_Creator_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
-:startInstallShieldAndSSEsetupPrompt
+:startInstallForgeInstallShieldAndSSEsetupPrompt
 call :banner
-call :menuInstallShieldAndSSEsetupPrompt
-call :menuInstallShieldAndSSEsetup
+call :menuInstallForgeInstallShieldAndSSEsetupPrompt
+call :menuInstallForgeInstallShieldAndSSEsetup
 if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU F cls&goto startInstallForgePrompt1
 if /I %input% EQU I cls&goto startInstallShieldPrompt1
 if /I %input% EQU S cls&goto startSSEsetupPrompt1
+if /I %input% EQU FG cls&goto startInstallForgeGUIprompt1
+if /I %input% EQU FC cls&goto startInstallForgeCLIprompt1
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startInstallShieldAndSSEsetupPrompt
-:startInstallShieldAndSSEsetupPromptDialerMode
+cls&goto startInstallForgeInstallShieldAndSSEsetupPrompt
+:startInstallForgeInstallShieldAndSSEsetupPromptDialerMode
 call :banner
-call :menuInstallShieldAndSSEsetupPrompt
-call :menuInstallShieldAndSSEsetup
+call :menuInstallForgeInstallShieldAndSSEsetupPrompt
+call :menuInstallForgeInstallShieldAndSSEsetup
 if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU F cls&goto startInstallForgePrompt2
 if /I %input% EQU I cls&goto startInstallShieldPrompt2
 if /I %input% EQU S cls&goto startSSEsetupPrompt2
+if /I %input% EQU FG cls&goto startInstallForgeGUIprompt2
+if /I %input% EQU FC cls&goto startInstallForgeCLIprompt2
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startInstallShieldAndSSEsetupPromptDialerMode
-:menuInstallShieldAndSSEsetupPrompt
+cls&goto startInstallForgeInstallShieldAndSSEsetupPromptDialerMode
+:menuInstallForgeInstallShieldAndSSEsetupPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
 echo  Author/Developer: Depends
 echo     Software Type: Depends
@@ -20229,20 +21053,23 @@ echo         Publicity: Public
 echo            Status: Active
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: InstallShield_R.lnk, InstallShield_I.exe, SSE_Setup_R.lnk, SSE_Setup_I.exe, SSE_Setup_O.lnk
+echo  Target Filenames: InstallForge_GUI_R, InstallForge_CLI_R, InstallForge_I.exe,
+echo                 +: InstallShield_R.lnk, InstallShield_I.exe, SSE_Setup_R.lnk, SSE_Setup_I.exe, SSE_Setup_O.lnk
 echo   Additional Info: 
-echo                 +: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for InstallShield/SSEsetup ("I/S"). Input zero ("0") to cancel.
+echo Input the letter for InstallForge/InstallShield/SSEsetup ("F/I/S"). Input zero ("0") to cancel.
 echo.
 goto :eof
-:menuInstallShieldAndSSEsetup
+:menuInstallForgeInstallShieldAndSSEsetup
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
+if /I %input% EQU F goto :eof
 if /I %input% EQU I goto :eof
 if /I %input% EQU S goto :eof
+if /I %input% EQU FG goto :eof
+if /I %input% EQU FC goto :eof
 if /I %input% EQU IA set input=Installer-7IA&if exist InstallShield_A.lnk (start InstallShield_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU IR set input=Installer-7IR&if exist InstallShield_R.lnk (start InstallShield_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU II set input=Installer-7II&if exist InstallShield_I.exe (start InstallShield_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -20251,12 +21078,361 @@ if /I %input% EQU SA set input=Installer-7SA&if exist SSE_Setup_A.lnk (start SSE
 if /I %input% EQU SR set input=Installer-7SR&if exist SSE_Setup_R.lnk (start SSE_Setup_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU SI set input=Installer-7SI&if exist SSE_Setup_I.exe (start SSE_Setup_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU SO set input=Installer-7SO&if exist SSE_Setup_O.lnk (start SSE_Setup_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FGA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FGR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FGI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FGO cls&set input=Installer-7FGO&goto startUninstallationInstructions
+if /I %input% EQU FCA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FCR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FCI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FCO cls&set input=Installer-7FCO&goto startUninstallationInstructions
+goto :eof
+:startInstallForgePrompt1
+call :banner
+call :menuInstallForgePrompt
+call :menuInstallForge
+if /I %input% EQU 0 cls&goto startInstallForgeInstallShieldAndSSEsetupPrompt
+if /I %input% EQU G cls&goto startInstallForgeGUIpromptA
+if /I %input% EQU C cls&goto startInstallForgeCLIpromptA
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgePrompt1
+:startInstallForgePrompt2
+call :banner
+call :menuInstallForgePrompt
+call :menuInstallForge
+if /I %input% EQU 0 cls&goto startInstallForgeInstallShieldAndSSEsetupPromptDialerMode
+if /I %input% EQU G cls&goto startInstallForgeGUIpromptB
+if /I %input% EQU C cls&goto startInstallForgeCLIpromptB
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgePrompt2
+:startInstallForgePromptSubDialerMode
+call :banner
+call :menuInstallForgePrompt
+call :menuInstallForge
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU G cls&goto startInstallForgeGUIpromptC
+if /I %input% EQU C cls&goto startInstallForgeCLIpromptC
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgePromptSubDialerMode
+:startInstallForgePromptDialerMode
+call :banner
+call :menuInstallForgePrompt
+call :menuInstallForge
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU G cls&goto startInstallForgeGUIpromptD
+if /I %input% EQU C cls&goto startInstallForgeCLIpromptD
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgePromptDialerMode
+:menuInstallForgePrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Soner Boztas ^& Contributors
+echo     Software Type: Free Setup Creator for Windows
+echo          Category: Freeware
+echo      License Type: Proprietary
+echo           Website: https://installforge.net/
+echo  Founded/Released: 03/15/2007
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: InstallForge_GUI_R, InstallForge_CLI_R, InstallForge_I.exe
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the InstallForge interface ("G/C") you wish to run at the time. Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuInstallForge
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU G goto :eof
+if /I %input% EQU C goto :eof
+if /I %input% EQU GA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GO cls&set input=Installer-7FGO&goto startUninstallationInstructions
+if /I %input% EQU CA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CO cls&set input=Installer-7FCO&goto startUninstallationInstructions
+goto :eof
+:startInstallForgeGUIpromptA
+call :banner
+call :menuInstallForgeGUIprompt
+call :menuInstallForgeGUI
+if /I %input% EQU 0 cls&goto startInstallForgePrompt1
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeGUIpromptA
+:startInstallForgeGUIpromptB
+call :banner
+call :menuInstallForgeGUIprompt
+call :menuInstallForgeGUI
+if /I %input% EQU 0 cls&goto startInstallForgePrompt2
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeGUIpromptB
+:startInstallForgeGUIpromptC
+call :banner
+call :menuInstallForgeGUIprompt
+call :menuInstallForgeGUI
+if /I %input% EQU 0 cls&goto startInstallForgePromptSubDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeGUIpromptC
+:startInstallForgeGUIpromptD
+call :banner
+call :menuInstallForgeGUIprompt
+call :menuInstallForgeGUI
+if /I %input% EQU 0 cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeGUIpromptD
+:startInstallForgeGUIprompt1
+call :banner
+call :menuInstallForgeGUIprompt
+call :menuInstallForgeGUI
+if /I %input% EQU 0 cls&goto startInstallForgeInstallShieldAndSSEsetupPrompt
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeGUIprompt1
+:startInstallForgeGUIprompt2
+call :banner
+call :menuInstallForgeGUIprompt
+call :menuInstallForgeGUI
+if /I %input% EQU 0 cls&goto startInstallForgeInstallShieldAndSSEsetupPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeGUIprompt2
+:startInstallForgeGUIpromptSubDialerMode
+call :banner
+call :menuInstallForgeGUIprompt
+call :menuInstallForgeGUI
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeGUIpromptSubDialerMode
+:startInstallForgeGUIpromptDialerMode
+call :banner
+call :menuInstallForgeGUIprompt
+call :menuInstallForgeGUI
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeGUIpromptDialerMode
+:menuInstallForgeGUIprompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Soner Boztas ^& Contributors
+echo     Software Type: Free Setup Creator for Windows
+echo          Category: Freeware
+echo      License Type: Proprietary
+echo           Website: https://installforge.net/
+echo  Founded/Released: 03/15/2007
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: InstallForge_GUI_R, InstallForge_I.exe
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall InstallForge ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuInstallForgeGUI
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O cls&set input=Installer-7FGO&goto startUninstallationInstructions
+goto :eof
+:startInstallForgeCLIpromptA
+call :banner
+call :menuInstallForgeCLIprompt
+call :menuInstallForgeCLI
+if /I %input% EQU 0 cls&goto startInstallForgePrompt1
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeCLIpromptA
+:startInstallForgeCLIpromptB
+call :banner
+call :menuInstallForgeCLIprompt
+call :menuInstallForgeCLI
+if /I %input% EQU 0 cls&goto startInstallForgePrompt2
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeCLIpromptB
+:startInstallForgeCLIpromptC
+call :banner
+call :menuInstallForgeCLIprompt
+call :menuInstallForgeCLI
+if /I %input% EQU 0 cls&goto startInstallForgePromptSubDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeCLIpromptC
+:startInstallForgeCLIpromptD
+call :banner
+call :menuInstallForgeCLIprompt
+call :menuInstallForgeCLI
+if /I %input% EQU 0 cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeCLIpromptD
+:startInstallForgeCLIprompt1
+call :banner
+call :menuInstallForgeCLIprompt
+call :menuInstallForgeCLI
+if /I %input% EQU 0 cls&goto startInstallForgeInstallShieldAndSSEsetupPrompt
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeCLIprompt1
+:startInstallForgeCLIprompt2
+call :banner
+call :menuInstallForgeCLIprompt
+call :menuInstallForgeCLI
+if /I %input% EQU 0 cls&goto startInstallForgeInstallShieldAndSSEsetupPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeCLIprompt2
+:startInstallForgeCLIpromptSubDialerMode
+call :banner
+call :menuInstallForgeCLIprompt
+call :menuInstallForgeCLI
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeCLIpromptSubDialerMode
+:startInstallForgeCLIpromptDialerMode
+call :banner
+call :menuInstallForgeCLIprompt
+call :menuInstallForgeCLI
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallForgeCLIpromptDialerMode
+:menuInstallForgeCLIprompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Soner Boztas ^& Contributors
+echo     Software Type: Free Setup Creator for Windows
+echo          Category: Freeware
+echo      License Type: Proprietary
+echo           Website: https://installforge.net/
+echo  Founded/Released: 03/15/2007
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: InstallForge_CLI_R, InstallForge_I.exe
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall InstallForge ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuInstallForgeCLI
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O cls&set input=Installer-7FCO&goto startUninstallationInstructions
 goto :eof
 :startInstallShieldPrompt1
 call :banner
 call :menuInstallShieldPrompt
 call :menuInstallShield
-if /I %input% EQU 0 cls&goto startInstallShieldAndSSEsetupPrompt
+if /I %input% EQU 0 cls&goto startInstallForgeInstallShieldAndSSEsetupPrompt
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
@@ -20268,7 +21444,7 @@ cls&goto startInstallShieldPrompt1
 call :banner
 call :menuInstallShieldPrompt
 call :menuInstallShield
-if /I %input% EQU 0 cls&goto startInstallShieldAndSSEsetupPromptDialerMode
+if /I %input% EQU 0 cls&goto startInstallForgeInstallShieldAndSSEsetupPromptDialerMode
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
@@ -20333,7 +21509,7 @@ goto :eof
 call :banner
 call :menuSSEsetupPrompt
 call :menuSSEsetup
-if /I %input% EQU 0 cls&goto startInstallShieldAndSSEsetupPrompt
+if /I %input% EQU 0 cls&goto startInstallForgeInstallShieldAndSSEsetupPrompt
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
@@ -20345,7 +21521,7 @@ cls&goto startSSEsetupPrompt1
 call :banner
 call :menuSSEsetupPrompt
 call :menuSSEsetup
-if /I %input% EQU 0 cls&goto startInstallShieldAndSSEsetupPromptDialerMode
+if /I %input% EQU 0 cls&goto startInstallForgeInstallShieldAndSSEsetupPromptDialerMode
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
@@ -20406,35 +21582,45 @@ if /I %input% EQU R set input=Installer-7SR&if exist SSE_Setup_R.lnk (start SSE_
 if /I %input% EQU I set input=Installer-7SI&if exist SSE_Setup_I.exe (start SSE_Setup_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O set input=Installer-7SO&if exist SSE_Setup_O.lnk (start SSE_Setup_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
-:startAdvancedInstallerAndSetupFactoryPrompt
+:startAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
 call :banner
-call :menuAdvancedInstallerAndSetupFactoryPrompt
-call :menuAdvancedInstallerAndSetupFactory
+call :menuAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
+call :menuAdvancedInstallerSetupFactoryAndMasterPackager
 if /I %input% EQU 0 cls&goto startInstaller
 if /I %input% EQU A cls&goto startAdvancedInstallerPrompt1
 if /I %input% EQU S cls&goto startSetupFactoryPrompt1
+if /I %input% EQU M cls&goto startMasterPackagerPrompt1
+if /I %input% EQU MA cls&goto startMasterPackagerRunAdminPrompt1
+if /I %input% EQU MR cls&goto startMasterPackagerRunPrompt1
+if /I %input% EQU MI cls&goto startMasterPackagerInstallPrompt1
+if /I %input% EQU MO cls&goto startMasterPackagerUninstallPrompt1
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startAdvancedInstallerAndSetupFactoryPrompt
-:startAdvancedInstallerAndSetupFactoryPromptDialerMode
+cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
+:startAdvancedInstallerSetupFactoryAndMasterPackagerPromptDialerMode
 call :banner
-call :menuAdvancedInstallerAndSetupFactoryPrompt
-call :menuAdvancedInstallerAndSetupFactory
+call :menuAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
+call :menuAdvancedInstallerSetupFactoryAndMasterPackager
 if /I %input% EQU 0 cls&goto startStatusRedirectManager
 if /I %input% EQU A cls&goto startAdvancedInstallerPrompt2
 if /I %input% EQU S cls&goto startSetupFactoryPrompt2
+if /I %input% EQU M cls&goto startMasterPackagerPrompt2
+if /I %input% EQU MA cls&goto startMasterPackagerRunAdminPrompt2
+if /I %input% EQU MR cls&goto startMasterPackagerRunPrompt2
+if /I %input% EQU MI cls&goto startMasterPackagerInstallPrompt2
+if /I %input% EQU MO cls&goto startMasterPackagerUninstallPrompt2
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startAdvancedInstallerAndSetupFactoryPromptDialerMode
-:menuAdvancedInstallerAndSetupFactoryPrompt
+cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPromptDialerMode
+:menuAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
 echo  Author/Developer: Depends
 echo     Software Type: Depends
@@ -20446,20 +21632,25 @@ echo         Publicity: Public
 echo            Status: Active
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: Advanced_Installer_R.lnk, Advanced_Installer_I.msi, Setup_Factory_R.lnk, Setup_Factory_I.exe
+echo  Target Filenames: Various
 echo   Additional Info: 
 echo                 +: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for Advanced Installer/Setup Factory ("A/S"). Input zero ("0") to cancel.
+echo Input the letter for Advanced Installer/Setup Factory/Master Packager ("A/S/M"). Input zero ("0") to cancel.
 echo.
 goto :eof
-:menuAdvancedInstallerAndSetupFactory
+:menuAdvancedInstallerSetupFactoryAndMasterPackager
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU A goto :eof
 if /I %input% EQU S goto :eof
+if /I %input% EQU M goto :eof
+if /I %input% EQU MA goto :eof
+if /I %input% EQU MR goto :eof
+if /I %input% EQU MI goto :eof
+if /I %input% EQU MO goto :eof
 if /I %input% EQU AA set input=Installer-8AA&if exist Advanced_Installer_A.lnk (start Advanced_Installer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU AR set input=Installer-8AR&if exist Advanced_Installer_R.lnk (start Advanced_Installer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU AI set input=Installer-8AI&if exist Advanced_Installer_I.msi (start Advanced_Installer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -20468,12 +21659,26 @@ if /I %input% EQU SA set input=Installer-8SA&if exist Setup_Factory_A.lnk (start
 if /I %input% EQU SR set input=Installer-8SR&if exist Setup_Factory_R.lnk (start Setup_Factory_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU SI set input=Installer-8SI&if exist Setup_Factory_I.exe (start Setup_Factory_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU SO cls&set input=Installer-8SO&goto startUninstallationInstructions
+if /I %input% EQU MAP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MAR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MAT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MAW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MAD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MRP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MRR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MRT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MRW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MRD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MIP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MOP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MOD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startAdvancedInstallerPrompt1
 call :banner
 call :menuAdvancedInstallerPrompt
 call :menuAdvancedInstaller
-if /I %input% EQU 0 cls&goto startAdvancedInstallerAndSetupFactoryPrompt
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
@@ -20485,7 +21690,7 @@ cls&goto startAdvancedInstallerPrompt1
 call :banner
 call :menuAdvancedInstallerPrompt
 call :menuAdvancedInstaller
-if /I %input% EQU 0 cls&goto startAdvancedInstallerAndSetupFactoryPromptDialerMode
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPromptDialerMode
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
@@ -20550,7 +21755,7 @@ goto :eof
 call :banner
 call :menuSetupFactoryPrompt
 call :menuSetupFactory
-if /I %input% EQU 0 cls&goto startAdvancedInstallerAndSetupFactoryPrompt
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
@@ -20562,7 +21767,7 @@ cls&goto startSetupFactoryPrompt1
 call :banner
 call :menuSetupFactoryPrompt
 call :menuSetupFactory
-if /I %input% EQU 0 cls&goto startAdvancedInstallerAndSetupFactoryPromptDialerMode
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPromptDialerMode
 if /I %input% EQU -+ cls&goto startInstaller
 if /I %input% EQU +- cls&goto startInstaller
 call :menuAuxiliaryCommands
@@ -20623,7 +21828,1120 @@ if /I %input% EQU R set input=Installer-8SR&if exist Setup_Factory_R.lnk (start 
 if /I %input% EQU I set input=Installer-8SI&if exist Setup_Factory_I.exe (start Setup_Factory_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O cls&set input=Installer-8SO&goto startUninstallationInstructions
 goto :eof
-:startInstallAwarePrompt
+:startMasterPackagerPrompt1
+call :banner
+call :menuMasterPackagerPrompt
+call :menuMasterPackager
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
+if /I %input% EQU A cls&goto startMasterPackagerRunAdminPromptA
+if /I %input% EQU R cls&goto startMasterPackagerRunPromptA
+if /I %input% EQU I cls&goto startMasterPackagerInstallPromptA
+if /I %input% EQU O cls&goto startMasterPackagerUninstallPromptA
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerPrompt1
+:startMasterPackagerPrompt2
+call :banner
+call :menuMasterPackagerPrompt
+call :menuMasterPackager
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPromptDialerMode
+if /I %input% EQU A cls&goto startMasterPackagerRunAdminPromptB
+if /I %input% EQU R cls&goto startMasterPackagerRunPromptB
+if /I %input% EQU I cls&goto startMasterPackagerInstallPromptB
+if /I %input% EQU O cls&goto startMasterPackagerUninstallPromptB
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerPrompt2
+:startMasterPackagerPromptSubDialerMode
+call :banner
+call :menuMasterPackagerPrompt
+call :menuMasterPackager
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU A cls&goto startMasterPackagerRunAdminPromptC
+if /I %input% EQU R cls&goto startMasterPackagerRunPromptC
+if /I %input% EQU I cls&goto startMasterPackagerInstallPromptC
+if /I %input% EQU O cls&goto startMasterPackagerUninstallPromptC
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerPromptSubDialerMode
+:startMasterPackagerPromptDialerMode
+call :banner
+call :menuMasterPackagerPrompt
+call :menuMasterPackager
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU A cls&goto startMasterPackagerRunAdminPromptD
+if /I %input% EQU R cls&goto startMasterPackagerRunPromptD
+if /I %input% EQU I cls&goto startMasterPackagerInstallPromptD
+if /I %input% EQU O cls&goto startMasterPackagerUninstallPromptD
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerPromptDialerMode
+:menuMasterPackagerPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Master Packager, Ltd.
+echo     Software Type: Professional Application Packaging Suite designed for IT Administrators
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.masterpackager.com/
+echo  Founded/Released: 01/14/2019; Dev version: 10/18/2023
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Master_Packager_R.lnk, Master_Repackager_R.lnk, Master_Packager_Toolbox_R.lnk
+echo                 +: Master_Wrapper_R.lnk, Master_Packager_Dev_R.lnk, Master_Packager_I.msi, Master_Packager_Dev_I.msi
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/[install ^& uninstall] Master Packager ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuMasterPackager
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A goto :eof
+if /I %input% EQU R goto :eof
+if /I %input% EQU I goto :eof
+if /I %input% EQU O goto :eof
+if /I %input% EQU AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMasterPackagerRunAdminPromptA
+call :banner
+call :menuMasterPackagerRunAdminPrompt
+call :menuMasterPackagerRunAdmin
+if /I %input% EQU 0 cls&goto startMasterPackagerPrompt1
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunAdminPromptA
+:startMasterPackagerRunAdminPromptB
+call :banner
+call :menuMasterPackagerRunAdminPrompt
+call :menuMasterPackagerRunAdmin
+if /I %input% EQU 0 cls&goto startMasterPackagerPrompt2
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunAdminPromptB
+:startMasterPackagerRunAdminPromptC
+call :banner
+call :menuMasterPackagerRunAdminPrompt
+call :menuMasterPackagerRunAdmin
+if /I %input% EQU 0 cls&goto startMasterPackagerPromptSubDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunAdminPromptC
+:startMasterPackagerRunAdminPromptD
+call :banner
+call :menuMasterPackagerRunAdminPrompt
+call :menuMasterPackagerRunAdmin
+if /I %input% EQU 0 cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunAdminPromptD
+:startMasterPackagerRunAdminPrompt1
+call :banner
+call :menuMasterPackagerRunAdminPrompt
+call :menuMasterPackagerRunAdmin
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunAdminPrompt1
+:startMasterPackagerRunAdminPrompt2
+call :banner
+call :menuMasterPackagerRunAdminPrompt
+call :menuMasterPackagerRunAdmin
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunAdminPrompt2
+:startMasterPackagerRunAdminPromptSubDialerMode
+call :banner
+call :menuMasterPackagerRunAdminPrompt
+call :menuMasterPackagerRunAdmin
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunAdminPromptSubDialerMode
+:startMasterPackagerRunAdminPromptDialerMode
+call :banner
+call :menuMasterPackagerRunAdminPrompt
+call :menuMasterPackagerRunAdmin
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunAdminPromptDialerMode
+:menuMasterPackagerRunAdminPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Master Packager, Ltd.
+echo     Software Type: Professional Application Packaging Suite designed for IT Administrators
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.masterpackager.com/
+echo  Founded/Released: 01/14/2019; Dev version: 10/18/2023
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Master_Packager_A.lnk, Master_Repackager_A.lnk, Master_Packager_Toolbox_A.lnk
+echo                 +: Master_Wrapper_A.lnk, Master_Packager_Dev_A.lnk
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter to administrate a specific Master Packager program. Input zero ("0") to cancel.
+echo.
+echo (P): Master Packager
+echo (R): Master Repackager
+echo (T): Master Packager Toolbox
+echo (W): Master Wrapper
+echo (D): Master Packager Developer
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuMasterPackagerRunAdmin
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU P set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU T set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU W set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU D set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMasterPackagerRunPromptA
+call :banner
+call :menuMasterPackagerRunPrompt
+call :menuMasterPackagerRun
+if /I %input% EQU 0 cls&goto startMasterPackagerPrompt1
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunPromptA
+:startMasterPackagerRunPromptB
+call :banner
+call :menuMasterPackagerRunPrompt
+call :menuMasterPackagerRun
+if /I %input% EQU 0 cls&goto startMasterPackagerPrompt2
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunPromptB
+:startMasterPackagerRunPromptC
+call :banner
+call :menuMasterPackagerRunPrompt
+call :menuMasterPackagerRun
+if /I %input% EQU 0 cls&goto startMasterPackagerPromptSubDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunPromptC
+:startMasterPackagerRunPromptD
+call :banner
+call :menuMasterPackagerRunPrompt
+call :menuMasterPackagerRun
+if /I %input% EQU 0 cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunPromptD
+:startMasterPackagerRunPrompt1
+call :banner
+call :menuMasterPackagerRunPrompt
+call :menuMasterPackagerRun
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunPrompt1
+:startMasterPackagerRunPrompt2
+call :banner
+call :menuMasterPackagerRunPrompt
+call :menuMasterPackagerRun
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunPrompt2
+:startMasterPackagerRunPromptSubDialerMode
+call :banner
+call :menuMasterPackagerRunPrompt
+call :menuMasterPackagerRun
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunPromptSubDialerMode
+:startMasterPackagerRunPromptDialerMode
+call :banner
+call :menuMasterPackagerRunPrompt
+call :menuMasterPackagerRun
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerRunPromptDialerMode
+:menuMasterPackagerRunPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Master Packager, Ltd.
+echo     Software Type: Professional Application Packaging Suite designed for IT Administrators
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.masterpackager.com/
+echo  Founded/Released: 01/14/2019; Dev version: 10/18/2023
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Master_Packager_R.lnk, Master_Repackager_R.lnk, Master_Packager_Toolbox_R.lnk
+echo                 +: Master_Wrapper_R.lnk, Master_Packager_Dev_R.lnk
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter to run a specific Master Packager program. Input zero ("0") to cancel.
+echo.
+echo (P): Master Packager
+echo (R): Master Repackager
+echo (T): Master Packager Toolbox
+echo (W): Master Wrapper
+echo (D): Master Packager Developer
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuMasterPackagerRun
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU P set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU T set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU W set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU D set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMasterPackagerInstallPromptA
+call :banner
+call :menuMasterPackagerInstallPrompt
+call :menuMasterPackagerInstall
+if /I %input% EQU 0 cls&goto startMasterPackagerPrompt1
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerInstallPromptA
+:startMasterPackagerInstallPromptB
+call :banner
+call :menuMasterPackagerInstallPrompt
+call :menuMasterPackagerInstall
+if /I %input% EQU 0 cls&goto startMasterPackagerPrompt2
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerInstallPromptB
+:startMasterPackagerInstallPromptC
+call :banner
+call :menuMasterPackagerInstallPrompt
+call :menuMasterPackagerInstall
+if /I %input% EQU 0 cls&goto startMasterPackagerPromptSubDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerInstallPromptC
+:startMasterPackagerInstallPromptD
+call :banner
+call :menuMasterPackagerInstallPrompt
+call :menuMasterPackagerInstall
+if /I %input% EQU 0 cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerInstallPromptD
+:startMasterPackagerInstallPrompt1
+call :banner
+call :menuMasterPackagerInstallPrompt
+call :menuMasterPackagerInstall
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerInstallPrompt1
+:startMasterPackagerInstallPrompt2
+call :banner
+call :menuMasterPackagerInstallPrompt
+call :menuMasterPackagerInstall
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerInstallPrompt2
+:startMasterPackagerInstallPromptSubDialerMode
+call :banner
+call :menuMasterPackagerInstallPrompt
+call :menuMasterPackagerInstall
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerInstallPromptSubDialerMode
+:startMasterPackagerInstallPromptDialerMode
+call :banner
+call :menuMasterPackagerInstallPrompt
+call :menuMasterPackagerInstall
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerInstallPromptDialerMode
+:menuMasterPackagerInstallPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Master Packager, Ltd.
+echo     Software Type: Professional Application Packaging Suite designed for IT Administrators
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.masterpackager.com/
+echo  Founded/Released: 01/14/2019; Dev version: 10/18/2023
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Master_Packager_I.msi, Master_Packager_Dev_I.msi
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter to install a specific Master Packager program. Input zero ("0") to cancel.
+echo.
+echo (P): Master Packager
+echo (D): Master Packager Developer
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuMasterPackagerInstall
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU P set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU D set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMasterPackagerUninstallPromptA
+call :banner
+call :menuMasterPackagerUninstallPrompt
+call :menuMasterPackagerUninstall
+if /I %input% EQU 0 cls&goto startMasterPackagerPrompt1
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerUninstallPromptA
+:startMasterPackagerUninstallPromptB
+call :banner
+call :menuMasterPackagerUninstallPrompt
+call :menuMasterPackagerUninstall
+if /I %input% EQU 0 cls&goto startMasterPackagerPrompt2
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerUninstallPromptB
+:startMasterPackagerUninstallPromptC
+call :banner
+call :menuMasterPackagerUninstallPrompt
+call :menuMasterPackagerUninstall
+if /I %input% EQU 0 cls&goto startMasterPackagerPromptSubDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerUninstallPromptC
+:startMasterPackagerUninstallPromptD
+call :banner
+call :menuMasterPackagerUninstallPrompt
+call :menuMasterPackagerUninstall
+if /I %input% EQU 0 cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerUninstallPromptD
+:startMasterPackagerUninstallPrompt1
+call :banner
+call :menuMasterPackagerUninstallPrompt
+call :menuMasterPackagerUninstall
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPrompt
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerUninstallPrompt1
+:startMasterPackagerUninstallPrompt2
+call :banner
+call :menuMasterPackagerUninstallPrompt
+call :menuMasterPackagerUninstall
+if /I %input% EQU 0 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerUninstallPrompt2
+:startMasterPackagerUninstallPromptSubDialerMode
+call :banner
+call :menuMasterPackagerUninstallPrompt
+call :menuMasterPackagerUninstall
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerUninstallPromptSubDialerMode
+:startMasterPackagerUninstallPromptDialerMode
+call :banner
+call :menuMasterPackagerUninstallPrompt
+call :menuMasterPackagerUninstall
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMasterPackagerUninstallPromptDialerMode
+:menuMasterPackagerUninstallPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Master Packager, Ltd.
+echo     Software Type: Professional Application Packaging Suite designed for IT Administrators
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.masterpackager.com/
+echo  Founded/Released: 01/14/2019; Dev version: 10/18/2023
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Master_Packager_I.msi, Master_Packager_Dev_I.msi
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter to uninstall a specific Master Packager program. Input zero ("0") to cancel.
+echo.
+echo (P): Master Packager
+echo (D): Master Packager Developer
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuMasterPackagerUninstall
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU P set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU D set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startPACEandInstallAwarePrompt
+call :banner
+call :menuPACEandInstallAwarePrompt
+call :menuPACEandInstallAware
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU P cls&goto startPACEsuitePrompt1
+if /I %input% EQU I cls&goto startInstallAwarePrompt1
+if /I %input% EQU PA cls&goto startPACEsuiteRunAdminPrompt1
+if /I %input% EQU PR cls&goto startPACEsuiteRunPrompt1
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEandInstallAwarePrompt
+:startPACEandInstallAwarePromptDialerMode
+call :banner
+call :menuPACEandInstallAwarePrompt
+call :menuPACEandInstallAware
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU P cls&goto startPACEsuitePrompt2
+if /I %input% EQU I cls&goto startInstallAwarePrompt2
+if /I %input% EQU PA cls&goto startPACEsuiteRunAdminPrompt2
+if /I %input% EQU PR cls&goto startPACEsuiteRunPrompt2
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEandInstallAwarePromptDialerMode
+:menuPACEandInstallAwarePrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Depends
+echo     Software Type: Depends
+echo          Category: Trialware
+echo      License Type: Proprietary
+echo           Website: Depends
+echo  Founded/Released: Depends
+echo         Publicity: Depends
+echo            Status: Depends
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Various
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter for PACE Suite/InstallAware ("P/I"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuPACEandInstallAware
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU P goto :eof
+if /I %input% EQU I goto :eof
+if /I %input% EQU PA goto :eof
+if /I %input% EQU PR goto :eof
+if /I %input% EQU PAS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PAD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PAM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PAX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PAP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PAQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PAL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PAR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PRS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PRD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PRM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PRX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PRP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PRQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PRL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PRR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PI set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PO set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IA set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IR set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU II set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IO set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startPACEsuitePrompt1
+call :banner
+call :menuPACEsuitePrompt
+call :menuPACEsuite
+if /I %input% EQU 0 cls&goto startPACEandInstallAwarePrompt
+if /I %input% EQU A cls&goto startPACEsuiteRunAdminPromptA
+if /I %input% EQU R cls&goto startPACEsuiteRunPromptA
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuitePrompt1
+:startPACEsuitePrompt2
+call :banner
+call :menuPACEsuitePrompt
+call :menuPACEsuite
+if /I %input% EQU 0 cls&goto startPACEandInstallAwarePromptDialerMode
+if /I %input% EQU A cls&goto startPACEsuiteRunAdminPromptB
+if /I %input% EQU R cls&goto startPACEsuiteRunPromptB
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuitePrompt2
+:startPACEsuitePromptSubDialerMode
+call :banner
+call :menuPACEsuitePrompt
+call :menuPACEsuite
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU A cls&goto startPACEsuiteRunAdminPromptC
+if /I %input% EQU R cls&goto startPACEsuiteRunPromptC
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuitePromptSubDialerMode
+:startPACEsuitePromptDialerMode
+call :banner
+call :menuPACEsuitePrompt
+call :menuPACEsuite
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU A cls&goto startPACEsuiteRunAdminPromptD
+if /I %input% EQU R cls&goto startPACEsuiteRunPromptD
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuitePromptDialerMode
+:menuPACEsuitePrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Infopulse, now part of TietoEVRY
+echo     Software Type: Comprehensive, Commercial Application Packaging and Virtualization Tool
+echo          Category: Trialware
+echo      License Type: Proprietary
+echo           Website: https://pacesuite.com/ (Defunct; use third-party links instead)
+echo  Founded/Released: 09/30/2016
+echo         Publicity: Third-party sources only
+echo            Status: Defunct
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: PACE_Suite_R.lnk, Docu_Generator_R.lnk, MSI_Editor_R.lnk, MSIX_Editor_R.lnk, Package_Generator_R.lnk,
+echo                 +: Quality_Approver_R.lnk, Local_Setup_Capture_R.lnk, Remote_Setup_Capture_R.lnk, PACE_Suite_I.msi
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/[install ^& uninstall] PACE Suite ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuPACEsuite
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A goto :eof
+if /I %input% EQU R goto :eof
+if /I %input% EQU AS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startPACEsuiteRunAdminPromptA
+call :banner
+call :menuPACEsuiteRunAdminPrompt
+call :menuPACEsuiteRunAdmin
+if /I %input% EQU 0 cls&goto startPACEsuitePrompt1
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunAdminPromptA
+:startPACEsuiteRunAdminPromptB
+call :banner
+call :menuPACEsuiteRunAdminPrompt
+call :menuPACEsuiteRunAdmin
+if /I %input% EQU 0 cls&goto startPACEsuitePrompt2
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunAdminPromptB
+:startPACEsuiteRunAdminPromptC
+call :banner
+call :menuPACEsuiteRunAdminPrompt
+call :menuPACEsuiteRunAdmin
+if /I %input% EQU 0 cls&goto startPACEsuitePromptSubDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunAdminPromptC
+:startPACEsuiteRunAdminPromptD
+call :banner
+call :menuPACEsuiteRunAdminPrompt
+call :menuPACEsuiteRunAdmin
+if /I %input% EQU 0 cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunAdminPromptD
+:startPACEsuiteRunAdminPrompt1
+call :banner
+call :menuPACEsuiteRunAdminPrompt
+call :menuPACEsuiteRunAdmin
+if /I %input% EQU 0 cls&goto startPACEandInstallAwarePrompt
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunAdminPrompt1
+:startPACEsuiteRunAdminPrompt2
+call :banner
+call :menuPACEsuiteRunAdminPrompt
+call :menuPACEsuiteRunAdmin
+if /I %input% EQU 0 cls&goto startPACEandInstallAwarePromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunAdminPrompt2
+:startPACEsuiteRunAdminPromptSubDialerMode
+call :banner
+call :menuPACEsuiteRunAdminPrompt
+call :menuPACEsuiteRunAdmin
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunAdminPromptSubDialerMode
+:startPACEsuiteRunAdminPromptDialerMode
+call :banner
+call :menuPACEsuiteRunAdminPrompt
+call :menuPACEsuiteRunAdmin
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunAdminPromptDialerMode
+:menuPACEsuiteRunAdminPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Infopulse, now part of TietoEVRY
+echo     Software Type: Comprehensive, Commercial Application Packaging and Virtualization Tool
+echo          Category: Trialware
+echo      License Type: Proprietary
+echo           Website: https://pacesuite.com/ (Defunct; use third-party links instead)
+echo  Founded/Released: 09/30/2016
+echo         Publicity: Third-party sources only
+echo            Status: Defunct
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: PACE_Suite_A.lnk, Docu_Generator_A.lnk, MSI_Editor_A.lnk, MSIX_Editor_A.lnk, Package_Generator_A.lnk,
+echo                 +: Quality_Approver_A.lnk, Local_Setup_Capture_A.lnk, Remote_Setup_Capture_A.lnk
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter to administrate a specific PACE Suite program. Input zero ("0") to cancel.
+echo.
+echo (S): PACE Suite Launcher
+echo (D): Docu Generator
+echo (M): MSI Editor
+echo (X): MSIX Editor
+echo (P): Package Generator
+echo (Q): Quality Approver
+echo (L): Local Setup Capture
+echo (R): Remote Setup Capture
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuPACEsuiteRunAdmin
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU S set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU D set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU M set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU X set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU P set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Q set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU L set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startPACEsuiteRunPromptA
+call :banner
+call :menuPACEsuiteRunPrompt
+call :menuPACEsuiteRun
+if /I %input% EQU 0 cls&goto startPACEsuitePrompt1
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunPromptA
+:startPACEsuiteRunPromptB
+call :banner
+call :menuPACEsuiteRunPrompt
+call :menuPACEsuiteRun
+if /I %input% EQU 0 cls&goto startPACEsuitePrompt2
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunPromptB
+:startPACEsuiteRunPromptC
+call :banner
+call :menuPACEsuiteRunPrompt
+call :menuPACEsuiteRun
+if /I %input% EQU 0 cls&goto startPACEsuitePromptSubDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunPromptC
+:startPACEsuiteRunPromptD
+call :banner
+call :menuPACEsuiteRunPrompt
+call :menuPACEsuiteRun
+if /I %input% EQU 0 cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunPromptD
+:startPACEsuiteRunPrompt1
+call :banner
+call :menuPACEsuiteRunPrompt
+call :menuPACEsuiteRun
+if /I %input% EQU 0 cls&goto startPACEandInstallAwarePrompt
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunPrompt1
+:startPACEsuiteRunPrompt2
+call :banner
+call :menuPACEsuiteRunPrompt
+call :menuPACEsuiteRun
+if /I %input% EQU 0 cls&goto startPACEandInstallAwarePromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunPrompt2
+:startPACEsuiteRunPromptSubDialerMode
+call :banner
+call :menuPACEsuiteRunPrompt
+call :menuPACEsuiteRun
+if /I %input% EQU 0 cls&goto startInstaller
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunPromptSubDialerMode
+:startPACEsuiteRunPromptDialerMode
+call :banner
+call :menuPACEsuiteRunPrompt
+call :menuPACEsuiteRun
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPACEsuiteRunPromptDialerMode
+:menuPACEsuiteRunPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Infopulse, now part of TietoEVRY
+echo     Software Type: Comprehensive, Commercial Application Packaging and Virtualization Tool
+echo          Category: Trialware
+echo      License Type: Proprietary
+echo           Website: https://pacesuite.com/ (Defunct; use third-party links instead)
+echo  Founded/Released: 09/30/2016
+echo         Publicity: Third-party sources only
+echo            Status: Defunct
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: PACE_Suite_R.lnk, Docu_Generator_R.lnk, MSI_Editor_R.lnk, MSIX_Editor_R.lnk, Package_Generator_R.lnk,
+echo                 +: Quality_Approver_R.lnk, Local_Setup_Capture_R.lnk, Remote_Setup_Capture_R.lnk
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter to run a specific PACE Suite program. Input zero ("0") to cancel.
+echo.
+echo (S): PACE Suite Launcher
+echo (D): Docu Generator
+echo (M): MSI Editor
+echo (X): MSIX Editor
+echo (P): Package Generator
+echo (Q): Quality Approver
+echo (L): Local Setup Capture
+echo (R): Remote Setup Capture
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuPACEsuiteRun
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU S set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU D set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU M set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU X set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU P set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Q set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU L set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startInstallAwarePrompt1
+call :banner
+call :menuInstallAwarePrompt
+call :menuInstallAware
+if /I %input% EQU 0 cls&goto startPACEandInstallAwarePrompt
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallAwarePrompt1
+:startInstallAwarePrompt2
+call :banner
+call :menuInstallAwarePrompt
+call :menuInstallAware
+if /I %input% EQU 0 cls&goto startPACEandInstallAwarePromptDialerMode
+if /I %input% EQU -+ cls&goto startInstaller
+if /I %input% EQU +- cls&goto startInstaller
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startInstallAwarePrompt2
+:startInstallAwarePromptSubDialerMode
 call :banner
 call :menuInstallAwarePrompt
 call :menuInstallAware
@@ -20634,7 +22952,7 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startInstallAwarePrompt
+cls&goto startInstallAwarePromptSubDialerMode
 :startInstallAwarePromptDialerMode
 call :banner
 call :menuInstallAwarePrompt
@@ -20671,10 +22989,10 @@ goto :eof
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=Installer-9A&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU R set input=Installer-9R&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU I set input=Installer-9I&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU O set input=Installer-9O&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :: Network Section
 :startNetwork
@@ -20749,6 +23067,7 @@ if /I %input% EQU 4R cls&goto startTURNtPromptSubDialerMode
 if /I %input% EQU 5B cls&goto startBitvisePromptSubDialerMode
 if /I %input% EQU 5S cls&goto startSecureCRTPromptSubDialerMode
 if /I %input% EQU 5X cls&goto startXmingPromptSubDialerMode
+if /I %input% EQU 6Q cls&goto startDNSquerySnifferPromptSubDialerMode
 if /I %input% EQU 6W cls&goto startWiresharkPromptSubDialerMode
 if /I %input% EQU 6E cls&goto startEssentialNetToolsPromptSubDialerMode
 if /I %input% EQU 6S cls&goto startSmartWhoisPromptSubDialerMode
@@ -20834,12 +23153,14 @@ if /I %input% EQU 5BI cls&goto startBitviseInstallPromptSubDialerMode
 if /I %input% EQU 5BO cls&goto startBitviseUninstallPromptSubDialerMode
 if /I %input% EQU 5SA cls&goto startSecureCRTrunAdminPromptSubDialerMode
 if /I %input% EQU 5SR cls&goto startSecureCRTrunPromptSubDialerMode
+if /I %input% EQU 5SI set input=Network-5SI&if exist SecureCRT_I.exe (start SecureCRT_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5SO cls&set input=Network-5SO&goto startUninstallationInstructions
 if /I %input% EQU 5XA cls&goto startXmingRunAdminPromptSubDialerMode
 if /I %input% EQU 5XR cls&goto startXmingRunPromptSubDialerMode
 if /I %input% EQU 5XI cls&goto startXmingInstallPromptSubDialerMode
-if /I %input% EQU 5SI set input=Network-5SI&if exist SecureCRT_I.exe (start SecureCRT_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 5SO cls&set input=Network-5SO&goto startUninstallationInstructions
 if /I %input% EQU 5XO set input=Network-5XO&if exist Xming_O.lnk (start Xming_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 6QA set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 6QR set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6WA set input=Network-6WA&if exist Wireshark_A.lnk (start /min Wireshark_A.lnk&goto startPreExitPlusAdditionalBatchPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6WR set input=Network-6WR&if exist Wireshark_R.lnk (start /min Wireshark_R.lnk&goto startPreExitPlusAdditionalBatchPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6WI set input=Network-6WI&if exist Wireshark_I.exe (start Wireshark_I.exe&goto startPreExitPlusAdditionalBatchPrompt) else goto startFailedExitPrompt
@@ -22237,7 +24558,7 @@ call :menuSearchEngineFragments
 cls&goto startYogaDNSpromptDialerMode
 :menuYogaDNSprompt
 echo ------------------------------------------------------------------------------------------------------------------------
-echo  Author/Developer: Initex Software
+echo  Author/Developer: Initex Software/VentoByte SL
 echo     Software Type: Advanced, System-Level DNS Client
 echo          Category: Freemium
 echo      License Type: Proprietary
@@ -22314,7 +24635,7 @@ call :menuSearchEngineFragments
 cls&goto startProxifierPromptDialerMode
 :menuProxifierPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
-echo  Author/Developer: Initex Software
+echo  Author/Developer: Initex Software/VentoByte SL
 echo     Software Type: Advanced Proxy Client Software
 echo          Category: Freemium
 echo      License Type: Proprietary
@@ -25236,6 +27557,7 @@ call :banner
 call :menuNetworkMonitoringUtilitiesPrompt
 call :menuNetworkMonitoringUtilities
 if /I %input% EQU 0 cls&goto startNetwork
+if /I %input% EQU Q cls&goto startDNSquerySnifferPrompt1
 if /I %input% EQU W cls&goto startWiresharkPrompt1
 if /I %input% EQU E cls&goto startEssentialNetToolsPrompt1
 if /I %input% EQU S cls&goto startSmartWhoisPrompt1
@@ -25258,6 +27580,7 @@ call :banner
 call :menuNetworkMonitoringUtilitiesPrompt
 call :menuNetworkMonitoringUtilities
 if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU Q cls&goto startDNSquerySnifferPrompt2
 if /I %input% EQU W cls&goto startWiresharkPrompt2
 if /I %input% EQU E cls&goto startEssentialNetToolsPrompt2
 if /I %input% EQU S cls&goto startSmartWhoisPrompt2
@@ -25292,13 +27615,14 @@ echo   Additional Info: To utilize the full potential of network monitoring, it 
 echo                 +: a built-in Wi-Fi card that allows this capability. Otherwise, some features will not work.
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for Wireshark/ENT/SmartWhois/CommView/Capsa/X-NetStat ("W/E/S/C/A/N"). Input zero ("0") to cancel.
+echo Input the letter for QS/Wireshark/ENT/SmartWhois/CommView/Capsa/X-NetStat ("Q/W/E/S/C/A/N"). Input zero ("0") to cancel.
 echo.
 goto :eof
 :menuNetworkMonitoringUtilities
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
+if /I %input% EQU Q goto :eof
 if /I %input% EQU W goto :eof
 if /I %input% EQU E goto :eof
 if /I %input% EQU S goto :eof
@@ -25309,6 +27633,8 @@ if /I %input% EQU CA goto :eof
 if /I %input% EQU CR goto :eof
 if /I %input% EQU CI goto :eof
 if /I %input% EQU CO goto :eof
+if /I %input% EQU QA set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QR set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU WA set input=Network-6WA&if exist Wireshark_A.lnk (start /min Wireshark_A.lnk&goto startPreExitPlusAdditionalBatchPrompt) else goto startFailedExitPrompt
 if /I %input% EQU WR set input=Network-6WR&if exist Wireshark_R.lnk (start /min Wireshark_R.lnk&goto startPreExitPlusAdditionalBatchPrompt) else goto startFailedExitPrompt
 if /I %input% EQU WI set input=Network-6WI&if exist Wireshark_I.exe (start Wireshark_I.exe&goto startPreExitPlusAdditionalBatchPrompt) else goto startFailedExitPrompt
@@ -25337,6 +27663,81 @@ if /I %input% EQU NA set input=Network-6NA&if exist X-NetStat_A.lnk (start X-Net
 if /I %input% EQU NR set input=Network-6NR&if exist X-NetStat_R.lnk (start X-NetStat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU NI set input=Network-6NI&if exist X-NetStat_I.exe (start X-NetStat_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU NO set input=Network-6NO&if exist X-NetStat_O.lnk (start X-NetStat_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startDNSquerySnifferPrompt1
+call :banner
+call :menuDNSquerySnifferPrompt
+call :menuDNSquerySniffer
+if /I %input% EQU 0 cls&goto startNetworkMonitoringUtilitiesPrompt
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDNSquerySnifferPrompt1
+:startDNSquerySnifferPrompt2
+call :banner
+call :menuDNSquerySnifferPrompt
+call :menuDNSquerySniffer
+if /I %input% EQU 0 cls&goto startNetworkMonitoringUtilitiesPromptDialerMode
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDNSquerySnifferPrompt2
+:startDNSquerySnifferPromptSubDialerMode
+call :banner
+call :menuDNSquerySnifferPrompt
+call :menuDNSquerySniffer
+if /I %input% EQU 0 cls&goto startNetwork
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDNSquerySnifferPromptSubDialerMode
+:startDNSquerySnifferPromptDialerMode
+call :banner
+call :menuDNSquerySnifferPrompt
+call :menuDNSquerySniffer
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startNetwork
+if /I %input% EQU +- cls&goto startNetwork
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDNSquerySnifferPromptDialerMode
+:menuDNSquerySnifferPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: NirSoft
+echo     Software Type: Network Sniffer Utility that shows all DNS Queries
+echo          Category: Freeware
+echo      License Type: Proprietary
+echo           Website: https://www.nirsoft.net/utils/dns_query_sniffer.html
+echo  Founded/Released: 2013
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: DNSQuerySniffer_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run DNSQueryScanner ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuDNSquerySniffer
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startWiresharkPrompt1
 call :banner
@@ -38164,6 +40565,7 @@ if /I %input% EQU 8E cls&goto startEarthPromptSubDialerMode
 if /I %input% EQU 9H cls&goto startParseHubPromptSubDialerMode
 if /I %input% EQU 9P cls&goto startPlaywrightPromptSubDialerMode
 if /I %input% EQU 9O cls&goto startOctoparsePromptSubDialerMode
+if /I %input% EQU 9B cls&goto startOctoBrowserPromptSubDialerMode
 if /I %input% EQU 1IA set input=11IA&if exist Internet_Download_Manager_A.lnk (start Internet_Download_Manager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1IR set input=11IR&if exist Internet_Download_Manager_R.lnk (start Internet_Download_Manager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1II set input=11II&if exist Internet_Download_Manager_I.exe (start Internet_Download_Manager_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -38234,6 +40636,10 @@ if /I %input% EQU 9OA set input=19OA&if exist Octoparse_A.lnk (start Octoparse_A
 if /I %input% EQU 9OR set input=19OR&if exist Octoparse_R.lnk (start Octoparse_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 9OI set input=19OI&if exist Octoparse_I.exe (start Octoparse_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 9OO set input=19OO&if exist Octoparse_O.lnk (start Octoparse_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9BA set input=19BA&if exist Octo_Browser_A.lnk (start Octo_Browser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9BR set input=19BR&if exist Octo_Browser_R.lnk (start Octo_Browser_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9BI set input=19BI&if exist Octo_Browser_I.exe (start Octo_Browser_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9BO cls&set input=19BO&goto startUninstallationInstructions
 if /I %input% EQU 5CAY set input=15CAY&if exist Firefox_Browser_Private_A.lnk (start Firefox_Browser_Private_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5CAN set input=15CAN&if exist Firefox_Browser_A.lnk (start Firefox_Browser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5CRY set input=15CRY&if exist Firefox_Browser_Private_R.lnk (start Firefox_Browser_Private_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -41003,6 +43409,7 @@ if /I %input% EQU 0 cls&goto start1
 if /I %input% EQU H cls&goto startParseHubPrompt1
 if /I %input% EQU P cls&goto startPlaywrightPrompt1
 if /I %input% EQU O cls&goto startOctoparsePrompt1
+if /I %input% EQU B cls&goto startOctoBrowserPrompt1
 if /I %input% EQU -+ cls&goto start1
 if /I %input% EQU +- cls&goto start1
 call :menuAuxiliaryCommands
@@ -41018,6 +43425,7 @@ if /I %input% EQU 0 cls&goto startMain
 if /I %input% EQU H cls&goto startParseHubPrompt2
 if /I %input% EQU P cls&goto startPlaywrightPrompt2
 if /I %input% EQU O cls&goto startOctoparsePrompt2
+if /I %input% EQU B cls&goto startOctoBrowserPrompt2
 if /I %input% EQU -+ cls&goto start1
 if /I %input% EQU +- cls&goto start1
 call :menuAuxiliaryCommands
@@ -41042,7 +43450,7 @@ echo                 +: Playwright_R.lnk with other installation instructions
 echo   Additional Info: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for ParseHub/Playwright/Octoparse ("H/P/O"). Input zero ("0") to cancel.
+echo Input the letter for ParseHub/Playwright/Octoparse/Octo Browser ("H/P/O/B"). Input zero ("0") to cancel.
 echo.
 goto :eof
 :menuWebCrawlersAndScrapers
@@ -41052,6 +43460,7 @@ if /I %input% EQU 0 goto :eof
 if /I %input% EQU H goto :eof
 if /I %input% EQU P goto :eof
 if /I %input% EQU O goto :eof
+if /I %input% EQU B goto :eof
 if /I %input% EQU HA set input=19HA&if exist ParseHub_A.lnk (start ParseHub_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU HR set input=19HR&if exist ParseHub_R.lnk (start ParseHub_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU HI set input=19HI&if exist ParseHub_I.exe (start ParseHub_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -41062,6 +43471,10 @@ if /I %input% EQU OA set input=19OA&if exist Octoparse_A.lnk (start Octoparse_A.
 if /I %input% EQU OR set input=19OR&if exist Octoparse_R.lnk (start Octoparse_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU OI set input=19OI&if exist Octoparse_I.exe (start Octoparse_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU OO set input=19OO&if exist Octoparse_O.lnk (start Octoparse_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU BA set input=19BA&if exist Octo_Browser_A.lnk (start Octo_Browser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU BR set input=19BR&if exist Octo_Browser_R.lnk (start Octo_Browser_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU BI set input=19BI&if exist Octo_Browser_I.exe (start Octo_Browser_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU BO cls&set input=19BO&goto startUninstallationInstructions
 goto :eof
 :startParseHubPrompt1
 call :banner
@@ -41291,6 +43704,83 @@ if /I %input% EQU A set input=19OA&if exist Octoparse_A.lnk (start Octoparse_A.l
 if /I %input% EQU R set input=19OR&if exist Octoparse_R.lnk (start Octoparse_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU I set input=19OI&if exist Octoparse_I.exe (start Octoparse_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O set input=19OO&if exist Octoparse_O.lnk (start Octoparse_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startOctoBrowserPrompt1
+call :banner
+call :menuOctoBrowserPrompt
+call :menuOctoBrowser
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPrompt
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startOctoBrowserPrompt1
+:startOctoBrowserPrompt2
+call :banner
+call :menuOctoBrowserPrompt
+call :menuOctoBrowser
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPromptDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startOctoBrowserPrompt2
+:startOctoBrowserPromptSubDialerMode
+call :banner
+call :menuOctoBrowserPrompt
+call :menuOctoBrowser
+if /I %input% EQU 0 cls&goto start1
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startOctoBrowserPromptSubDialerMode
+:startOctoBrowserPromptDialerMode
+call :banner
+call :menuOctoBrowserPrompt
+call :menuOctoBrowser
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startOctoBrowserPromptDialerMode
+:menuOctoBrowserPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Blackbird Secure Browsing, Ltd.
+echo     Software Type: Antidetect browser for Multi-Accounting
+echo          Category: Commercialware
+echo      License Type: Proprietary
+echo           Website: https://octobrowser.net/
+echo  Founded/Released: 03/02/2020
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Octo_Browser_R.lnk, Octo_Browser_I.exe
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall Octo Browser ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuOctoBrowser
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=19BA&if exist Octo_Browser_A.lnk (start Octo_Browser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=19BR&if exist Octo_Browser_R.lnk (start Octo_Browser_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=19BI&if exist Octo_Browser_I.exe (start Octo_Browser_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O cls&set input=19BO&goto startUninstallationInstructions
 goto :eof
 :: Section 2
 :start2
@@ -43555,7 +46045,7 @@ echo        [38;2;153;255;153m╠═══2) Webpage Text Editors            �
 echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁[0m
 echo        [38;2;102;255;102m╠════3) MATLAB ^& GNU Octave            ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇[0m
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠[0m
-echo        [38;2;51;255;51m╠═════4) Metasploit ^& Cygwin           ⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿[0m
+echo        [38;2;51;255;51m╠═════4) Metasploit/Cygwin/MongoDB     ⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿[0m
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧[0m
 echo        [38;2;0;255;0m╠══════5) Go ^& Java Developer Kit      ⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿[0m
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇[0m
@@ -43579,7 +46069,7 @@ if /I %input% EQU +++ cls&goto start6a
 if /I %input% EQU 1 cls&goto start010UniversalPrompt
 if /I %input% EQU 2 cls&goto startWebsiteTextEditorPrompt
 if /I %input% EQU 3 cls&goto startMATLABandOctavePrompt
-if /I %input% EQU 4 cls&goto startMetasploitAndCygwinPrompt
+if /I %input% EQU 4 cls&goto startMetasploitCygwinAndMongoDBprompt
 if /I %input% EQU 5 cls&goto startGoAndJavaDeveloperKitPrompt
 if /I %input% EQU 6 cls&goto startRustAndPowerShellPrompt
 if /I %input% EQU 7 cls&goto startRubyAndPythonPrompt
@@ -43604,6 +46094,7 @@ if /I %input% EQU 3C cls&goto startCLIOctavePromptSubDialerMode
 if /I %input% EQU 3M cls&goto startMATLABpromptSubDialerMode
 if /I %input% EQU 4M cls&goto startMetasploitPromptSubDialerMode
 if /I %input% EQU 4C cls&goto startCygwinPromptSubDialerMode
+if /I %input% EQU 4G cls&goto startMongoDBpromptSubDialerMode
 if /I %input% EQU 5G cls&goto startGoPromptSubDialerMode
 if /I %input% EQU 5J cls&goto startJavaDeveloperKitPromptSubDialerMode
 if /I %input% EQU 6U cls&goto startRustPromptSubDialerMode
@@ -43698,6 +46189,10 @@ if /I %input% EQU 4CA cls&goto startCygwinRunAdminPromptSubDialerMode
 if /I %input% EQU 4CR cls&goto startCygwinRunPromptSubDialerMode
 if /I %input% EQU 4CI set input=34CI&if exist Cygwin_I.exe (start Cygwin_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4CO cls&set input=34CO&goto startUninstallationInstructions
+if /I %input% EQU 4GA cls&goto startMongoDBrunAdminPromptSubDialerMode
+if /I %input% EQU 4GR cls&goto startMongoDBrunPromptSubDialerMode
+if /I %input% EQU 4GI cls&goto startMongoDBinstallPromptSubDialerMode
+if /I %input% EQU 4GO cls&goto startMongoDBuninstallPromptSubDialerMode
 if /I %input% EQU 5GA cls&goto startGoRunAdminPromptSubDialerMode
 if /I %input% EQU 5GR cls&goto startGoRunPromptSubDialerMode
 if /I %input% EQU 5GI set input=35GI&if exist Go_I.msi (start Go_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -43812,6 +46307,24 @@ if /I %input% EQU 4CAN set input=34CAN&if exist Cygwin_A.lnk (start Cygwin_A.lnk
 if /I %input% EQU 4CR1 set input=34CR1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4CRY set input=34CRY&if exist Cygwin_R.lnk (start Cygwin_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
 if /I %input% EQU 4CRN set input=34CRN&if exist Cygwin_R.lnk (start Cygwin_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4GA1 set input=34GA1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4GA2 set input=34GA2&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4GA3 set input=34GA3&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 4GA4 set input=34GA4&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4GA5 set input=34GA5&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 4GAY set input=34GAY&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 4GAN set input=34GAN&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4GR1 set input=34GR1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4GR2 set input=34GR2&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4GR3 set input=34GR3&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 4GR4 set input=34GR4&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4GR5 set input=34GR5&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 4GRY set input=34GRY&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 4GRN set input=34GRN&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4GID set input=34GID&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 4GIS set input=34GIS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4GOD set input=34GOD&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 4GOS set input=34GOS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5GA1 set input=35GA1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5GAY set input=35GAY&if exist Go_A.lnk (start Go_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
 if /I %input% EQU 5GAN set input=35GAN&if exist Go_A.lnk (start Go_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -46366,45 +48879,55 @@ if /I %input% EQU R set input=33MR&if exist MATLAB_R.lnk (start MATLAB_R.lnk&got
 if /I %input% EQU I set input=33MI&if exist MATLAB_I.lnk (start MATLAB_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O cls&set input=33MO&goto startUninstallationInstructions
 goto :eof
-:startMetasploitAndCygwinPrompt
+:startMetasploitCygwinAndMongoDBprompt
 call :banner
-call :menuMetasploitAndCygwinPrompt
-call :menuMetasploitAndCygwin
+call :menuMetasploitCygwinAndMongoDBprompt
+call :menuMetasploitCygwinAndMongoDB
 if /I %input% EQU 0 cls&goto start3
 if /I %input% EQU M cls&goto startMetasploitPrompt1
 if /I %input% EQU C cls&goto startCygwinPrompt1
+if /I %input% EQU G cls&goto startMongoDBprompt1
 if /I %input% EQU MA cls&goto startMetasploitRunAdminPrompt1
 if /I %input% EQU MR cls&goto startMetasploitRunPrompt1
 if /I %input% EQU MI cls&goto startMetasploitInstallerPrompt1
 if /I %input% EQU CA cls&goto startCygwinRunAdminPrompt1
 if /I %input% EQU CR cls&goto startCygwinRunPrompt1
+if /I %input% EQU GA cls&goto startMongoDBrunAdminPrompt1
+if /I %input% EQU GR cls&goto startMongoDBrunPrompt1
+if /I %input% EQU GI cls&goto startMongoDBinstallPrompt1
+if /I %input% EQU GO cls&goto startMongoDBuninstallPrompt1
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startMetasploitAndCygwinPrompt
-:startMetasploitAndCygwinPromptDialerMode
+cls&goto startMetasploitCygwinAndMongoDBprompt
+:startMetasploitCygwinAndMongoDBpromptDialerMode
 call :banner
-call :menuMetasploitAndCygwinPrompt
-call :menuMetasploitAndCygwin
+call :menuMetasploitCygwinAndMongoDBprompt
+call :menuMetasploitCygwinAndMongoDB
 if /I %input% EQU 0 cls&goto startMain
 if /I %input% EQU M cls&goto startMetasploitPrompt2
 if /I %input% EQU C cls&goto startCygwinPrompt2
+if /I %input% EQU G cls&goto startMongoDBprompt2
 if /I %input% EQU MA cls&goto startMetasploitRunAdminPrompt2
 if /I %input% EQU MR cls&goto startMetasploitRunPrompt2
 if /I %input% EQU MI cls&goto startMetasploitInstallerPrompt2
 if /I %input% EQU CA cls&goto startCygwinRunAdminPrompt2
 if /I %input% EQU CR cls&goto startCygwinRunPrompt2
+if /I %input% EQU GA cls&goto startMongoDBrunAdminPrompt2
+if /I %input% EQU GR cls&goto startMongoDBrunPrompt2
+if /I %input% EQU GI cls&goto startMongoDBinstallPrompt2
+if /I %input% EQU GO cls&goto startMongoDBuninstallPrompt2
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startMetasploitAndCygwinPromptDialerMode
-:menuMetasploitAndCygwinPrompt
+cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
+:menuMetasploitCygwinAndMongoDBprompt
 echo ------------------------------------------------------------------------------------------------------------------------
 echo  Author/Developer: Depends
 echo     Software Type: Depends
@@ -46416,25 +48939,30 @@ echo         Publicity: Public
 echo            Status: Active
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: Metasploit_A.lnk, Metasploit_R.lnk, Metasploit_I.msi, Metasploit_O.lnk,
-echo                 +: Cygwin_A.lnk, Cygwin_R.lnk, Cygwin_I.exe, Cygwin_O.lnk, CLI_Directory.txt
+echo  Target Filenames: Various
 echo   Additional Info: 
+echo                 +: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for Metasploit/Cygwin ("M/C"). Input zero ("0") to cancel.
+echo Input the letter for Metasploit/Cygwin/MongoDB ("M/C/G"). Input zero ("0") to cancel.
 echo.
 goto :eof
-:menuMetasploitAndCygwin
+:menuMetasploitCygwinAndMongoDB
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU M goto :eof
 if /I %input% EQU C goto :eof
+if /I %input% EQU G goto :eof
 if /I %input% EQU MA goto :eof
 if /I %input% EQU MR goto :eof
 if /I %input% EQU MI goto :eof
 if /I %input% EQU CA goto :eof
 if /I %input% EQU CR goto :eof
+if /I %input% EQU GA goto :eof
+if /I %input% EQU GR goto :eof
+if /I %input% EQU GI goto :eof
+if /I %input% EQU GO goto :eof
 if /I %input% EQU MA1 set input=34MA1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU MAY set input=34MAY&if exist Metasploit_A.lnk (start Metasploit_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
 if /I %input% EQU MAN set input=34MAN&if exist Metasploit_A.lnk (start Metasploit_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -46452,12 +48980,30 @@ if /I %input% EQU CRY set input=34CRY&if exist Cygwin_R.lnk (start Cygwin_R.lnk&
 if /I %input% EQU CRN set input=34CRN&if exist Cygwin_R.lnk (start Cygwin_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CI set input=34CI&if exist Cygwin_I.exe (start Cygwin_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CO cls&set input=35CO&goto startUninstallationInstructions
+if /I %input% EQU GA1 set input=34GA1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GA2 set input=34GA2&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GA3 set input=34GA3&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU GA4 set input=34GA4&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GA5 set input=34GA5&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU GAY set input=34GAY&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU GAN set input=34GAN&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GR1 set input=34GR1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GR2 set input=34GR2&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GR3 set input=34GR3&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU GR4 set input=34GR4&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GR5 set input=34GR5&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU GRY set input=34GRY&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU GRN set input=34GRN&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GID set input=34GID&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU GIS set input=34GIS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU GOD set input=34GOD&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU GOS set input=34GOS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startMetasploitPrompt1
 call :banner
 call :menuMetasploitPrompt
 call :menuMetasploit
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPrompt
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
 if /I %input% EQU A cls&goto startMetasploitRunAdminPromptA
 if /I %input% EQU R cls&goto startMetasploitRunPromptA
 if /I %input% EQU I cls&goto startMetasploitInstallerPromptA
@@ -46472,7 +49018,7 @@ cls&goto startMetasploitPrompt1
 call :banner
 call :menuMetasploitPrompt
 call :menuMetasploit
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPromptDialerMode
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
 if /I %input% EQU A cls&goto startMetasploitRunAdminPromptB
 if /I %input% EQU R cls&goto startMetasploitRunPromptB
 if /I %input% EQU I cls&goto startMetasploitInstallerPromptB
@@ -46602,7 +49148,7 @@ cls&goto startMetasploitRunAdminPromptD
 call :banner
 call :menuMetasploitRunAdminPrompt
 call :menuMetasploitRunAdmin
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPrompt
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
@@ -46614,7 +49160,7 @@ cls&goto startMetasploitRunAdminPrompt1
 call :banner
 call :menuMetasploitRunAdminPrompt
 call :menuMetasploitRunAdmin
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPromptDialerMode
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
@@ -46711,7 +49257,7 @@ cls&goto startMetasploitRunPromptD
 call :banner
 call :menuMetasploitRunPrompt
 call :menuMetasploitRun
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPrompt
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
@@ -46723,7 +49269,7 @@ cls&goto startMetasploitRunPrompt1
 call :banner
 call :menuMetasploitRunPrompt
 call :menuMetasploitRun
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPromptDialerMode
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
@@ -46820,7 +49366,7 @@ cls&goto startMetasploitInstallerPromptD
 call :banner
 call :menuMetasploitInstallerPrompt
 call :menuMetasploitInstaller
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPrompt
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
@@ -46832,7 +49378,7 @@ cls&goto startMetasploitInstallerPrompt1
 call :banner
 call :menuMetasploitInstallerPrompt
 call :menuMetasploitInstaller
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPromptDialerMode
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
@@ -46880,7 +49426,7 @@ goto :eof
 call :banner
 call :menuCygwinPrompt
 call :menuCygwin
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPrompt
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
 if /I %input% EQU A cls&goto startCygwinRunAdminPromptA
 if /I %input% EQU R cls&goto startCygwinRunPromptA
 if /I %input% EQU -+ cls&goto start3
@@ -46894,7 +49440,7 @@ cls&goto startCygwinPrompt1
 call :banner
 call :menuCygwinPrompt
 call :menuCygwin
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPromptDialerMode
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
 if /I %input% EQU A cls&goto startCygwinRunAdminPromptB
 if /I %input% EQU R cls&goto startCygwinRunPromptB
 if /I %input% EQU -+ cls&goto start3
@@ -47019,7 +49565,7 @@ cls&goto startCygwinRunAdminPromptD
 call :banner
 call :menuCygwinRunAdminPrompt
 call :menuCygwinRunAdmin
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPrompt
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
@@ -47031,7 +49577,7 @@ cls&goto startCygwinRunAdminPrompt1
 call :banner
 call :menuCygwinRunAdminPrompt
 call :menuCygwinRunAdmin
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPromptDialerMode
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
@@ -47128,7 +49674,7 @@ cls&goto startCygwinRunPromptD
 call :banner
 call :menuCygwinRunPrompt
 call :menuCygwinRun
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPrompt
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
@@ -47140,7 +49686,7 @@ cls&goto startCygwinRunPrompt1
 call :banner
 call :menuCygwinRunPrompt
 call :menuCygwinRun
-if /I %input% EQU 0 cls&goto startMetasploitAndCygwinPromptDialerMode
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
 if /I %input% EQU -+ cls&goto start3
 if /I %input% EQU +- cls&goto start3
 call :menuAuxiliaryCommands
@@ -47184,6 +49730,563 @@ if /I %input% EQU 0 goto :eof
 if /I %input% EQU 1 set input=34CR1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Y set input=34CRY&if exist Cygwin_R.lnk (start Cygwin_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
 if /I %input% EQU N set input=34CRN&if exist Cygwin_R.lnk (start Cygwin_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMongoDBprompt1
+call :banner
+call :menuMongoDBprompt
+call :menuMongoDB
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
+if /I %input% EQU A cls&goto startMongoDBrunAdminPromptA
+if /I %input% EQU R cls&goto startMongoDBrunPromptA
+if /I %input% EQU I cls&goto startMongoDBinstallPromptA
+if /I %input% EQU O cls&goto startMongoDBuninstallPromptA
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBprompt1
+:startMongoDBprompt2
+call :banner
+call :menuMongoDBprompt
+call :menuMongoDB
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
+if /I %input% EQU A cls&goto startMongoDBrunAdminPromptB
+if /I %input% EQU R cls&goto startMongoDBrunPromptB
+if /I %input% EQU I cls&goto startMongoDBinstallPromptB
+if /I %input% EQU O cls&goto startMongoDBuninstallPromptB
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBprompt2
+:startMongoDBpromptSubDialerMode
+call :banner
+call :menuMongoDBprompt
+call :menuMongoDB
+if /I %input% EQU 0 cls&goto start3
+if /I %input% EQU A cls&goto startMongoDBrunAdminPromptC
+if /I %input% EQU R cls&goto startMongoDBrunPromptC
+if /I %input% EQU I cls&goto startMongoDBinstallPromptC
+if /I %input% EQU O cls&goto startMongoDBuninstallPromptC
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBpromptSubDialerMode
+:startMongoDBpromptDialerMode
+call :banner
+call :menuMongoDBprompt
+call :menuMongoDB
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU A cls&goto startMongoDBrunAdminPromptD
+if /I %input% EQU R cls&goto startMongoDBrunPromptD
+if /I %input% EQU I cls&goto startMongoDBinstallPromptD
+if /I %input% EQU O cls&goto startMongoDBuninstallPromptD
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBpromptDialerMode
+:menuMongoDBprompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: MongoDB Inc.
+echo     Software Type: Document-Oriented NoSQL Database Program
+echo          Category: Freeware
+echo      License Type: Proprietary
+echo           Website: https://www.mongodb.com/products/platform; Repository: https://github.com/mongodb/mongo
+echo  Founded/Released: 02/11/2009
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: CLI_Directory.txt, MongoDB_A.lnk, MongoDB_R.lnk,
+echo                 +: MongoDB_Compass_A.lnk, MongoDB_Compass_R.lnk, MongoDB_I.msi
+echo   Additional Info: For detailed installation instructions: "https://www.youtube.com/watch?v=TLavdoNkFik"
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to administrate/run/[install ^& uninstall] MongoDB ("A/R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuMongoDB
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A goto :eof
+if /I %input% EQU R goto :eof
+if /I %input% EQU I goto :eof
+if /I %input% EQU O goto :eof
+if /I %input% EQU A1 set input=34GA1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A2 set input=34GA2&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A3 set input=34GA3&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU A4 set input=34GA4&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A5 set input=34GA5&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU AY set input=34GAY&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU AN set input=34GAN&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R1 set input=34GR1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R2 set input=34GR2&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R3 set input=34GR3&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU R4 set input=34GR4&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R5 set input=34GR5&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU RY set input=34GRY&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU RN set input=34GRN&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ID set input=34GID&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU IS set input=34GIS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OD set input=34GOD&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU OS set input=34GOS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMongoDBrunAdminPromptA
+call :banner
+call :menuMongoDBrunAdminPrompt
+call :menuMongoDBrunAdmin
+if /I %input% EQU 0 cls&goto startMongoDBprompt1
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunAdminPromptA
+:startMongoDBrunAdminPromptB
+call :banner
+call :menuMongoDBrunAdminPrompt
+call :menuMongoDBrunAdmin
+if /I %input% EQU 0 cls&goto startMongoDBprompt2
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunAdminPromptB
+:startMongoDBrunAdminPromptC
+call :banner
+call :menuMongoDBrunAdminPrompt
+call :menuMongoDBrunAdmin
+if /I %input% EQU 0 cls&goto startMongoDBpromptSubDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunAdminPromptC
+:startMongoDBrunAdminPromptD
+call :banner
+call :menuMongoDBrunAdminPrompt
+call :menuMongoDBrunAdmin
+if /I %input% EQU 0 cls&goto startMongoDBpromptDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunAdminPromptD
+:startMongoDBrunAdminPrompt1
+call :banner
+call :menuMongoDBrunAdminPrompt
+call :menuMongoDBrunAdmin
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunAdminPrompt1
+:startMongoDBrunAdminPrompt2
+call :banner
+call :menuMongoDBrunAdminPrompt
+call :menuMongoDBrunAdmin
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunAdminPrompt2
+:startMongoDBrunAdminPromptSubDialerMode
+call :banner
+call :menuMongoDBrunAdminPrompt
+call :menuMongoDBrunAdmin
+if /I %input% EQU 0 cls&goto start3
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunAdminPromptSubDialerMode
+:startMongoDBrunAdminPromptDialerMode
+call :banner
+call :menuMongoDBrunAdminPrompt
+call :menuMongoDBrunAdmin
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunAdminPromptDialerMode
+:menuMongoDBrunAdminPrompt
+echo.
+echo Would you like to display the CLI Directory ("Y/N")? Input zero ("0") to cancel or one ("1") for just the directory.
+echo Input two ("2") to open the MongoDB Compass, or three ("3") if you want to open both the Compass and the directory.
+echo Input four ("4") to open the MongoDB Shell, or five ("5") if you want to open both the Shell and the directory.
+echo.
+goto :eof
+:menuMongoDBrunAdmin
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU 1 set input=34GA1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2 set input=34GA2&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3 set input=34GA3&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 4 set input=34GA4&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5 set input=34GA5&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU Y set input=34GAY&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU N set input=34GAN&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMongoDBrunPromptA
+call :banner
+call :menuMongoDBrunPrompt
+call :menuMongoDBrun
+if /I %input% EQU 0 cls&goto startMongoDBprompt1
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunPromptA
+:startMongoDBrunPromptB
+call :banner
+call :menuMongoDBrunPrompt
+call :menuMongoDBrun
+if /I %input% EQU 0 cls&goto startMongoDBprompt2
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunPromptB
+:startMongoDBrunPromptC
+call :banner
+call :menuMongoDBrunPrompt
+call :menuMongoDBrun
+if /I %input% EQU 0 cls&goto startMongoDBpromptSubDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunPromptC
+:startMongoDBrunPromptD
+call :banner
+call :menuMongoDBrunPrompt
+call :menuMongoDBrun
+if /I %input% EQU 0 cls&goto startMongoDBpromptDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunPromptD
+:startMongoDBrunPrompt1
+call :banner
+call :menuMongoDBrunPrompt
+call :menuMongoDBrun
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunPrompt1
+:startMongoDBrunPrompt2
+call :banner
+call :menuMongoDBrunPrompt
+call :menuMongoDBrun
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunPrompt2
+:startMongoDBrunPromptSubDialerMode
+call :banner
+call :menuMongoDBrunPrompt
+call :menuMongoDBrun
+if /I %input% EQU 0 cls&goto start3
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunPromptSubDialerMode
+:startMongoDBrunPromptDialerMode
+call :banner
+call :menuMongoDBrunPrompt
+call :menuMongoDBrun
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBrunPromptDialerMode
+:menuMongoDBrunPrompt
+echo.
+echo Would you like to display the CLI Directory ("Y/N")? Input zero ("0") to cancel or one ("1") for just the directory.
+echo Input two ("2") to open the MongoDB Compass, or three ("3") if you want to open both the Compass and the directory.
+echo Input four ("4") to open the MongoDB Shell, or five ("5") if you want to open both the Shell and the directory.
+echo.
+goto :eof
+:menuMongoDBrun
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU 1 set input=34GR1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2 set input=34GR2&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3 set input=34GR3&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 4 set input=34GR4&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5 set input=34GR5&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU Y set input=34GRY&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU N set input=34GRN&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMongoDBinstallPromptA
+call :banner
+call :menuMongoDBinstallPrompt
+call :menuMongoDBinstall
+if /I %input% EQU 0 cls&goto startMongoDBprompt1
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBinstallPromptA
+:startMongoDBinstallPromptB
+call :banner
+call :menuMongoDBinstallPrompt
+call :menuMongoDBinstall
+if /I %input% EQU 0 cls&goto startMongoDBprompt2
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBinstallPromptB
+:startMongoDBinstallPromptC
+call :banner
+call :menuMongoDBinstallPrompt
+call :menuMongoDBinstall
+if /I %input% EQU 0 cls&goto startMongoDBpromptSubDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBinstallPromptC
+:startMongoDBinstallPromptD
+call :banner
+call :menuMongoDBinstallPrompt
+call :menuMongoDBinstall
+if /I %input% EQU 0 cls&goto startMongoDBpromptDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBinstallPromptD
+:startMongoDBinstallPrompt1
+call :banner
+call :menuMongoDBinstallPrompt
+call :menuMongoDBinstall
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBinstallPrompt1
+:startMongoDBinstallPrompt2
+call :banner
+call :menuMongoDBinstallPrompt
+call :menuMongoDBinstall
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBinstallPrompt2
+:startMongoDBinstallPromptSubDialerMode
+call :banner
+call :menuMongoDBinstallPrompt
+call :menuMongoDBinstall
+if /I %input% EQU 0 cls&goto start3
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBinstallPromptSubDialerMode
+:startMongoDBinstallPromptDialerMode
+call :banner
+call :menuMongoDBinstallPrompt
+call :menuMongoDBinstall
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBinstallPromptDialerMode
+:menuMongoDBinstallPrompt
+echo.
+echo Input the letter to install the Database/Shell ("D/S"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuMongoDBinstall
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU D set input=34GID&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU S set input=34GIS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMongoDBuninstallPromptA
+call :banner
+call :menuMongoDBuninstallPrompt
+call :menuMongoDBuninstall
+if /I %input% EQU 0 cls&goto startMongoDBprompt1
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBuninstallPromptA
+:startMongoDBuninstallPromptB
+call :banner
+call :menuMongoDBuninstallPrompt
+call :menuMongoDBuninstall
+if /I %input% EQU 0 cls&goto startMongoDBprompt2
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBuninstallPromptB
+:startMongoDBuninstallPromptC
+call :banner
+call :menuMongoDBuninstallPrompt
+call :menuMongoDBuninstall
+if /I %input% EQU 0 cls&goto startMongoDBpromptSubDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBuninstallPromptC
+:startMongoDBuninstallPromptD
+call :banner
+call :menuMongoDBuninstallPrompt
+call :menuMongoDBuninstall
+if /I %input% EQU 0 cls&goto startMongoDBpromptDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBuninstallPromptD
+:startMongoDBuninstallPrompt1
+call :banner
+call :menuMongoDBuninstallPrompt
+call :menuMongoDBuninstall
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBprompt
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBuninstallPrompt1
+:startMongoDBuninstallPrompt2
+call :banner
+call :menuMongoDBuninstallPrompt
+call :menuMongoDBuninstall
+if /I %input% EQU 0 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBuninstallPrompt2
+:startMongoDBuninstallPromptSubDialerMode
+call :banner
+call :menuMongoDBuninstallPrompt
+call :menuMongoDBuninstall
+if /I %input% EQU 0 cls&goto start3
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBuninstallPromptSubDialerMode
+:startMongoDBuninstallPromptDialerMode
+call :banner
+call :menuMongoDBuninstallPrompt
+call :menuMongoDBuninstall
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start3
+if /I %input% EQU +- cls&goto start3
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMongoDBuninstallPromptDialerMode
+:menuMongoDBuninstallPrompt
+echo.
+echo Input the letter to uninstall the Database/Shell ("D/S"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuMongoDBuninstall
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU D set input=34GOD&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU S set input=34GOS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startGoAndJavaDeveloperKitPrompt
 call :banner
@@ -95772,7 +98875,7 @@ call :menuSearchEngineFragments
 cls&goto startAstrillVPNpromptDialerMode
 :menuAstrillVPNprompt
 echo ------------------------------------------------------------------------------------------------------------------------
-echo  Author/Developer: Astrill
+echo  Author/Developer: Veloxee Corp.
 echo     Software Type: Advanced VPN Tunneling Service
 echo          Category: Payware
 echo      License Type: EULA from Astrill
@@ -112899,6 +116002,7 @@ if /I %input% EQU 18E cls&goto startEarthPromptDialerMode
 if /I %input% EQU 19H cls&goto startParseHubPromptDialerMode
 if /I %input% EQU 19P cls&goto startPlaywrightPromptDialerMode
 if /I %input% EQU 19O cls&goto startOctoparsePromptDialerMode
+if /I %input% EQU 19B cls&goto startOctoBrowserPromptDialerMode
 if /I %input% EQU 11IA set input=11IA&if exist Internet_Download_Manager_A.lnk (start Internet_Download_Manager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 11IR set input=11IR&if exist Internet_Download_Manager_R.lnk (start Internet_Download_Manager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 11II set input=11II&if exist Internet_Download_Manager_I.exe (start Internet_Download_Manager_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -112969,6 +116073,10 @@ if /I %input% EQU 19OA set input=19OA&if exist Octoparse_A.lnk (start Octoparse_
 if /I %input% EQU 19OR set input=19OR&if exist Octoparse_R.lnk (start Octoparse_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 19OI set input=19OI&if exist Octoparse_I.exe (start Octoparse_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 19OO set input=19OO&if exist Octoparse_O.lnk (start Octoparse_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19BA set input=19BA&if exist Octo_Browser_A.lnk (start Octo_Browser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19BR set input=19BR&if exist Octo_Browser_R.lnk (start Octo_Browser_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19BI set input=19BI&if exist Octo_Browser_I.exe (start Octo_Browser_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19BO cls&set input=19BO&goto startUninstallationInstructions
 if /I %input% EQU 15CAY set input=15CAY&if exist Firefox_Browser_Private_A.lnk (start Firefox_Browser_Private_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 15CAN set input=15CAN&if exist Firefox_Browser_A.lnk (start Firefox_Browser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 15CRY set input=15CRY&if exist Firefox_Browser_Private_R.lnk (start Firefox_Browser_Private_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -113140,7 +116248,7 @@ goto :eof
 if /I %input% EQU 31 cls&goto start010UniversalPromptDialerMode
 if /I %input% EQU 32 cls&goto startWebsiteTextEditorPromptDialerMode
 if /I %input% EQU 33 cls&goto startMATLABandOctavePromptDialerMode
-if /I %input% EQU 34 cls&goto startMetasploitAndCygwinPromptDialerMode
+if /I %input% EQU 34 cls&goto startMetasploitCygwinAndMongoDBpromptDialerMode
 if /I %input% EQU 35 cls&goto startGoAndJavaDeveloperKitPromptDialerMode
 if /I %input% EQU 36 cls&goto startRustAndPowerShellPromptDialerMode
 if /I %input% EQU 37 cls&goto startRubyAndPythonPromptDialerMode
@@ -113165,6 +116273,7 @@ if /I %input% EQU 33C cls&goto startCLIOctavePromptDialerMode
 if /I %input% EQU 33M cls&goto startMATLABpromptDialerMode
 if /I %input% EQU 34M cls&goto startMetasploitPromptDialerMode
 if /I %input% EQU 34C cls&goto startCygwinPromptDialerMode
+if /I %input% EQU 34G cls&goto startMongoDBpromptDialerMode
 if /I %input% EQU 35G cls&goto startGoPromptDialerMode
 if /I %input% EQU 35J cls&goto startJavaDeveloperKitPromptDialerMode
 if /I %input% EQU 36U cls&goto startRustPromptDialerMode
@@ -113259,6 +116368,10 @@ if /I %input% EQU 34CA cls&goto startCygwinRunAdminPromptDialerMode
 if /I %input% EQU 34CR cls&goto startCygwinRunPromptDialerMode
 if /I %input% EQU 34CI set input=34CI&if exist Cygwin_I.exe (start Cygwin_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 34CO cls&set input=34CO&goto startUninstallationInstructions
+if /I %input% EQU 34GA cls&goto startMongoDBrunAdminPromptDialerMode
+if /I %input% EQU 34GR cls&goto startMongoDBrunPromptDialerMode
+if /I %input% EQU 34GI cls&goto startMongoDBinstallPromptDialerMode
+if /I %input% EQU 34GO cls&goto startMongoDBuninstallPromptDialerMode
 if /I %input% EQU 35GA cls&goto startGoRunAdminPromptDialerMode
 if /I %input% EQU 35GR cls&goto startGoRunPromptDialerMode
 if /I %input% EQU 35GI set input=35GI&if exist Go_I.msi (start Go_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -113373,6 +116486,24 @@ if /I %input% EQU 34CAN set input=34CAN&if exist Cygwin_A.lnk (start Cygwin_A.ln
 if /I %input% EQU 34CR1 set input=34CR1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 34CRY set input=34CRY&if exist Cygwin_R.lnk (start Cygwin_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
 if /I %input% EQU 34CRN set input=34CRN&if exist Cygwin_R.lnk (start Cygwin_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 34GA1 set input=34GA1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 34GA2 set input=34GA2&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 34GA3 set input=34GA3&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 34GA4 set input=34GA4&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 34GA5 set input=34GA5&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 34GAY set input=34GAY&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 34GAN set input=34GAN&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 34GR1 set input=34GR1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 34GR2 set input=34GR2&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 34GR3 set input=34GR3&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 34GR4 set input=34GR4&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 34GR5 set input=34GR5&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 34GRY set input=34GRY&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 34GRN set input=34GRN&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 34GID set input=34GID&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 34GIS set input=34GIS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 34GOD set input=34GOD&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU 34GOS set input=34GOS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 35GA1 set input=35GA1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 35GAY set input=35GAY&if exist Go_A.lnk (start Go_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
 if /I %input% EQU 35GAN set input=35GAN&if exist Go_A.lnk (start Go_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116215,7 +119346,7 @@ if /I %input% EQU alert-95 cls&goto startAvastAviraAndAVGantivirusPromptDialerMo
 if /I %input% EQU alert-96 cls&goto startEndpointDefensePromptDialerMode
 if /I %input% EQU alert-97 cls&goto startCCleanerBundlePromptDialerMode
 if /I %input% EQU alert-98 cls&goto startShieldAppsPromptDialerMode
-if /I %input% EQU alert-99 cls&goto startDiskDrillPromptDialerMode
+if /I %input% EQU alert-99 cls&goto startHDtuneHardDiskSentinelAndDiskDrillPromptDialerMode
 if /I %input% EQU alert-1SA set input=Alert-1SA&if exist HitmanPro_A.lnk (start HitmanPro_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-1SR set input=Alert-1SR&if exist HitmanPro_R.lnk (start HitmanPro_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-1SI set input=Alert-1SI&if exist HitmanPro_I.exe (start HitmanPro_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116272,10 +119403,9 @@ if /I %input% EQU alert-98I cls&goto startShieldAppsIDtheftPreventionPromptDiale
 if /I %input% EQU alert-98R cls&goto startShieldAppsPCprivacyShieldPromptDialerMode
 if /I %input% EQU alert-98U cls&goto startShieldAppsPCcleaningUtilityPromptDialerMode
 if /I %input% EQU alert-98S cls&goto startShieldAppsCyberPrivacySuitePromptDialerMode
-if /I %input% EQU alert-99A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-99R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-99I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-99O cls&set input=Alert-99O&goto startUninstallationInstructions
+if /I %input% EQU alert-99H cls&goto startHDtunePromptDialerMode
+if /I %input% EQU alert-99S cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU alert-99D cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU alert-95AA set input=Alert-95AA&if exist Avast_A.lnk (start Avast_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-95AR set input=Alert-95AR&if exist Avast_R.lnk (start Avast_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-95AI set input=Alert-95AI&if exist Avast_I.exe (start Avast_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116340,6 +119470,18 @@ if /I %input% EQU alert-98SA set input=Alert-98SA&if exist ShieldApps_Cyber_Priv
 if /I %input% EQU alert-98SR set input=Alert-98SR&if exist ShieldApps_Cyber_Privacy_Suite_R.lnk (start ShieldApps_Cyber_Privacy_Suite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-98SI set input=Alert-98SI&if exist ShieldApps_Cyber_Privacy_Suite_I.exe (start ShieldApps_Cyber_Privacy_Suite_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-98SO cls&set input=Alert-98SO&goto startUninstallationInstructions
+if /I %input% EQU alert-99HA set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-99HR set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-99HI set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-99HO set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-99SA set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-99SR set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-99SI set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-99SO set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-99DA set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-99DR set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-99DI set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-99DO cls&set input=Alert-99DO&goto startUninstallationInstructions
 if /I %input% EQU alert-97CIA set input=Alert-97CIA&if exist CCleaner_I.exe (start CCleaner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-97CIB set input=Alert-97CIB&if exist Piriform_I.exe (start Piriform_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-97RIA set input=Alert-97RIA&if exist Recuva_I.exe (start Recuva_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116360,7 +119502,7 @@ if /I %input% EQU background-3 cls&goto startQuickFlowPromptDialerMode
 if /I %input% EQU background-4 cls&goto startSamsungAndMotorolaPrompt
 if /I %input% EQU background-5 cls&goto startAdvancedFileManagerPromptDialerMode
 if /I %input% EQU background-6 cls&goto startOperaPromptDialerMode
-if /I %input% EQU background-7 cls&goto startUltraSearchPromptDialerMode
+if /I %input% EQU background-7 cls&goto startEverythingAndUltraSearchPromptDialerMode
 if /I %input% EQU background-8 cls&goto startManualVPNpromptDialerMode
 if /I %input% EQU background-9 cls&goto startBasicUnicodeAndHexEditorsPromptDialerMode
 if /I %input% EQU background-1Z cls&goto start7-ZipFMpromptDialerMode
@@ -116390,12 +119532,11 @@ if /I %input% EQU background-5K cls&goto startKeyRemapperPromptDialerMode
 if /I %input% EQU background-5H cls&goto startSharpKeysPromptDialerMode
 if /I %input% EQU background-6B cls&goto startOperaBrowserPromptDialerMode
 if /I %input% EQU background-6G cls&goto startOperaGXpromptDialerMode
-if /I %input% EQU background-7A set input=Background-7A&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU background-7R set input=Background-7R&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU background-7I set input=Background-7I&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU background-7O set input=Background-7O&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-7E cls&goto startEverythingPromptDialerMode
+if /I %input% EQU background-7U cls&goto startUltraSearchPromptDialerMode
 if /I %input% EQU background-8W cls&goto startWireGuardPromptDialerMode
 if /I %input% EQU background-8O cls&goto startOpenVPNpromptDialerMode
+if /I %input% EQU background-8Q cls&goto startQRVPNpromptDialerMode
 if /I %input% EQU background-9M cls&goto startNotepadPromptDialerMode
 if /I %input% EQU background-9P cls&goto startNotepadPlusPlusPromptDialerMode
 if /I %input% EQU background-9B cls&goto startBabelPadPromptDialerMode
@@ -116462,6 +119603,14 @@ if /I %input% EQU background-6GA set input=Background-6GA&if exist Opera_GX_A.ln
 if /I %input% EQU background-6GR set input=Background-6GR&if exist Opera_GX_R.lnk (start Opera_GX_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-6GI set input=Background-6GI&if exist Opera_GX_I.exe (start Opera_GX_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-6GO cls&set input=Background-6GO&goto startUninstallationInstructions
+if /I %input% EQU background-7EA set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-7ER set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-7EI set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-7EO set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-7UA set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-7UR set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-7UI set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-7UO set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-8WA set input=Background-8WA&if exist WireGuard_A.lnk (start WireGuard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-8WR set input=Background-8WR&if exist WireGuard_R.lnk (start WireGuard_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-8WI set input=Background-8WI&if exist WireGuard_I.exe (start WireGuard_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116470,6 +119619,10 @@ if /I %input% EQU background-8OA set input=Background-8OA&if exist OpenVPN_A.lnk
 if /I %input% EQU background-8OR set input=Background-8OR&if exist OpenVPN_R.lnk (start OpenVPN_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-8OI set input=Background-8OI&if exist OpenVPN_I.msi (start OpenVPN_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-8OO set input=Background-8OO&if exist OpenVPN_I.msi (start OpenVPN_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-8QA set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-8QR set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-8QI set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU background-8QO set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-9MA set input=Background-9MA&if exist Notepad_A.lnk (start Notepad_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-9MR set input=Background-9MR&if exist Notepad_R.lnk (start Notepad_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-9PA set input=Background-9PA&if exist Notepad++_A.lnk (start Notepad++_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116789,18 +119942,18 @@ goto :eof
 if /I %input% EQU installer cls&set input=Installer&goto startInstaller
 if /I %input% EQU installer- cls&set input=Installer&goto startInstaller
 if /I %input% EQU installer-1 cls&goto startInstalledPackagesViewPromptDialerMode
-if /I %input% EQU installer-2 cls&goto startIExpressPromptDialerMode
+if /I %input% EQU installer-2 cls&goto startIExpressAndOrcaPromptDialerMode
 if /I %input% EQU installer-3 cls&goto startInnoToolsPromptDialerMode
 if /I %input% EQU installer-4 cls&goto startNSISAndInstall4jPromptDialerMode
 if /I %input% EQU installer-5 cls&goto startWiXtoolsetPromptDialerMode
 if /I %input% EQU installer-6 cls&goto startCreateInstallAndDRPUtoolsPromptDialerMode
-if /I %input% EQU installer-7 cls&goto startInstallShieldAndSSEsetupPromptDialerMode
-if /I %input% EQU installer-8 cls&goto startAdvancedInstallerAndSetupFactoryPromptDialerMode
-if /I %input% EQU installer-9 cls&goto startInstallAwarePromptDialerMode
+if /I %input% EQU installer-7 cls&goto startInstallForgeInstallShieldAndSSEsetupPromptDialerMode
+if /I %input% EQU installer-8 cls&goto startAdvancedInstallerSetupFactoryAndMasterPackagerPromptDialerMode
+if /I %input% EQU installer-9 cls&goto startPACEandInstallAwarePromptDialerMode
 if /I %input% EQU installer-1A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-1R set input=Installer-1R&if exist InstalledPackagesView_R.lnk (start InstalledPackagesView_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU installer-2A set input=Installer-2A&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU installer-2R set input=Installer-2R&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-2I cls&goto startIExpressPromptDialerMode
+if /I %input% EQU installer-2O cls&goto startOrcaPromptDialerMode
 if /I %input% EQU installer-3I cls&goto startInnoSetupPromptDialerMode
 if /I %input% EQU installer-3P cls&goto startISXPMpromptDialerMode
 if /I %input% EQU installer-3E cls&goto startInnoExtractorPromptDialerMode
@@ -116815,14 +119968,18 @@ if /I %input% EQU installer-5O cls&set input=Installer-5O&goto startUninstallati
 if /I %input% EQU installer-6C cls&goto startCreateInstallPromptDialerMode
 if /I %input% EQU installer-6S cls&goto startSetupCreatorPromptDialerMode
 if /I %input% EQU installer-6M cls&goto startMSItoEXEcreatorPromptDialerMode
+if /I %input% EQU installer-7F cls&goto startInstallForgePromptDialerMode
 if /I %input% EQU installer-7I cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU installer-7S cls&goto startSSEsetupPromptDialerMode
 if /I %input% EQU installer-8A cls&goto startAdvancedInstallerPromptDialerMode
 if /I %input% EQU installer-8S cls&goto startSetupFactoryPromptDialerMode
-if /I %input% EQU installer-9A set input=Installer-9A&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU installer-9R set input=Installer-9R&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU installer-9I set input=Installer-9I&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU installer-9O set input=Installer-9O&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8M cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU installer-9P cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU installer-9I cls&goto startInstallAwarePromptDialerMode
+if /I %input% EQU installer-2IA set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-2IR set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-2OA set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-2OR set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-3IA set input=Installer-3IA&if exist Inno_Setup_A.lnk (start Inno_Setup_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-3IR set input=Installer-3IR&if exist Inno_Setup_R.lnk (start Inno_Setup_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-3II set input=Installer-3II&if exist Inno_Setup_I.exe (start Inno_Setup_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116863,6 +120020,8 @@ if /I %input% EQU installer-6MA set input=Installer-6MA&if exist MSI_to_EXE_Crea
 if /I %input% EQU installer-6MR set input=Installer-6MR&if exist MSI_to_EXE_Creator_R.lnk (start MSI_to_EXE_Creator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-6MI set input=Installer-6MI&if exist MSI_to_EXE_Creator_I.exe (start MSI_to_EXE_Creator_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-6MO set input=Installer-6MO&if exist MSI_to_EXE_Creator_O.lnk (start MSI_to_EXE_Creator_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-7FG cls&goto startInstallForgeGUIpromptDialerMode
+if /I %input% EQU installer-7FC cls&goto startInstallForgeCLIpromptDialerMode
 if /I %input% EQU installer-7IA set input=Installer-7IA&if exist InstallShield_A.lnk (start InstallShield_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-7IR set input=Installer-7IR&if exist InstallShield_R.lnk (start InstallShield_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-7II set input=Installer-7II&if exist InstallShield_I.exe (start InstallShield_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116871,6 +120030,10 @@ if /I %input% EQU installer-7SA set input=Installer-7SA&if exist SSE_Setup_A.lnk
 if /I %input% EQU installer-7SR set input=Installer-7SR&if exist SSE_Setup_R.lnk (start SSE_Setup_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-7SI set input=Installer-7SI&if exist SSE_Setup_I.exe (start SSE_Setup_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-7SO set input=Installer-7SO&if exist SSE_Setup_O.lnk (start SSE_Setup_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MA cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU installer-8MR cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU installer-8MI cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU installer-8MO cls&goto startMasterPackagerUninstallPromptDialerMode
 if /I %input% EQU installer-8AA set input=Installer-8AA&if exist Advanced_Installer_A.lnk (start Advanced_Installer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-8AR set input=Installer-8AR&if exist Advanced_Installer_R.lnk (start Advanced_Installer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-8AI set input=Installer-8AI&if exist Advanced_Installer_I.msi (start Advanced_Installer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116879,6 +120042,52 @@ if /I %input% EQU installer-8SA set input=Installer-8SA&if exist Setup_Factory_A
 if /I %input% EQU installer-8SR set input=Installer-8SR&if exist Setup_Factory_R.lnk (start Setup_Factory_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-8SI set input=Installer-8SI&if exist Setup_Factory_I.exe (start Setup_Factory_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-8SO cls&set input=Installer-8SO&goto startUninstallationInstructions
+if /I %input% EQU installer-9PA cls&goto startPACEsuiteRunAdminPromptDialerMode
+if /I %input% EQU installer-9PR cls&goto startPACEsuiteRunPromptDialerMode
+if /I %input% EQU installer-9PI set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PO set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9IA set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9IR set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9II set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9IO set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-7FGA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-7FGR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-7FGI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-7FGO cls&set input=Installer-7FGO&goto startUninstallationInstructions
+if /I %input% EQU installer-7FCA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-7FCR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-7FCI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-7FCO cls&set input=Installer-7FCO&goto startUninstallationInstructions
+if /I %input% EQU installer-8MAP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MAR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MAT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MAW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MAD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MRP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MRR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MRT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MRW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MRD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MIP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MOP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-8MOD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PAS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PAD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PAM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PAX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PAP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PAQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PAL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PAR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PRS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PRD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PRM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PRX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PRP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PRQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PRL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-9PRR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU instream set input=0&set status=instream&call :startInstreamShortcutReplace
 if /I %input% EQU i-drive cls&set input=I-drive&CD /D I:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 goto :eof
@@ -116934,6 +120143,7 @@ if /I %input% EQU network-4R cls&goto startTURNtPromptDialerMode
 if /I %input% EQU network-5B cls&goto startBitvisePromptDialerMode
 if /I %input% EQU network-5S cls&goto startSecureCRTPromptDialerMode
 if /I %input% EQU network-5X cls&goto startXmingPromptDialerMode
+if /I %input% EQU network-6Q cls&goto startDNSquerySnifferPromptSubDialerMode
 if /I %input% EQU network-6W cls&goto startWiresharkPromptDialerMode
 if /I %input% EQU network-6E cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU network-6S cls&goto startSmartWhoisPromptDialerMode
@@ -117019,12 +120229,14 @@ if /I %input% EQU network-5BI cls&goto startBitviseInstallPromptDialerMode
 if /I %input% EQU network-5BO cls&goto startBitviseUninstallPromptDialerMode
 if /I %input% EQU network-5SA cls&goto startSecureCRTrunAdminPromptDialerMode
 if /I %input% EQU network-5SR cls&goto startSecureCRTrunPromptDialerMode
+if /I %input% EQU network-5SI set input=Network-5SI&if exist SecureCRT_I.exe (start SecureCRT_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-5SO cls&set input=Network-5SO&goto startUninstallationInstructions
 if /I %input% EQU network-5XA cls&goto startXmingRunAdminPromptDialerMode
 if /I %input% EQU network-5XR cls&goto startXmingRunPromptDialerMode
 if /I %input% EQU network-5XI cls&goto startXmingInstallPromptDialerMode
-if /I %input% EQU network-5SI set input=Network-5SI&if exist SecureCRT_I.exe (start SecureCRT_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU network-5SO cls&set input=Network-5SO&goto startUninstallationInstructions
 if /I %input% EQU network-5XO set input=Network-5XO&if exist Xming_O.lnk (start Xming_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-6QA set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU network-6QR set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-6WA set input=Network-6WA&if exist Wireshark_A.lnk (start /min Wireshark_A.lnk&goto startPreExitPlusAdditionalBatchPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-6WR set input=Network-6WR&if exist Wireshark_R.lnk (start /min Wireshark_R.lnk&goto startPreExitPlusAdditionalBatchPrompt) else goto startFailedExitPrompt
 if /I %input% EQU network-6WI set input=Network-6WI&if exist Wireshark_I.exe (start Wireshark_I.exe&goto startPreExitPlusAdditionalBatchPrompt) else goto startFailedExitPrompt
@@ -119363,10 +122575,10 @@ if /I %input% EQU Avira-Antivirus-I set input=Alert-95VI&if exist Avira_I.exe (s
 if /I %input% EQU Avira-Antivirus-O cls&set input=Alert-95VO&goto startUninstallationInstructions
 if /I %input% EQU Aware cls&goto startInstallAwarePromptDialerMode
 if /I %input% EQU Aware- cls&goto startInstallAwarePromptDialerMode
-if /I %input% EQU Aware-A set input=Installer-9A&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Aware-R set input=Installer-9R&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Aware-I set input=Installer-9I&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Aware-O set input=Installer-9O&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Aware-A set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Aware-R set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Aware-I set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Aware-O set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU AxCrypt cls&goto startAxCryptPromptDialerMode
 if /I %input% EQU AxCrypt- cls&goto startAxCryptPromptDialerMode
 if /I %input% EQU AxCrypt-A set input=9879AA&if exist AxCrypt_A.lnk (start AxCrypt_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -120283,16 +123495,16 @@ if /I %input% EQU Discord-I set input=Workspace-1I&if exist Discord_I.exe (start
 if /I %input% EQU Discord-O cls&set input=Workspace-1O&goto startUninstallationInstructions
 if /I %input% EQU Disk cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Disk-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Disk-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Disk-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Disk-O cls&set input=Alert-99O&goto startUninstallationInstructions
+if /I %input% EQU Disk-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Disk-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Disk-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Disk-O cls&set input=Alert-99DO&goto startUninstallationInstructions
 if /I %input% EQU Disk-Drill cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-Drill- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Disk-Drill-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Disk-Drill-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Disk-Drill-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Disk-Drill-O cls&set input=Alert-99O&goto startUninstallationInstructions
+if /I %input% EQU Disk-Drill-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Disk-Drill-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Disk-Drill-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Disk-Drill-O cls&set input=Alert-99DO&goto startUninstallationInstructions
 if /I %input% EQU Ditto cls&goto startDittoPromptDialerMode
 if /I %input% EQU Ditto- cls&goto startDittoPromptDialerMode
 if /I %input% EQU Ditto-A set input=99796DA&if exist Ditto_A.lnk (start Ditto_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -120327,6 +123539,30 @@ if /I %input% EQU dnSpy-NET cls&goto startdnSpy_NET_PromptDialerMode
 if /I %input% EQU dnSpy-NET- cls&goto startdnSpy_NET_PromptDialerMode
 if /I %input% EQU dnSpy-NET-A set input=99713A&if exist dnSpy_NET_A.lnk (start dnSpy_NET_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU dnSpy-NET-R set input=99713R&if exist dnSpy_NET_R.lnk (start dnSpy_NET_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNSQuery cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNSQuery-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNSQuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNSQuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNSQuery-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNSQuery-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNS-Query cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNS-Query-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNS-QuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNS-QuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNS-Query-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DNS-Query-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Docker cls&goto startDockerDesktopPromptDialerMode
 if /I %input% EQU Docker- cls&goto startDockerDesktopPromptDialerMode
 if /I %input% EQU Docker-A set input=41DA&if exist Docker_Desktop_A.lnk (start Docker_Desktop_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -120389,10 +123625,10 @@ if /I %input% EQU dotUltimate-I set input=398UI&if exist dotUltimate_I.exe (star
 if /I %input% EQU dotUltimate-O cls&set input=398UO&goto startUninstallationInstructions
 if /I %input% EQU Drill cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Drill- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Drill-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Drill-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Drill-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Drill-O cls&set input=Alert-99O&goto startUninstallationInstructions
+if /I %input% EQU Drill-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Drill-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Drill-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Drill-O cls&set input=Alert-99DO&goto startUninstallationInstructions
 if /I %input% EQU Drive cls&goto startScannerPromptDialerMode
 if /I %input% EQU Drive- cls&goto startScannerPromptDialerMode
 if /I %input% EQU Drive-A set input=99798SA&if exist Drive_Scanner_A.lnk (start Drive_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -120762,6 +123998,18 @@ if /I %input% EQU Essential-NetTools-A set input=Network-6EA&if exist Essential_
 if /I %input% EQU Essential-NetTools-R set input=Network-6ER&if exist Essential_NetTools_R.lnk (start Essential_NetTools_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Essential-NetTools-I set input=Network-6EI&if exist Essential_NetTools_I.exe (start Essential_NetTools_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Essential-NetTools-O set input=Network-6EO&if exist Essential_NetTools_O.lnk (start Essential_NetTools_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Every cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Every- cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Every-A set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Every-R set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Every-I set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Every-O set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Everything cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everything- cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everything-A set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Everything-R set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Everything-I set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Everything-O set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Evidence cls&goto startEvidenceCenterPromptDialerMode
 if /I %input% EQU Evidence- cls&goto startEvidenceCenterPromptDialerMode
 if /I %input% EQU Evidence-A set input=76EA&if exist Evidence_Center_A.lnk (start Evidence_Center_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -120983,6 +124231,18 @@ if /I %input% EQU Forensic-Toolkit-A set input=76TFA&if exist Forensic_Toolkit_A
 if /I %input% EQU Forensic-Toolkit-R set input=76TFR&if exist Forensic_Toolkit_R.lnk (start Forensic_Toolkit_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Forensic-Toolkit-I set input=76TFI&if exist Forensic_Toolkit_I.lnk (start Forensic_Toolkit_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Forensic-Toolkit-O cls&set input=76TFO&goto startUninstallationInstructions
+if /I %input% EQU Forge cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU Forge- cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU Forge-G cls&goto startInstallForgeGUIpromptDialerMode
+if /I %input% EQU Forge-C cls&goto startInstallForgeCLIpromptDialerMode
+if /I %input% EQU Forge-GA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Forge-GR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Forge-GI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Forge-GO cls&set input=Installer-7FGO&goto startUninstallationInstructions
+if /I %input% EQU Forge-CA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Forge-CR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Forge-CI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Forge-CO cls&set input=Installer-7FCO&goto startUninstallationInstructions
 if /I %input% EQU Fork cls&goto startGitForkPromptDialerMode
 if /I %input% EQU Fork- cls&goto startGitForkPromptDialerMode
 if /I %input% EQU Fork-A set input=Network-1FA&if exist GitHub_Fork_A.lnk (start GitHub_Fork_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -121825,6 +125085,24 @@ if /I %input% EQU Gzip cls&goto startGzipPromptDialerMode
 goto :eof
 ::# Search Engine Start With H
 :menuSearchEngineStartWithH
+if /I %input% EQU Hard cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Hard-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Hard-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Hard-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Hard-Disk cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Hard-Disk-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Hard-Disk-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Hard-Disk-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Hard-Disk-Sentinel cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentinel- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentinel-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Hard-Disk-Sentinel-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Hard-Disk-Sentinel-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Hard-Disk-Sentinel-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Hash cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hash- cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hash-A set input=CLI-2HA&if exist Hashcat_A.lnk (start Hashcat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -121833,6 +125111,30 @@ if /I %input% EQU Hashcat cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashcat- cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashcat-A set input=CLI-2HA&if exist Hashcat_A.lnk (start Hashcat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Hashcat-R set input=CLI-2HR&if exist Hashcat_R.lnk (start Hashcat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-S cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-S- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-S-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-S-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-S-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-S-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-Sentinel cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentinel- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentinel-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-Sentinel-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-Sentinel-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-Sentinel-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-T cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-T- cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-T-A set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-T-R set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-T-I set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-T-O set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-Tune cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tune- cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tune-A set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-Tune-R set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-Tune-I set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HD-Tune-O set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Hearts cls&goto startHeartsPromptDialerMode
 if /I %input% EQU Hearts- cls&goto startHeartsPromptDialerMode
 if /I %input% EQU Hearts-A set input=692A&if exist Hearts_A.lnk (start Hearts_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -121973,12 +125275,12 @@ if /I %input% EQU IDM-I set input=11II&if exist Internet_Download_Manager_I.exe 
 if /I %input% EQU IDM-O set input=11IO&if exist Internet_Download_Manager_O.lnk (start Internet_Download_Manager_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU IEx cls&goto startIExpressPromptDialerMode
 if /I %input% EQU IEx- cls&goto startIExpressPromptDialerMode
-if /I %input% EQU IEx-A set input=Installer-2A&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU IEx-R set input=Installer-2R&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IEx-A set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IEx-R set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU IExpress cls&goto startIExpressPromptDialerMode
 if /I %input% EQU IExpress- cls&goto startIExpressPromptDialerMode
-if /I %input% EQU IExpress-A set input=Installer-2A&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU IExpress-R set input=Installer-2R&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IExpress-A set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IExpress-R set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ILS cls&goto startILSpyPromptDialerMode
 if /I %input% EQU ILS- cls&goto startILSpyPromptDialerMode
 if /I %input% EQU ILS-A set input=9974A&if exist ILSpy_A.lnk (start ILSpy_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -122077,10 +125379,10 @@ if /I %input% EQU Install4j-I set input=Installer-4JI&if exist install4j_I.exe (
 if /I %input% EQU Install4j-O set input=Installer-4JO&if exist install4j_O.lnk (start install4j_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU InstallAware cls&goto startInstallAwarePromptDialerMode
 if /I %input% EQU InstallAware- cls&goto startInstallAwarePromptDialerMode
-if /I %input% EQU InstallAware-A set input=Installer-9A&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU InstallAware-R set input=Installer-9R&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU InstallAware-I set input=Installer-9I&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU InstallAware-O set input=Installer-9O&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU InstallAware-A set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU InstallAware-R set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU InstallAware-I set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU InstallAware-O set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Installed cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Installed- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Installed-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -122093,6 +125395,18 @@ if /I %input% EQU InstalledPackagesView cls&goto startInstalledPackagesViewPromp
 if /I %input% EQU InstalledPackagesView- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledPackagesView-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU InstalledPackagesView-R set input=Installer-1R&if exist InstalledPackagesView_R.lnk (start InstalledPackagesView_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU InstallForge cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallForge- cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallForge-G cls&goto startInstallForgeGUIpromptDialerMode
+if /I %input% EQU InstallForge-C cls&goto startInstallForgeCLIpromptDialerMode
+if /I %input% EQU InstallForge-GA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU InstallForge-GR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU InstallForge-GI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU InstallForge-GO cls&set input=Installer-7FGO&goto startUninstallationInstructions
+if /I %input% EQU InstallForge-CA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU InstallForge-CR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU InstallForge-CI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU InstallForge-CO cls&set input=Installer-7FCO&goto startUninstallationInstructions
 if /I %input% EQU InstallShield cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShield- cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShield-A set input=Installer-7IA&if exist InstallShield_A.lnk (start InstallShield_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -122667,6 +125981,46 @@ if /I %input% EQU MassTube-A set input=Background-1MA&if exist MassTube_A.lnk (s
 if /I %input% EQU MassTube-R set input=Background-1MR&if exist MassTube_R.lnk (start MassTube_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU MassTube-I set input=Background-1MI&if exist MassTube_I.exe (start MassTube_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU MassTube-O set input=Background-1MO&if exist MassTube_O.lnk (start MassTube_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Master-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Master-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Master-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Master-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packager- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packager-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Master-Packager-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Master-Packager-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Master-Packager-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Master-Packager-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Master-Packager-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU MAT cls&goto startMATLABpromptDialerMode
 if /I %input% EQU MAT- cls&goto startMATLABpromptDialerMode
 if /I %input% EQU MAT-A set input=33MA&if exist MATLAB_A.lnk (start MATLAB_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -122881,6 +126235,54 @@ if /I %input% EQU ModMii- cls&goto startModMiiPromptDialerMode
 if /I %input% EQU ModMii-A set input=CLI-97IA&if exist ModMii_A.lnk (start ModMii_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ModMii-R set input=CLI-97IR&if exist ModMii_R.lnk (start ModMii_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ModMii-O set input=CLI-97IO&if exist ModMii_O.lnk (start ModMii_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Mongo cls&goto startMongoDBpromptDialerMode
+if /I %input% EQU Mongo- cls&goto startMongoDBpromptDialerMode
+if /I %input% EQU Mongo-A cls&goto startMongoDBrunAdminPromptDialerMode
+if /I %input% EQU Mongo-R cls&goto startMongoDBrunPromptDialerMode
+if /I %input% EQU Mongo-I cls&goto startMongoDBinstallPromptDialerMode
+if /I %input% EQU Mongo-O cls&goto startMongoDBuninstallPromptDialerMode
+if /I %input% EQU Mongo-A1 set input=34GA1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-A2 set input=34GA2&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-A3 set input=34GA3&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-A4 set input=34GA4&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-A5 set input=34GA5&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-AY set input=34GAY&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-AN set input=34GAN&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-R1 set input=34GR1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-R2 set input=34GR2&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-R3 set input=34GR3&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-R4 set input=34GR4&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-R5 set input=34GR5&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-RY set input=34GRY&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-RN set input=34GRN&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-ID set input=34GID&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-IS set input=34GIS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-OD set input=34GOD&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU Mongo-OS set input=34GOS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB cls&goto startMongoDBpromptDialerMode
+if /I %input% EQU MongoDB- cls&goto startMongoDBpromptDialerMode
+if /I %input% EQU MongoDB-A cls&goto startMongoDBrunAdminPromptDialerMode
+if /I %input% EQU MongoDB-R cls&goto startMongoDBrunPromptDialerMode
+if /I %input% EQU MongoDB-I cls&goto startMongoDBinstallPromptDialerMode
+if /I %input% EQU MongoDB-O cls&goto startMongoDBuninstallPromptDialerMode
+if /I %input% EQU MongoDB-A1 set input=34GA1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-A2 set input=34GA2&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-A3 set input=34GA3&if exist MongoDB_Compass_A.lnk (start MongoDB_Compass_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-A4 set input=34GA4&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-A5 set input=34GA5&if exist MongoDB_Shell_A.lnk (start MongoDB_Shell_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-AY set input=34GAY&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-AN set input=34GAN&if exist MongoDB_A.lnk (start MongoDB_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-R1 set input=34GR1&if exist CLI_Directory.txt (start CLI_Directory.txt&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-R2 set input=34GR2&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-R3 set input=34GR3&if exist MongoDB_Compass_R.lnk (start MongoDB_Compass_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-R4 set input=34GR4&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-R5 set input=34GR5&if exist MongoDB_Shell_R.lnk (start MongoDB_Shell_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-RY set input=34GRY&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-RN set input=34GRN&if exist MongoDB_R.lnk (start MongoDB_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-ID set input=34GID&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-IS set input=34GIS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-OD set input=34GOD&if exist MongoDB_I.msi (start MongoDB_I.msi&goto InvokeCLIdirectory) else goto startFailedExitPrompt
+if /I %input% EQU MongoDB-OS set input=34GOS&if exist MongoDB_Shell_I.msi (start MongoDB_Shell_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Motorola-D cls&goto startMotorolaDriverPromptSubDialerMode
 if /I %input% EQU Motorola-D- cls&goto startMotorolaDriverPromptSubDialerMode
 if /I %input% EQU Motorola-D-I set input=Background-4GI&if exist Motorola_Driver_I.msi (start Motorola_Driver_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -123434,6 +126836,24 @@ if /I %input% EQU Octave-GUI-A set input=33GA&if exist GUI_Octave_A.lnk (start G
 if /I %input% EQU Octave-GUI-R set input=33GR&if exist GUI_Octave_R.lnk (start GUI_Octave_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Octave-I set input=33CI&if exist Octave_I.exe (start Octave_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Octave-O set input=33CO&if exist Octave_O.lnk (start Octave_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Octo cls&goto startOctoparsePromptDialerMode
+if /I %input% EQU Octo- cls&goto startOctoparsePromptDialerMode
+if /I %input% EQU Octo-A set input=19OA&if exist Octoparse_A.lnk (start Octoparse_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Octo-R set input=19OR&if exist Octoparse_R.lnk (start Octoparse_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Octo-I set input=19OI&if exist Octoparse_I.exe (start Octoparse_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Octo-O set input=19OO&if exist Octoparse_O.lnk (start Octoparse_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Octo-B cls&goto startOctoBrowserPromptDialerMode
+if /I %input% EQU Octo-B- cls&goto startOctoBrowserPromptDialerMode
+if /I %input% EQU Octo-B-A set input=19BA&if exist Octo_Browser_A.lnk (start Octo_Browser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Octo-B-R set input=19BR&if exist Octo_Browser_R.lnk (start Octo_Browser_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Octo-B-I set input=19BI&if exist Octo_Browser_I.exe (start Octo_Browser_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Octo-B-O cls&set input=19BO&goto startUninstallationInstructions
+if /I %input% EQU Octo-Browser cls&goto startOctoBrowserPromptDialerMode
+if /I %input% EQU Octo-Browser- cls&goto startOctoBrowserPromptDialerMode
+if /I %input% EQU Octo-Browser-A set input=19BA&if exist Octo_Browser_A.lnk (start Octo_Browser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Octo-Browser-R set input=19BR&if exist Octo_Browser_R.lnk (start Octo_Browser_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Octo-Browser-I set input=19BI&if exist Octo_Browser_I.exe (start Octo_Browser_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Octo-Browser-O cls&set input=19BO&goto startUninstallationInstructions
 if /I %input% EQU Octoparse cls&goto startOctoparsePromptDialerMode
 if /I %input% EQU Octoparse- cls&goto startOctoparsePromptDialerMode
 if /I %input% EQU Octoparse-A set input=19OA&if exist Octoparse_A.lnk (start Octoparse_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -123560,6 +126980,10 @@ if /I %input% EQU Oracle-Virtualbox-A set input=41VA&if exist Oracle_Virtualbox_
 if /I %input% EQU Oracle-Virtualbox-R set input=41VR&if exist Oracle_Virtualbox_R.lnk (start Oracle_Virtualbox_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Oracle-Virtualbox-I set input=41VI&if exist Oracle_Virtualbox_I.exe (start Oracle_Virtualbox_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Oracle-Virtualbox-O cls&set input=41VO&goto startUninstallationInstructions
+if /I %input% EQU Orca cls&goto startOrcaPromptDialerMode
+if /I %input% EQU Orca- cls&goto startOrcaPromptDialerMode
+if /I %input% EQU Orca-A set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Orca-R set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Outlook cls&goto startOutlookPromptDialerMode
 if /I %input% EQU Outlook- cls&goto startOutlookPromptDialerMode
 if /I %input% EQU Outlook-A set input=29OA&if exist Outlook_A.lnk (start Outlook_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -123569,6 +126993,70 @@ if /I %input% EQU Outlook-O cls&set input=29OO&goto startUninstallationInstructi
 goto :eof
 ::# Search Engine Start With P
 :menuSearchEngineStartWithP
+if /I %input% EQU PACE cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE- cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-A cls&goto startPACEsuiteRunAdminPromptDialerMode
+if /I %input% EQU PACE-R cls&goto startPACEsuiteRunPromptDialerMode
+if /I %input% EQU PACE-I set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-O set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-AS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-AD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-AM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-AX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-AP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-AQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-AL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-AR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-RS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-RD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-RM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-RX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-RP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-RQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-RL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-RR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Suite- cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Suite-A cls&goto startPACEsuiteRunAdminPromptDialerMode
+if /I %input% EQU PACE-Suite-R cls&goto startPACEsuiteRunPromptDialerMode
+if /I %input% EQU PACE-Suite-I set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-O set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-AS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-AD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-AM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-AX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-AP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-AQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-AL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-AR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-RS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-RD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-RM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-RX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-RP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-RQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-RL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PACE-Suite-RR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Packager- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Packager-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Packager-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Packager-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Packager-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Packager-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Packager-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Packages cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Packages- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Packages-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -124277,6 +127765,30 @@ if /I %input% EQU QEMU-A set input=41QA&if exist QEMU_R.lnk (start QEMU_R.lnk&go
 if /I %input% EQU QEMU-R set input=41QR&if exist QEMU_R.lnk (start QEMU_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU QEMU-I set input=41QI&if exist QEMU_I.exe (start QEMU_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU QEMU-O set input=41QO&if exist QEMU_O.lnk (start QEMU_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QRV cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRV- cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRV-A set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QRV-R set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QRV-I set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QRV-O set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QRVPN cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRVPN- cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRVPN-A set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QRVPN-R set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QRVPN-I set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QRVPN-O set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Query cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Query-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU QuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Query-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Query-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Quick-B cls&goto startQBFCpromptDialerMode
 if /I %input% EQU Quick-B- cls&goto startQBFCpromptDialerMode
 if /I %input% EQU Quick-B-A set input=99791QA&if exist QBFC_A.lnk (start QBFC_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -126310,16 +129822,16 @@ if /I %input% EQU UltraISO-I set input=792I&if exist UltraISO_I.exe (start Ultra
 if /I %input% EQU UltraISO-O set input=792O&if exist UltraISO_O.lnk (start UltraISO_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU UltraS cls&goto startUltraSearchPromptDialerMode
 if /I %input% EQU UltraS- cls&goto startUltraSearchPromptDialerMode
-if /I %input% EQU UltraS-A set input=Background-7A&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU UltraS-R set input=Background-7R&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU UltraS-I set input=Background-7I&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU UltraS-O set input=Background-7O&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UltraS-A set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UltraS-R set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UltraS-I set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UltraS-O set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU UltraSearch cls&goto startUltraSearchPromptDialerMode
 if /I %input% EQU UltraSearch- cls&goto startUltraSearchPromptDialerMode
-if /I %input% EQU UltraSearch-A set input=Background-7A&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU UltraSearch-R set input=Background-7R&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU UltraSearch-I set input=Background-7I&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU UltraSearch-O set input=Background-7O&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UltraSearch-A set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UltraSearch-R set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UltraSearch-I set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU UltraSearch-O set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU UltraV cls&goto startUltraViewerPromptDialerMode
 if /I %input% EQU UltraV- cls&goto startUltraViewerPromptDialerMode
 if /I %input% EQU UltraV-A set input=Workspace-6UA&if exist UltraViewer_A.lnk (start UltraViewer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -128144,6 +131656,20 @@ if /I %input% EQU qBittorr cls&goto startqBittorrentPromptDialerMode
 if /I %input% EQU qBittor cls&goto startqBittorrentPromptDialerMode
 if /I %input% EQU qBitto cls&goto startqBittorrentPromptDialerMode
 if /I %input% EQU qBitt cls&goto startqBittorrentPromptDialerMode
+if /I %input% EQU QRVP cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU Query-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Quer cls&goto startDNSquerySnifferPromptSubDialerMode
 if /I %input% EQU Quick-Batch-File-Converte cls&goto startQBFCpromptDialerMode
 if /I %input% EQU Quick-Batch-File-Convert cls&goto startQBFCpromptDialerMode
 if /I %input% EQU Quick-Batch-File-Conver cls&goto startQBFCpromptDialerMode
@@ -128173,6 +131699,10 @@ if /I %input% EQU Q-SY cls&goto startQSYSdesignerPromptDialerMode
 goto :eof
 ::# Search Engine Fragments Start With P
 :menuSearchEngineFragmentsStartWithP
+if /I %input% EQU PACE-Suit cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Sui cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Su cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-S cls&goto startPACEsuitePromptDialerMode
 if /I %input% EQU PackagesVie cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU PackagesVi cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU PackVie cls&goto startInstalledPackagesViewPromptDialerMode
@@ -128402,11 +131932,15 @@ if /I %input% EQU Octave-CL cls&goto startCLIOctavePromptDialerMode
 if /I %input% EQU Octave-GU cls&goto startGUIOctavePromptDialerMode
 if /I %input% EQU Octav cls&goto startOctavePromptDialerMode
 if /I %input% EQU Octa cls&goto startOctavePromptDialerMode
+if /I %input% EQU Octo-Browse cls&goto startOctoBrowserPromptDialerMode
+if /I %input% EQU Octo-Brows cls&goto startOctoBrowserPromptDialerMode
+if /I %input% EQU Octo-Brow cls&goto startOctoBrowserPromptDialerMode
+if /I %input% EQU Octo-Bro cls&goto startOctoBrowserPromptDialerMode
+if /I %input% EQU Octo-Br cls&goto startOctoBrowserPromptDialerMode
 if /I %input% EQU Octopars cls&goto startOctoparsePromptDialerMode
 if /I %input% EQU Octopar cls&goto startOctoparsePromptDialerMode
 if /I %input% EQU Octopa cls&goto startOctoparsePromptDialerMode
 if /I %input% EQU Octop cls&goto startOctoparsePromptDialerMode
-if /I %input% EQU Octo cls&goto startOctoparsePromptDialerMode
 if /I %input% EQU Ollam cls&goto startOllamaPromptDialerMode
 if /I %input% EQU Olla cls&goto startOllamaPromptDialerMode
 if /I %input% EQU Oll cls&goto startOllamaPromptDialerMode
@@ -128634,6 +132168,15 @@ if /I %input% EQU Mapl cls&goto startMaplePromptDialerMode
 if /I %input% EQU MassTub cls&goto startMassTubePromptDialerMode
 if /I %input% EQU MassTu cls&goto startMassTubePromptDialerMode
 if /I %input% EQU MassT cls&goto startMassTubePromptDialerMode
+if /I %input% EQU Master-Package cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packag cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packa cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pack cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pac cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pa cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-P cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Maste cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Mast cls&goto startMasterPackagerPromptDialerMode
 if /I %input% EQU Mathematic cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathemati cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathemat cls&goto startWolframMathematicaPromptDialerMode
@@ -128768,6 +132311,8 @@ if /I %input% EQU MobaX cls&goto startMobaXtermPromptDialerMode
 if /I %input% EQU Moba cls&goto startMobatekPromptDialerMode
 if /I %input% EQU ModMi cls&goto startModMiiPromptDialerMode
 if /I %input% EQU ModM cls&goto startModMiiPromptDialerMode
+if /I %input% EQU MongoD cls&goto startMongoDBpromptDialerMode
+if /I %input% EQU Mong cls&goto startMongoDBpromptDialerMode
 if /I %input% EQU Motorola-Drive cls&goto startMotorolaDriverPromptSubDialerMode
 if /I %input% EQU Motorola-Driv cls&goto startMotorolaDriverPromptSubDialerMode
 if /I %input% EQU Motorola-Dri cls&goto startMotorolaDriverPromptSubDialerMode
@@ -129092,6 +132637,10 @@ if /I %input% EQU InstalledPack cls&goto startInstalledPackagesViewPromptDialerM
 if /I %input% EQU InstalledPac cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledPa cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledP cls&goto startInstalledPackagesViewPromptDialerMode
+if /I %input% EQU InstallForg cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallFor cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallFo cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallF cls&goto startInstallForgePromptDialerMode
 if /I %input% EQU InstallShiel cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShie cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShi cls&goto startInstallShieldPromptDialerMode
@@ -129145,8 +132694,26 @@ if /I %input% EQU IZAr cls&goto startIZArcPromptDialerMode
 goto :eof
 ::# Search Engine Fragments Start With H
 :menuSearchEngineFragmentsStartWithH
+if /I %input% EQU Hard-Disk-Sentine cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentin cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Senti cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sent cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sen cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Se cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-S cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Dis cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Di cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-D cls&goto startHardDiskSentinelPromptDialerMode
 if /I %input% EQU Hashca cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashc cls&goto startHashcatPromptDialerMode
+if /I %input% EQU HD-Sentine cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentin cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Senti cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sent cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sen cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Se cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Tun cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tu cls&goto startHDtunePromptDialerMode
 if /I %input% EQU Heart cls&goto startHeartsPromptDialerMode
 if /I %input% EQU Hear cls&goto startHeartsPromptDialerMode
 if /I %input% EQU HelpWir cls&goto startHelpWirePromptDialerMode
@@ -129484,6 +133051,7 @@ if /I %input% EQU Forensi cls&goto startSpecificationPrompt
 if /I %input% EQU Forens cls&goto startSpecificationPrompt
 if /I %input% EQU Foren cls&goto startSpecificationPrompt
 if /I %input% EQU Fore cls&goto startSpecificationPrompt
+if /I %input% EQU Forg cls&goto startInstallForgePromptDialerMode
 if /I %input% EQU Frankenstein-Folde cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein-Fold cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein-Fol cls&goto startFrankensteinFolderPromptDialerMode
@@ -129656,6 +133224,11 @@ if /I %input% EQU Essenti cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essent cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essen cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Esse cls&goto startEssentialNetToolsPromptDialerMode
+if /I %input% EQU Everythin cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everythi cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everyth cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everyt cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Ever cls&goto startEverythingPromptDialerMode
 if /I %input% EQU Evidence-Cente cls&goto startEvidenceCenterPromptDialerMode
 if /I %input% EQU Evidence-Cent cls&goto startEvidenceCenterPromptDialerMode
 if /I %input% EQU Evidence-Cen cls&goto startEvidenceCenterPromptDialerMode
@@ -129754,6 +133327,38 @@ if /I %input% EQU dnSpy-x cls&goto startSpecificationPrompt
 if /I %input% EQU dnSpy-NE cls&goto startdnSpy_NET_PromptDialerMode
 if /I %input% EQU dnSpy-N cls&goto startdnSpy_NET_PromptDialerMode
 if /I %input% EQU dnSp cls&goto startdnSpyPromptDialerMode
+if /I %input% EQU DNS-Query-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Quer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Que cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Qu cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Q cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQue cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQu cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQ cls&goto startDNSquerySnifferPromptSubDialerMode
 if /I %input% EQU Docker-Deskto cls&goto startDockerDesktopPromptDialerMode
 if /I %input% EQU Docker-Deskt cls&goto startDockerDesktopPromptDialerMode
 if /I %input% EQU Docker-Desk cls&goto startDockerDesktopPromptDialerMode
@@ -130886,6 +134491,12 @@ if /I %input% EQU Avira-Antivirus-A set input=Alert-95VA&if exist Avira_A.lnk (s
 if /I %input% EQU Avira-Antivirus-R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Avira-Antivirus-I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Avira-Antivirus-O cls&set input=Alert-95VO&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU Aware cls&goto startInstallAwarePromptDialerMode
+if /I %input% EQU Aware- cls&goto startInstallAwarePromptDialerMode
+if /I %input% EQU Aware-A set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Aware-R set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Aware-I set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Aware-O set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With B
 :menuSearchEngineAlphabetized1StartWithB
@@ -131332,16 +134943,16 @@ if /I %input% EQU Discord-I set input=Workspace-1I&if exist Discord_I.exe (start
 if /I %input% EQU Discord-O cls&set input=Workspace-1O&goto startUninstallationAlphabetized1Instructions
 if /I %input% EQU Disk cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Disk-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Disk-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Disk-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Disk-O cls&set input=Alert-99O&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU Disk-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Disk-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Disk-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Disk-O cls&set input=Alert-99DO&goto startUninstallationAlphabetized1Instructions
 if /I %input% EQU Disk-Drill cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-Drill- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Disk-Drill-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Disk-Drill-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Disk-Drill-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Disk-Drill-O cls&set input=Alert-99O&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU Disk-Drill-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Disk-Drill-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Disk-Drill-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Disk-Drill-O cls&set input=Alert-99DO&goto startUninstallationAlphabetized1Instructions
 if /I %input% EQU DNS-Jump cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jump- cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jump-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -131350,16 +134961,40 @@ if /I %input% EQU DNS-Jumper cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jumper- cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jumper-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU DNS-Jumper-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNSQuery cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNSQuery-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNSQuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNSQuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNSQuery-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNSQuery-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNS-Query cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNS-Query-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNS-QuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNS-QuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNS-Query-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DNS-Query-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU dotN cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Version cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotNET cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotNET-Version cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU Drill cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Drill- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Drill-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Drill-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Drill-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Drill-O cls&set input=Alert-99O&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU Drill-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Drill-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Drill-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Drill-O cls&set input=Alert-99DO&goto startUninstallationAlphabetized1Instructions
 if /I %input% EQU DWISM cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM- cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM-A set input=Omega-3DA&if exist DWISM_A.lnk (start DWISM_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -131442,6 +135077,18 @@ if /I %input% EQU Essential-NetTools-A set input=Network-6EA&if exist Essential_
 if /I %input% EQU Essential-NetTools-R set input=Network-6ER&if exist Essential_NetTools_R.lnk (start Essential_NetTools_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Essential-NetTools-I set input=Network-6EI&if exist Essential_NetTools_I.exe (start Essential_NetTools_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Essential-NetTools-O set input=Network-6EO&if exist Essential_NetTools_O.lnk (start Essential_NetTools_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Every cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Every- cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Every-A set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Every-R set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Every-I set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Every-O set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Everything cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everything- cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everything-A set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Everything-R set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Everything-I set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Everything-O set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With F
 :menuSearchEngineAlphabetized1StartWithF
@@ -131501,6 +135148,18 @@ if /I %input% EQU Flow-Launcher-A set input=Background-3FA&if exist Flow_Launche
 if /I %input% EQU Flow-Launcher-R set input=Background-3FR&if exist Flow_Launcher_R.lnk (start Flow_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Flow-Launcher-I set input=Background-3FI&if exist Flow_Launcher_I.exe (start Flow_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Flow-Launcher-O cls&set input=Background-3FO&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU Forge cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU Forge- cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU Forge-G cls&goto startInstallForgeGUIpromptDialerMode
+if /I %input% EQU Forge-C cls&goto startInstallForgeCLIpromptDialerMode
+if /I %input% EQU Forge-GA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Forge-GR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Forge-GI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Forge-GO cls&set input=Installer-7FGO&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU Forge-CA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Forge-CR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Forge-CI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Forge-CO cls&set input=Installer-7FCO&goto startUninstallationAlphabetized1Instructions
 if /I %input% EQU Frankenstein cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein- cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein-A set input=CLI-99A&if exist Frankenstein_Folder_R.lnk (start Frankenstein_Folder_R.lnk&goto startFolderPreExitAlphabetized1Prompt) else goto startFolderFailedExitAlphabetized1Prompt
@@ -131721,6 +135380,24 @@ if /I %input% EQU Gzip cls&goto startGzipPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With H
 :menuSearchEngineAlphabetized1StartWithH
+if /I %input% EQU Hard cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Hard-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Hard-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Hard-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Hard-Disk cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Hard-Disk-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Hard-Disk-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Hard-Disk-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Hard-Disk-Sentinel cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentinel- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentinel-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Hard-Disk-Sentinel-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Hard-Disk-Sentinel-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Hard-Disk-Sentinel-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Hash cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hash- cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hash-A set input=CLI-2HA&if exist Hashcat_A.lnk (start Hashcat_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -131729,6 +135406,30 @@ if /I %input% EQU Hashcat cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashcat- cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashcat-A set input=CLI-2HA&if exist Hashcat_A.lnk (start Hashcat_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Hashcat-R set input=CLI-2HR&if exist Hashcat_R.lnk (start Hashcat_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-S cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-S- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-S-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-S-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-S-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-S-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-Sentinel cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentinel- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentinel-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-Sentinel-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-Sentinel-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-Sentinel-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-T cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-T- cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-T-A set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-T-R set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-T-I set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-T-O set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-Tune cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tune- cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tune-A set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-Tune-R set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-Tune-I set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HD-Tune-O set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU HelpWire cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWire- cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWire-A set input=Workspace-98HA&if exist HelpWire_A.lnk (start HelpWire_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -131793,12 +135494,12 @@ if /I %input% EQU iBioSim-A set input=Omega-6IA&if exist iBioSim_A.lnk (start iB
 if /I %input% EQU iBioSim-R set input=Omega-6IR&if exist iBioSim_R.lnk (start iBioSim_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU IEx cls&goto startIExpressPromptDialerMode
 if /I %input% EQU IEx- cls&goto startIExpressPromptDialerMode
-if /I %input% EQU IEx-A set input=Installer-2A&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU IEx-R set input=Installer-2R&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU IEx-A set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU IEx-R set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU IExpress cls&goto startIExpressPromptDialerMode
 if /I %input% EQU IExpress- cls&goto startIExpressPromptDialerMode
-if /I %input% EQU IExpress-A set input=Installer-2A&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU IExpress-R set input=Installer-2R&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU IExpress-A set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU IExpress-R set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU ImHex cls&goto startImHexPromptDialerMode
 if /I %input% EQU ImHex- cls&goto startImHexPromptDialerMode
 if /I %input% EQU ImHex-A set input=Background-9HA&if exist ImHex_A.lnk (start ImHex_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -131867,10 +135568,10 @@ if /I %input% EQU Install4j-I set input=Installer-4JI&if exist install4j_I.exe (
 if /I %input% EQU Install4j-O set input=Installer-4JO&if exist install4j_O.lnk (start install4j_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU InstallAware cls&goto startInstallAwarePromptDialerMode
 if /I %input% EQU InstallAware- cls&goto startInstallAwarePromptDialerMode
-if /I %input% EQU InstallAware-A set input=Installer-9A&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU InstallAware-R set input=Installer-9R&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU InstallAware-I set input=Installer-9I&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU InstallAware-O set input=Installer-9O&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU InstallAware-A set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU InstallAware-R set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU InstallAware-I set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU InstallAware-O set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Installed cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Installed- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Installed-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -131883,6 +135584,18 @@ if /I %input% EQU InstalledPackagesView cls&goto startInstalledPackagesViewPromp
 if /I %input% EQU InstalledPackagesView- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledPackagesView-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU InstalledPackagesView-R set input=Installer-1R&if exist InstalledPackagesView_R.lnk (start InstalledPackagesView_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU InstallForge cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallForge- cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallForge-G cls&goto startInstallForgeGUIpromptDialerMode
+if /I %input% EQU InstallForge-C cls&goto startInstallForgeCLIpromptDialerMode
+if /I %input% EQU InstallForge-GA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU InstallForge-GR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU InstallForge-GI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU InstallForge-GO cls&set input=Installer-7FGO&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU InstallForge-CA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU InstallForge-CR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU InstallForge-CI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU InstallForge-CO cls&set input=Installer-7FCO&goto startUninstallationAlphabetized1Instructions
 if /I %input% EQU InstallShield cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShield- cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShield-A set input=Installer-7IA&if exist InstallShield_A.lnk (start InstallShield_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -132096,6 +135809,46 @@ if /I %input% EQU MassTube-A set input=Background-1MA&if exist MassTube_A.lnk (s
 if /I %input% EQU MassTube-R set input=Background-1MR&if exist MassTube_R.lnk (start MassTube_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU MassTube-I set input=Background-1MI&if exist MassTube_I.exe (start MassTube_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU MassTube-O set input=Background-1MO&if exist MassTube_O.lnk (start MassTube_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Master-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Master-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Master-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Master-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packager- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packager-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Master-Packager-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Master-Packager-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Master-Packager-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Master-Packager-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Master-Packager-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Mathematica cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathematica- cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathematica-A set input=Omega-1A&if exist Wolfram_Mathematica_A.lnk (start Wolfram_Mathematica_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -132370,9 +136123,77 @@ if /I %input% EQU Opus-A set input=Background-5DA&if exist Directory_Opus_A.lnk 
 if /I %input% EQU Opus-R set input=Background-5DR&if exist Directory_Opus_R.lnk (start Directory_Opus_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Opus-I set input=Background-5DI&if exist Directory_Opus_I.exe (start Directory_Opus_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Opus-O set input=Background-5DO&if exist Directory_Opus_O.lnk (start Directory_Opus_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Orca cls&goto startOrcaPromptDialerMode
+if /I %input% EQU Orca- cls&goto startOrcaPromptDialerMode
+if /I %input% EQU Orca-A set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Orca-R set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With P
 :menuSearchEngineAlphabetized1StartWithP
+if /I %input% EQU PACE cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE- cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-A cls&goto startPACEsuiteRunAdminPromptDialerMode
+if /I %input% EQU PACE-R cls&goto startPACEsuiteRunPromptDialerMode
+if /I %input% EQU PACE-I set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-O set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-AS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-AD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-AM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-AX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-AP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-AQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-AL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-AR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-RS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-RD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-RM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-RX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-RP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-RQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-RL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-RR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Suite- cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Suite-A cls&goto startPACEsuiteRunAdminPromptDialerMode
+if /I %input% EQU PACE-Suite-R cls&goto startPACEsuiteRunPromptDialerMode
+if /I %input% EQU PACE-Suite-I set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-O set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-AS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-AD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-AM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-AX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-AP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-AQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-AL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-AR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-RS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-RD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-RM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-RX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-RP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-RQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-RL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU PACE-Suite-RR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Packager- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Packager-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Packager-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Packager-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Packager-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Packager-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Packager-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Packages cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Packages- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Packages-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -132499,6 +136320,30 @@ if /I %input% EQU Python-Version cls&goto startPythonVersionPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With Q
 :menuSearchEngineAlphabetized1StartWithQ
+if /I %input% EQU QRV cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRV- cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRV-A set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU QRV-R set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU QRV-I set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU QRV-O set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU QRVPN cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRVPN- cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRVPN-A set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU QRVPN-R set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU QRVPN-I set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU QRVPN-O set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Query cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Query-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU QuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU QuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Query-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Query-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU QuickL cls&goto startQuickLookPromptDialerMode
 if /I %input% EQU QuickL- cls&goto startQuickLookPromptDialerMode
 if /I %input% EQU QuickL-A set input=Background-3QA&if exist QuickLook_A.lnk (start QuickLook_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -133271,16 +137116,16 @@ goto :eof
 :menuSearchEngineAlphabetized1StartWithU
 if /I %input% EQU UltraS cls&goto startUltraSearchPromptDialerMode
 if /I %input% EQU UltraS- cls&goto startUltraSearchPromptDialerMode
-if /I %input% EQU UltraS-A set input=Background-7A&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU UltraS-R set input=Background-7R&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU UltraS-I set input=Background-7I&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU UltraS-O set input=Background-7O&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU UltraS-A set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU UltraS-R set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU UltraS-I set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU UltraS-O set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU UltraSearch cls&goto startUltraSearchPromptDialerMode
 if /I %input% EQU UltraSearch- cls&goto startUltraSearchPromptDialerMode
-if /I %input% EQU UltraSearch-A set input=Background-7A&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU UltraSearch-R set input=Background-7R&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU UltraSearch-I set input=Background-7I&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU UltraSearch-O set input=Background-7O&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU UltraSearch-A set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU UltraSearch-R set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU UltraSearch-I set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU UltraSearch-O set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU UltraV cls&goto startUltraViewerPromptDialerMode
 if /I %input% EQU UltraV- cls&goto startUltraViewerPromptDialerMode
 if /I %input% EQU UltraV-A set input=Workspace-6UA&if exist UltraViewer_A.lnk (start UltraViewer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -134099,11 +137944,29 @@ if /I %input% EQU RustD cls&goto startRustDeskPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Fragments Start With Q
 :menuSearchEngineAlphabetized1FragmentsStartWithQ
+if /I %input% EQU QRVP cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU Query-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Quer cls&goto startDNSquerySnifferPromptSubDialerMode
 if /I %input% EQU QuickLoo cls&goto startQuickLookPromptDialerMode
 if /I %input% EQU QuickLo cls&goto startQuickLookPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Fragments Start With P
 :menuSearchEngineAlphabetized1FragmentsStartWithP
+if /I %input% EQU PACE-Suit cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Sui cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Su cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-S cls&goto startPACEsuitePromptDialerMode
 if /I %input% EQU PackagesVie cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU PackagesVi cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU PackVie cls&goto startInstalledPackagesViewPromptDialerMode
@@ -134260,6 +138123,15 @@ if /I %input% EQU Malw cls&goto startMBSetupPromptDialerMode
 if /I %input% EQU MassTub cls&goto startMassTubePromptDialerMode
 if /I %input% EQU MassTu cls&goto startMassTubePromptDialerMode
 if /I %input% EQU MassT cls&goto startMassTubePromptDialerMode
+if /I %input% EQU Master-Package cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packag cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packa cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pack cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pac cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pa cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-P cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Maste cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Mast cls&goto startMasterPackagerPromptDialerMode
 if /I %input% EQU Mathematic cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathemati cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathemat cls&goto startWolframMathematicaPromptDialerMode
@@ -134517,6 +138389,10 @@ if /I %input% EQU InstalledPack cls&goto startInstalledPackagesViewPromptDialerM
 if /I %input% EQU InstalledPac cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledPa cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledP cls&goto startInstalledPackagesViewPromptDialerMode
+if /I %input% EQU InstallForg cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallFor cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallFo cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallF cls&goto startInstallForgePromptDialerMode
 if /I %input% EQU InstallShiel cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShie cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShi cls&goto startInstallShieldPromptDialerMode
@@ -134532,8 +138408,26 @@ if /I %input% EQU ISXP cls&goto startISXPMpromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Fragments Start With H
 :menuSearchEngineAlphabetized1FragmentsStartWithH
+if /I %input% EQU Hard-Disk-Sentine cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentin cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Senti cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sent cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sen cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Se cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-S cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Dis cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Di cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-D cls&goto startHardDiskSentinelPromptDialerMode
 if /I %input% EQU Hashca cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashc cls&goto startHashcatPromptDialerMode
+if /I %input% EQU HD-Sentine cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentin cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Senti cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sent cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sen cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Se cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Tun cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tu cls&goto startHDtunePromptDialerMode
 if /I %input% EQU HelpWir cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWi cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpW cls&goto startHelpWirePromptDialerMode
@@ -134651,6 +138545,7 @@ if /I %input% EQU Flow-Lau cls&goto startFlowLauncherPromptDialerMode
 if /I %input% EQU Flow-La cls&goto startFlowLauncherPromptDialerMode
 if /I %input% EQU Flow-L cls&goto startFlowLauncherPromptDialerMode
 if /I %input% EQU Flo cls&goto startFlowLauncherPromptDialerMode
+if /I %input% EQU Forg cls&goto startInstallForgePromptDialerMode
 if /I %input% EQU Frankenstein-Folde cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein-Fold cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein-Fol cls&goto startFrankensteinFolderPromptDialerMode
@@ -134725,6 +138620,11 @@ if /I %input% EQU Essenti cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essent cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essen cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Esse cls&goto startEssentialNetToolsPromptDialerMode
+if /I %input% EQU Everythin cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everythi cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everyth cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everyt cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Ever cls&goto startEverythingPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Fragments Start With D
 :menuSearchEngineAlphabetized1FragmentsStartWithD
@@ -134777,6 +138677,38 @@ if /I %input% EQU DNS-Jumpe cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jum cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Ju cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-J cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Query-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Quer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Que cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Qu cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Q cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQue cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQu cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQ cls&goto startDNSquerySnifferPromptSubDialerMode
 if /I %input% EQU dotN-Versio cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Versi cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Vers cls&goto startdotNETframeworkPromptDialerMode
@@ -135071,6 +139003,7 @@ if /I %input% EQU Avira-Antiv cls&goto startAviraAntivirusPromptDialerMode
 if /I %input% EQU Avira-Anti cls&goto startAviraAntivirusPromptDialerMode
 if /I %input% EQU Avira-Ant cls&goto startAviraAntivirusPromptDialerMode
 if /I %input% EQU Avira-An cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Awar cls&goto startInstallAwarePromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Fragments Start With 9
 :menuSearchEngineAlphabetized1FragmentsStartWith9
@@ -135443,6 +139376,12 @@ if /I %input% EQU Avira-Antivirus-A set input=Alert-95VA&if exist Avira_A.lnk (s
 if /I %input% EQU Avira-Antivirus-R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Avira-Antivirus-I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Avira-Antivirus-O cls&set input=Alert-95VO&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU Aware cls&goto startInstallAwarePromptDialerMode
+if /I %input% EQU Aware- cls&goto startInstallAwarePromptDialerMode
+if /I %input% EQU Aware-A set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Aware-R set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Aware-I set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Aware-O set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With B
 :menuSearchEngineAlphabetized2StartWithB
@@ -135889,16 +139828,16 @@ if /I %input% EQU Discord-I set input=Workspace-1I&if exist Discord_I.exe (start
 if /I %input% EQU Discord-O cls&set input=Workspace-1O&goto startUninstallationAlphabetized2Instructions
 if /I %input% EQU Disk cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Disk-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Disk-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Disk-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Disk-O cls&set input=Alert-99O&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU Disk-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Disk-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Disk-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Disk-O cls&set input=Alert-99DO&goto startUninstallationAlphabetized2Instructions
 if /I %input% EQU Disk-Drill cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-Drill- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Disk-Drill-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Disk-Drill-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Disk-Drill-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Disk-Drill-O cls&set input=Alert-99O&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU Disk-Drill-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Disk-Drill-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Disk-Drill-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Disk-Drill-O cls&set input=Alert-99DO&goto startUninstallationAlphabetized2Instructions
 if /I %input% EQU DNS-Jump cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jump- cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jump-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -135907,16 +139846,40 @@ if /I %input% EQU DNS-Jumper cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jumper- cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jumper-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU DNS-Jumper-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNSQuery cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNSQuery-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNSQuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNSQuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNSQuery-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNSQuery-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNS-Query cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNS-Query-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNS-QuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNS-QuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNS-Query-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DNS-Query-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU dotN cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Version cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotNET cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotNET-Version cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU Drill cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Drill- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Drill-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Drill-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Drill-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU Drill-O cls&set input=Alert-99O&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU Drill-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Drill-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Drill-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Drill-O cls&set input=Alert-99DO&goto startUninstallationAlphabetized2Instructions
 if /I %input% EQU DWISM cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM- cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM-A set input=Omega-3DA&if exist DWISM_A.lnk (start DWISM_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -135999,6 +139962,18 @@ if /I %input% EQU Essential-NetTools-A set input=Network-6EA&if exist Essential_
 if /I %input% EQU Essential-NetTools-R set input=Network-6ER&if exist Essential_NetTools_R.lnk (start Essential_NetTools_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Essential-NetTools-I set input=Network-6EI&if exist Essential_NetTools_I.exe (start Essential_NetTools_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Essential-NetTools-O set input=Network-6EO&if exist Essential_NetTools_O.lnk (start Essential_NetTools_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Every cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Every- cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Every-A set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Every-R set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Every-I set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Every-O set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Everything cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everything- cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everything-A set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Everything-R set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Everything-I set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Everything-O set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With F
 :menuSearchEngineAlphabetized2StartWithF
@@ -136058,6 +140033,18 @@ if /I %input% EQU Flow-Launcher-A set input=Background-3FA&if exist Flow_Launche
 if /I %input% EQU Flow-Launcher-R set input=Background-3FR&if exist Flow_Launcher_R.lnk (start Flow_Launcher_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Flow-Launcher-I set input=Background-3FI&if exist Flow_Launcher_I.exe (start Flow_Launcher_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Flow-Launcher-O cls&set input=Background-3FO&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU Forge cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU Forge- cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU Forge-G cls&goto startInstallForgeGUIpromptDialerMode
+if /I %input% EQU Forge-C cls&goto startInstallForgeCLIpromptDialerMode
+if /I %input% EQU Forge-GA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Forge-GR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Forge-GI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Forge-GO cls&set input=Installer-7FGO&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU Forge-CA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Forge-CR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Forge-CI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Forge-CO cls&set input=Installer-7FCO&goto startUninstallationAlphabetized2Instructions
 if /I %input% EQU Frankenstein cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein- cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein-A set input=CLI-99A&if exist Frankenstein_Folder_R.lnk (start Frankenstein_Folder_R.lnk&goto startFolderPreExitAlphabetized2Prompt) else goto startFolderFailedExitAlphabetized2Prompt
@@ -136278,6 +140265,24 @@ if /I %input% EQU Gzip cls&goto startGzipPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With H
 :menuSearchEngineAlphabetized2StartWithH
+if /I %input% EQU Hard cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Hard-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Hard-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Hard-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Hard-Disk cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Hard-Disk-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Hard-Disk-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Hard-Disk-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Hard-Disk-Sentinel cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentinel- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentinel-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Hard-Disk-Sentinel-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Hard-Disk-Sentinel-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Hard-Disk-Sentinel-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Hash cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hash- cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hash-A set input=CLI-2HA&if exist Hashcat_A.lnk (start Hashcat_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -136286,6 +140291,30 @@ if /I %input% EQU Hashcat cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashcat- cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashcat-A set input=CLI-2HA&if exist Hashcat_A.lnk (start Hashcat_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Hashcat-R set input=CLI-2HR&if exist Hashcat_R.lnk (start Hashcat_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-S cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-S- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-S-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-S-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-S-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-S-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-Sentinel cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentinel- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentinel-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-Sentinel-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-Sentinel-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-Sentinel-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-T cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-T- cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-T-A set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-T-R set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-T-I set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-T-O set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-Tune cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tune- cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tune-A set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-Tune-R set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-Tune-I set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU HD-Tune-O set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU HelpWire cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWire- cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWire-A set input=Workspace-98HA&if exist HelpWire_A.lnk (start HelpWire_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -136350,12 +140379,12 @@ if /I %input% EQU iBioSim-A set input=Omega-6IA&if exist iBioSim_A.lnk (start iB
 if /I %input% EQU iBioSim-R set input=Omega-6IR&if exist iBioSim_R.lnk (start iBioSim_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU IEx cls&goto startIExpressPromptDialerMode
 if /I %input% EQU IEx- cls&goto startIExpressPromptDialerMode
-if /I %input% EQU IEx-A set input=Installer-2A&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU IEx-R set input=Installer-2R&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU IEx-A set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU IEx-R set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU IExpress cls&goto startIExpressPromptDialerMode
 if /I %input% EQU IExpress- cls&goto startIExpressPromptDialerMode
-if /I %input% EQU IExpress-A set input=Installer-2A&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU IExpress-R set input=Installer-2R&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU IExpress-A set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU IExpress-R set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU ImHex cls&goto startImHexPromptDialerMode
 if /I %input% EQU ImHex- cls&goto startImHexPromptDialerMode
 if /I %input% EQU ImHex-A set input=Background-9HA&if exist ImHex_A.lnk (start ImHex_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -136424,10 +140453,10 @@ if /I %input% EQU Install4j-I set input=Installer-4JI&if exist install4j_I.exe (
 if /I %input% EQU Install4j-O set input=Installer-4JO&if exist install4j_O.lnk (start install4j_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU InstallAware cls&goto startInstallAwarePromptDialerMode
 if /I %input% EQU InstallAware- cls&goto startInstallAwarePromptDialerMode
-if /I %input% EQU InstallAware-A set input=Installer-9A&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU InstallAware-R set input=Installer-9R&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU InstallAware-I set input=Installer-9I&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU InstallAware-O set input=Installer-9O&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU InstallAware-A set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU InstallAware-R set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU InstallAware-I set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU InstallAware-O set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Installed cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Installed- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Installed-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -136440,6 +140469,18 @@ if /I %input% EQU InstalledPackagesView cls&goto startInstalledPackagesViewPromp
 if /I %input% EQU InstalledPackagesView- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledPackagesView-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU InstalledPackagesView-R set input=Installer-1R&if exist InstalledPackagesView_R.lnk (start InstalledPackagesView_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU InstallForge cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallForge- cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallForge-G cls&goto startInstallForgeGUIpromptDialerMode
+if /I %input% EQU InstallForge-C cls&goto startInstallForgeCLIpromptDialerMode
+if /I %input% EQU InstallForge-GA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU InstallForge-GR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU InstallForge-GI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU InstallForge-GO cls&set input=Installer-7FGO&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU InstallForge-CA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU InstallForge-CR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU InstallForge-CI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU InstallForge-CO cls&set input=Installer-7FCO&goto startUninstallationAlphabetized2Instructions
 if /I %input% EQU InstallShield cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShield- cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShield-A set input=Installer-7IA&if exist InstallShield_A.lnk (start InstallShield_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -136653,6 +140694,46 @@ if /I %input% EQU MassTube-A set input=Background-1MA&if exist MassTube_A.lnk (s
 if /I %input% EQU MassTube-R set input=Background-1MR&if exist MassTube_R.lnk (start MassTube_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU MassTube-I set input=Background-1MI&if exist MassTube_I.exe (start MassTube_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU MassTube-O set input=Background-1MO&if exist MassTube_O.lnk (start MassTube_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Master-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Master-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Master-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Master-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packager- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packager-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Master-Packager-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Master-Packager-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Master-Packager-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Master-Packager-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Master-Packager-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Mathematica cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathematica- cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathematica-A set input=Omega-1A&if exist Wolfram_Mathematica_A.lnk (start Wolfram_Mathematica_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -136927,9 +141008,77 @@ if /I %input% EQU Opus-A set input=Background-5DA&if exist Directory_Opus_A.lnk 
 if /I %input% EQU Opus-R set input=Background-5DR&if exist Directory_Opus_R.lnk (start Directory_Opus_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Opus-I set input=Background-5DI&if exist Directory_Opus_I.exe (start Directory_Opus_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Opus-O set input=Background-5DO&if exist Directory_Opus_O.lnk (start Directory_Opus_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Orca cls&goto startOrcaPromptDialerMode
+if /I %input% EQU Orca- cls&goto startOrcaPromptDialerMode
+if /I %input% EQU Orca-A set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Orca-R set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With P
 :menuSearchEngineAlphabetized2StartWithP
+if /I %input% EQU PACE cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE- cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-A cls&goto startPACEsuiteRunAdminPromptDialerMode
+if /I %input% EQU PACE-R cls&goto startPACEsuiteRunPromptDialerMode
+if /I %input% EQU PACE-I set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-O set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-AS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-AD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-AM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-AX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-AP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-AQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-AL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-AR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-RS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-RD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-RM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-RX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-RP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-RQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-RL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-RR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Suite- cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Suite-A cls&goto startPACEsuiteRunAdminPromptDialerMode
+if /I %input% EQU PACE-Suite-R cls&goto startPACEsuiteRunPromptDialerMode
+if /I %input% EQU PACE-Suite-I set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-O set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-AS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-AD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-AM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-AX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-AP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-AQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-AL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-AR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-RS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-RD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-RM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-RX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-RP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-RQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-RL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU PACE-Suite-RR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Packager- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Packager-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Packager-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Packager-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Packager-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Packager-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Packager-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Packages cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Packages- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Packages-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -137056,6 +141205,30 @@ if /I %input% EQU Python-Version cls&goto startPythonVersionPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With Q
 :menuSearchEngineAlphabetized2StartWithQ
+if /I %input% EQU QRV cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRV- cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRV-A set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU QRV-R set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU QRV-I set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU QRV-O set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU QRVPN cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRVPN- cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRVPN-A set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU QRVPN-R set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU QRVPN-I set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU QRVPN-O set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Query cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Query-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU QuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU QuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Query-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Query-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU QuickL cls&goto startQuickLookPromptDialerMode
 if /I %input% EQU QuickL- cls&goto startQuickLookPromptDialerMode
 if /I %input% EQU QuickL-A set input=Background-3QA&if exist QuickLook_A.lnk (start QuickLook_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -137828,16 +142001,16 @@ goto :eof
 :menuSearchEngineAlphabetized2StartWithU
 if /I %input% EQU UltraS cls&goto startUltraSearchPromptDialerMode
 if /I %input% EQU UltraS- cls&goto startUltraSearchPromptDialerMode
-if /I %input% EQU UltraS-A set input=Background-7A&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU UltraS-R set input=Background-7R&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU UltraS-I set input=Background-7I&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU UltraS-O set input=Background-7O&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU UltraS-A set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU UltraS-R set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU UltraS-I set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU UltraS-O set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU UltraSearch cls&goto startUltraSearchPromptDialerMode
 if /I %input% EQU UltraSearch- cls&goto startUltraSearchPromptDialerMode
-if /I %input% EQU UltraSearch-A set input=Background-7A&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU UltraSearch-R set input=Background-7R&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU UltraSearch-I set input=Background-7I&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU UltraSearch-O set input=Background-7O&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU UltraSearch-A set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU UltraSearch-R set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU UltraSearch-I set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU UltraSearch-O set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU UltraV cls&goto startUltraViewerPromptDialerMode
 if /I %input% EQU UltraV- cls&goto startUltraViewerPromptDialerMode
 if /I %input% EQU UltraV-A set input=Workspace-6UA&if exist UltraViewer_A.lnk (start UltraViewer_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -138656,11 +142829,29 @@ if /I %input% EQU RustD cls&goto startRustDeskPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Fragments Start With Q
 :menuSearchEngineAlphabetized2FragmentsStartWithQ
+if /I %input% EQU QRVP cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU Query-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Quer cls&goto startDNSquerySnifferPromptSubDialerMode
 if /I %input% EQU QuickLoo cls&goto startQuickLookPromptDialerMode
 if /I %input% EQU QuickLo cls&goto startQuickLookPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Fragments Start With P
 :menuSearchEngineAlphabetized2FragmentsStartWithP
+if /I %input% EQU PACE-Suit cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Sui cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Su cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-S cls&goto startPACEsuitePromptDialerMode
 if /I %input% EQU PackagesVie cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU PackagesVi cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU PackVie cls&goto startInstalledPackagesViewPromptDialerMode
@@ -138817,6 +143008,15 @@ if /I %input% EQU Malw cls&goto startMBSetupPromptDialerMode
 if /I %input% EQU MassTub cls&goto startMassTubePromptDialerMode
 if /I %input% EQU MassTu cls&goto startMassTubePromptDialerMode
 if /I %input% EQU MassT cls&goto startMassTubePromptDialerMode
+if /I %input% EQU Master-Package cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packag cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packa cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pack cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pac cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pa cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-P cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Maste cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Mast cls&goto startMasterPackagerPromptDialerMode
 if /I %input% EQU Mathematic cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathemati cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathemat cls&goto startWolframMathematicaPromptDialerMode
@@ -139074,6 +143274,10 @@ if /I %input% EQU InstalledPack cls&goto startInstalledPackagesViewPromptDialerM
 if /I %input% EQU InstalledPac cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledPa cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledP cls&goto startInstalledPackagesViewPromptDialerMode
+if /I %input% EQU InstallForg cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallFor cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallFo cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallF cls&goto startInstallForgePromptDialerMode
 if /I %input% EQU InstallShiel cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShie cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShi cls&goto startInstallShieldPromptDialerMode
@@ -139089,8 +143293,26 @@ if /I %input% EQU ISXP cls&goto startISXPMpromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Fragments Start With H
 :menuSearchEngineAlphabetized2FragmentsStartWithH
+if /I %input% EQU Hard-Disk-Sentine cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentin cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Senti cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sent cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sen cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Se cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-S cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Dis cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Di cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-D cls&goto startHardDiskSentinelPromptDialerMode
 if /I %input% EQU Hashca cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashc cls&goto startHashcatPromptDialerMode
+if /I %input% EQU HD-Sentine cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentin cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Senti cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sent cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sen cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Se cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Tun cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tu cls&goto startHDtunePromptDialerMode
 if /I %input% EQU HelpWir cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWi cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpW cls&goto startHelpWirePromptDialerMode
@@ -139208,6 +143430,7 @@ if /I %input% EQU Flow-Lau cls&goto startFlowLauncherPromptDialerMode
 if /I %input% EQU Flow-La cls&goto startFlowLauncherPromptDialerMode
 if /I %input% EQU Flow-L cls&goto startFlowLauncherPromptDialerMode
 if /I %input% EQU Flo cls&goto startFlowLauncherPromptDialerMode
+if /I %input% EQU Forg cls&goto startInstallForgePromptDialerMode
 if /I %input% EQU Frankenstein-Folde cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein-Fold cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein-Fol cls&goto startFrankensteinFolderPromptDialerMode
@@ -139282,6 +143505,11 @@ if /I %input% EQU Essenti cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essent cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essen cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Esse cls&goto startEssentialNetToolsPromptDialerMode
+if /I %input% EQU Everythin cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everythi cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everyth cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everyt cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Ever cls&goto startEverythingPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Fragments Start With D
 :menuSearchEngineAlphabetized2FragmentsStartWithD
@@ -139334,6 +143562,38 @@ if /I %input% EQU DNS-Jumpe cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jum cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Ju cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-J cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Query-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Quer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Que cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Qu cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Q cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQue cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQu cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQ cls&goto startDNSquerySnifferPromptSubDialerMode
 if /I %input% EQU dotN-Versio cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Versi cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Vers cls&goto startdotNETframeworkPromptDialerMode
@@ -139628,6 +143888,7 @@ if /I %input% EQU Avira-Antiv cls&goto startAviraAntivirusPromptDialerMode
 if /I %input% EQU Avira-Anti cls&goto startAviraAntivirusPromptDialerMode
 if /I %input% EQU Avira-Ant cls&goto startAviraAntivirusPromptDialerMode
 if /I %input% EQU Avira-An cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Awar cls&goto startInstallAwarePromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Fragments Start With 9
 :menuSearchEngineAlphabetized2FragmentsStartWith9
@@ -140000,6 +144261,12 @@ if /I %input% EQU Avira-Antivirus-A set input=Alert-95VA&if exist Avira_A.lnk (s
 if /I %input% EQU Avira-Antivirus-R set input=Alert-95VR&if exist Avira_R.lnk (start Avira_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Avira-Antivirus-I set input=Alert-95VI&if exist Avira_I.exe (start Avira_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Avira-Antivirus-O cls&set input=Alert-95VO&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU Aware cls&goto startInstallAwarePromptDialerMode
+if /I %input% EQU Aware- cls&goto startInstallAwarePromptDialerMode
+if /I %input% EQU Aware-A set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Aware-R set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Aware-I set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Aware-O set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With B
 :menuSearchEngineAlphabetized3StartWithB
@@ -140446,16 +144713,16 @@ if /I %input% EQU Discord-I set input=Workspace-1I&if exist Discord_I.exe (start
 if /I %input% EQU Discord-O cls&set input=Workspace-1O&goto startUninstallationAlphabetized3Instructions
 if /I %input% EQU Disk cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Disk-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Disk-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Disk-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Disk-O cls&set input=Alert-99O&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU Disk-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Disk-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Disk-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Disk-O cls&set input=Alert-99DO&goto startUninstallationAlphabetized3Instructions
 if /I %input% EQU Disk-Drill cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Disk-Drill- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Disk-Drill-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Disk-Drill-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Disk-Drill-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Disk-Drill-O cls&set input=Alert-99O&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU Disk-Drill-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Disk-Drill-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Disk-Drill-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Disk-Drill-O cls&set input=Alert-99DO&goto startUninstallationAlphabetized3Instructions
 if /I %input% EQU DNS-Jump cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jump- cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jump-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -140464,16 +144731,40 @@ if /I %input% EQU DNS-Jumper cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jumper- cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jumper-A set input=Network-2JA&if exist DNS_Jumper_A.lnk (start DNS_Jumper_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU DNS-Jumper-R set input=Network-2JR&if exist DNS_Jumper_R.lnk (start DNS_Jumper_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNSQuery cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNSQuery-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNSQuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNSQuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNSQuery-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNSQuery-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNS-Query cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNS-Query-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNS-QuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNS-QuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNS-Query-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DNS-Query-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU dotN cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Version cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotNET cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotNET-Version cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU Drill cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU Drill- cls&goto startDiskDrillPromptDialerMode
-if /I %input% EQU Drill-A set input=Alert-99A&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Drill-R set input=Alert-99R&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Drill-I set input=Alert-99I&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU Drill-O cls&set input=Alert-99O&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU Drill-A set input=Alert-99DA&if exist Disk_Drill_A.lnk (start Disk_Drill_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Drill-R set input=Alert-99DR&if exist Disk_Drill_R.lnk (start Disk_Drill_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Drill-I set input=Alert-99DI&if exist Disk_Drill_I.exe (start Disk_Drill_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Drill-O cls&set input=Alert-99DO&goto startUninstallationAlphabetized3Instructions
 if /I %input% EQU DWISM cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM- cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM-A set input=Omega-3DA&if exist DWISM_A.lnk (start DWISM_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -140556,6 +144847,18 @@ if /I %input% EQU Essential-NetTools-A set input=Network-6EA&if exist Essential_
 if /I %input% EQU Essential-NetTools-R set input=Network-6ER&if exist Essential_NetTools_R.lnk (start Essential_NetTools_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Essential-NetTools-I set input=Network-6EI&if exist Essential_NetTools_I.exe (start Essential_NetTools_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Essential-NetTools-O set input=Network-6EO&if exist Essential_NetTools_O.lnk (start Essential_NetTools_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Every cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Every- cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Every-A set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Every-R set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Every-I set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Every-O set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Everything cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everything- cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everything-A set input=Background-7EA&if exist Everything_A.lnk (start Everything_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Everything-R set input=Background-7ER&if exist Everything_R.lnk (start Everything_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Everything-I set input=Background-7EI&if exist Everything_I.exe (start Everything_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Everything-O set input=Background-7EO&if exist Everything_O.lnk (start Everything_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With F
 :menuSearchEngineAlphabetized3StartWithF
@@ -140615,6 +144918,18 @@ if /I %input% EQU Flow-Launcher-A set input=Background-3FA&if exist Flow_Launche
 if /I %input% EQU Flow-Launcher-R set input=Background-3FR&if exist Flow_Launcher_R.lnk (start Flow_Launcher_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Flow-Launcher-I set input=Background-3FI&if exist Flow_Launcher_I.exe (start Flow_Launcher_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Flow-Launcher-O cls&set input=Background-3FO&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU Forge cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU Forge- cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU Forge-G cls&goto startInstallForgeGUIpromptDialerMode
+if /I %input% EQU Forge-C cls&goto startInstallForgeCLIpromptDialerMode
+if /I %input% EQU Forge-GA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Forge-GR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Forge-GI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Forge-GO cls&set input=Installer-7FGO&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU Forge-CA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Forge-CR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Forge-CI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Forge-CO cls&set input=Installer-7FCO&goto startUninstallationAlphabetized3Instructions
 if /I %input% EQU Frankenstein cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein- cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein-A set input=CLI-99A&if exist Frankenstein_Folder_R.lnk (start Frankenstein_Folder_R.lnk&goto startFolderPreExitAlphabetized3Prompt) else goto startFolderFailedExitAlphabetized3Prompt
@@ -140835,6 +145150,24 @@ if /I %input% EQU Gzip cls&goto startGzipPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With H
 :menuSearchEngineAlphabetized3StartWithH
+if /I %input% EQU Hard cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Hard-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Hard-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Hard-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Hard-Disk cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Hard-Disk-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Hard-Disk-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Hard-Disk-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Hard-Disk-Sentinel cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentinel- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentinel-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Hard-Disk-Sentinel-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Hard-Disk-Sentinel-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Hard-Disk-Sentinel-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Hash cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hash- cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hash-A set input=CLI-2HA&if exist Hashcat_A.lnk (start Hashcat_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -140843,6 +145176,30 @@ if /I %input% EQU Hashcat cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashcat- cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashcat-A set input=CLI-2HA&if exist Hashcat_A.lnk (start Hashcat_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Hashcat-R set input=CLI-2HR&if exist Hashcat_R.lnk (start Hashcat_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-S cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-S- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-S-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-S-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-S-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-S-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-Sentinel cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentinel- cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentinel-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-Sentinel-R set input=Alert-99SR&if exist Hard_Disk_Sentinel_R.lnk (start Hard_Disk_Sentinel_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-Sentinel-I set input=Alert-99SI&if exist Hard_Disk_Sentinel_I.exe (start Hard_Disk_Sentinel_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-Sentinel-O set input=Alert-99SO&if exist Hard_Disk_Sentinel_O.lnk (start Hard_Disk_Sentinel_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-T cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-T- cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-T-A set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-T-R set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-T-I set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-T-O set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-Tune cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tune- cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tune-A set input=Alert-99HA&if exist HD_Tune_A.lnk (start HD_Tune_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-Tune-R set input=Alert-99HR&if exist HD_Tune_R.lnk (start HD_Tune_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-Tune-I set input=Alert-99HI&if exist HD_Tune_I.exe (start HD_Tune_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU HD-Tune-O set input=Alert-99HO&if exist HD_Tune_O.lnk (start HD_Tune_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU HelpWire cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWire- cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWire-A set input=Workspace-98HA&if exist HelpWire_A.lnk (start HelpWire_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -140907,12 +145264,12 @@ if /I %input% EQU iBioSim-A set input=Omega-6IA&if exist iBioSim_A.lnk (start iB
 if /I %input% EQU iBioSim-R set input=Omega-6IR&if exist iBioSim_R.lnk (start iBioSim_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU IEx cls&goto startIExpressPromptDialerMode
 if /I %input% EQU IEx- cls&goto startIExpressPromptDialerMode
-if /I %input% EQU IEx-A set input=Installer-2A&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU IEx-R set input=Installer-2R&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU IEx-A set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU IEx-R set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU IExpress cls&goto startIExpressPromptDialerMode
 if /I %input% EQU IExpress- cls&goto startIExpressPromptDialerMode
-if /I %input% EQU IExpress-A set input=Installer-2A&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU IExpress-R set input=Installer-2R&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU IExpress-A set input=Installer-2IA&if exist IExpress_A.lnk (start IExpress_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU IExpress-R set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU ImHex cls&goto startImHexPromptDialerMode
 if /I %input% EQU ImHex- cls&goto startImHexPromptDialerMode
 if /I %input% EQU ImHex-A set input=Background-9HA&if exist ImHex_A.lnk (start ImHex_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -140981,10 +145338,10 @@ if /I %input% EQU Install4j-I set input=Installer-4JI&if exist install4j_I.exe (
 if /I %input% EQU Install4j-O set input=Installer-4JO&if exist install4j_O.lnk (start install4j_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU InstallAware cls&goto startInstallAwarePromptDialerMode
 if /I %input% EQU InstallAware- cls&goto startInstallAwarePromptDialerMode
-if /I %input% EQU InstallAware-A set input=Installer-9A&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU InstallAware-R set input=Installer-9R&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU InstallAware-I set input=Installer-9I&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU InstallAware-O set input=Installer-9O&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU InstallAware-A set input=Installer-9IA&if exist InstallAware_A.lnk (start InstallAware_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU InstallAware-R set input=Installer-9IR&if exist InstallAware_R.lnk (start InstallAware_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU InstallAware-I set input=Installer-9II&if exist InstallAware_I.exe (start InstallAware_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU InstallAware-O set input=Installer-9IO&if exist InstallAware_O.lnk (start InstallAware_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Installed cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Installed- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Installed-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -140997,6 +145354,18 @@ if /I %input% EQU InstalledPackagesView cls&goto startInstalledPackagesViewPromp
 if /I %input% EQU InstalledPackagesView- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledPackagesView-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU InstalledPackagesView-R set input=Installer-1R&if exist InstalledPackagesView_R.lnk (start InstalledPackagesView_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU InstallForge cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallForge- cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallForge-G cls&goto startInstallForgeGUIpromptDialerMode
+if /I %input% EQU InstallForge-C cls&goto startInstallForgeCLIpromptDialerMode
+if /I %input% EQU InstallForge-GA set input=Installer-7FGA&if exist InstallForge_GUI_A.lnk (start InstallForge_GUI_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU InstallForge-GR set input=Installer-7FGR&if exist InstallForge_GUI_R.lnk (start InstallForge_GUI_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU InstallForge-GI set input=Installer-7FGI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU InstallForge-GO cls&set input=Installer-7FGO&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU InstallForge-CA set input=Installer-7FCA&if exist InstallForge_CLI_A.lnk (start InstallForge_CLI_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU InstallForge-CR set input=Installer-7FCR&if exist InstallForge_CLI_R.lnk (start InstallForge_CLI_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU InstallForge-CI set input=Installer-7FCI&if exist InstallForge_I.exe (start InstallForge_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU InstallForge-CO cls&set input=Installer-7FCO&goto startUninstallationAlphabetized3Instructions
 if /I %input% EQU InstallShield cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShield- cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShield-A set input=Installer-7IA&if exist InstallShield_A.lnk (start InstallShield_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -141210,6 +145579,46 @@ if /I %input% EQU MassTube-A set input=Background-1MA&if exist MassTube_A.lnk (s
 if /I %input% EQU MassTube-R set input=Background-1MR&if exist MassTube_R.lnk (start MassTube_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU MassTube-I set input=Background-1MI&if exist MassTube_I.exe (start MassTube_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU MassTube-O set input=Background-1MO&if exist MassTube_O.lnk (start MassTube_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Master-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Master-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Master-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Master-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packager- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packager-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Master-Packager-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Master-Packager-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Master-Packager-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Master-Packager-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Master-Packager-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Mathematica cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathematica- cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathematica-A set input=Omega-1A&if exist Wolfram_Mathematica_A.lnk (start Wolfram_Mathematica_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -141484,9 +145893,77 @@ if /I %input% EQU Opus-A set input=Background-5DA&if exist Directory_Opus_A.lnk 
 if /I %input% EQU Opus-R set input=Background-5DR&if exist Directory_Opus_R.lnk (start Directory_Opus_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Opus-I set input=Background-5DI&if exist Directory_Opus_I.exe (start Directory_Opus_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Opus-O set input=Background-5DO&if exist Directory_Opus_O.lnk (start Directory_Opus_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Orca cls&goto startOrcaPromptDialerMode
+if /I %input% EQU Orca- cls&goto startOrcaPromptDialerMode
+if /I %input% EQU Orca-A set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Orca-R set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With P
 :menuSearchEngineAlphabetized3StartWithP
+if /I %input% EQU PACE cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE- cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-A cls&goto startPACEsuiteRunAdminPromptDialerMode
+if /I %input% EQU PACE-R cls&goto startPACEsuiteRunPromptDialerMode
+if /I %input% EQU PACE-I set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-O set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-AS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-AD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-AM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-AX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-AP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-AQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-AL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-AR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-RS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-RD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-RM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-RX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-RP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-RQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-RL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-RR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Suite- cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Suite-A cls&goto startPACEsuiteRunAdminPromptDialerMode
+if /I %input% EQU PACE-Suite-R cls&goto startPACEsuiteRunPromptDialerMode
+if /I %input% EQU PACE-Suite-I set input=Installer-9PI&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-O set input=Installer-9PO&if exist PACE_Suite_I.msi (start PACE_Suite_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-AS set input=Installer-9PAS&if exist PACE_Suite_A.lnk (start PACE_Suite_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-AD set input=Installer-9PAD&if exist Docu_Generator_A.lnk (start Docu_Generator_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-AM set input=Installer-9PAM&if exist MSI_Editor_A.lnk (start MSI_Editor_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-AX set input=Installer-9PAX&if exist MSIX_Editor_A.lnk (start MSIX_Editor_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-AP set input=Installer-9PAP&if exist Package_Generator_A.lnk (start Package_Generator_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-AQ set input=Installer-9PAQ&if exist Quality_Approver_A.lnk (start Quality_Approver_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-AL set input=Installer-9PAL&if exist Local_Setup_Capture_A.lnk (start Local_Setup_Capture_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-AR set input=Installer-9PAR&if exist Remote_Setup_Capture_A.lnk (start Remote_Setup_Capture_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-RS set input=Installer-9PRS&if exist PACE_Suite_R.lnk (start PACE_Suite_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-RD set input=Installer-9PRD&if exist Docu_Generator_R.lnk (start Docu_Generator_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-RM set input=Installer-9PRM&if exist MSI_Editor_R.lnk (start MSI_Editor_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-RX set input=Installer-9PRX&if exist MSIX_Editor_R.lnk (start MSIX_Editor_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-RP set input=Installer-9PRP&if exist Package_Generator_R.lnk (start Package_Generator_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-RQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-RL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU PACE-Suite-RR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Packager- cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Packager-A cls&goto startMasterPackagerRunAdminPromptDialerMode
+if /I %input% EQU Packager-R cls&goto startMasterPackagerRunPromptDialerMode
+if /I %input% EQU Packager-I cls&goto startMasterPackagerInstallPromptDialerMode
+if /I %input% EQU Packager-O cls&goto startMasterPackagerUninstallPromptDialerMode
+if /I %input% EQU Packager-AP set input=Installer-8MAP&if exist Master_Packager_A.lnk (start Master_Packager_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-AR set input=Installer-8MAR&if exist Master_Repackager_A.lnk (start Master_Repackager_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-AT set input=Installer-8MAT&if exist Master_Packager_Toolbox_A.lnk (start Master_Packager_Toolbox_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-AW set input=Installer-8MAW&if exist Master_Wrapper_A.lnk (start Master_Wrapper_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-AD set input=Installer-8MAD&if exist Master_Packager_Developer_A.lnk (start Master_Packager_Developer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-RP set input=Installer-8MRP&if exist Master_Packager_R.lnk (start Master_Packager_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-RR set input=Installer-8MRR&if exist Master_Repackager_R.lnk (start Master_Repackager_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-RT set input=Installer-8MRT&if exist Master_Packager_Toolbox_R.lnk (start Master_Packager_Toolbox_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-RW set input=Installer-8MRW&if exist Master_Wrapper_R.lnk (start Master_Wrapper_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-RD set input=Installer-8MRD&if exist Master_Packager_Developer_R.lnk (start Master_Packager_Developer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-IP set input=Installer-8MIP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-ID set input=Installer-8MID&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-OP set input=Installer-8MOP&if exist Master_Packager_I.msi (start Master_Packager_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Packager-OD set input=Installer-8MOD&if exist Master_Packager_Developer_I.msi (start Master_Packager_Developer_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Packages cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Packages- cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU Packages-A set input=Installer-1A&if exist InstalledPackagesView_A.lnk (start InstalledPackagesView_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -141613,6 +146090,30 @@ if /I %input% EQU Python-Version cls&goto startPythonVersionPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With Q
 :menuSearchEngineAlphabetized3StartWithQ
+if /I %input% EQU QRV cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRV- cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRV-A set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU QRV-R set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU QRV-I set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU QRV-O set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU QRVPN cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRVPN- cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU QRVPN-A set input=Background-8QA&if exist QRVPN_A.lnk (start QRVPN_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU QRVPN-R set input=Background-8QR&if exist QRVPN_R.lnk (start QRVPN_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU QRVPN-I set input=Background-8QI&if exist QRVPN_I.exe (start QRVPN_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU QRVPN-O set input=Background-8QO&if exist QRVPN_O.lnk (start QRVPN_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Query cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Query-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU QuerySniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU QuerySniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Query-Sniffer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniffer- cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniffer-A set input=Network-6QA&if exist DNSQuerySniffer_A.lnk (start DNSQuerySniffer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Query-Sniffer-R set input=Network-6QR&if exist DNSQuerySniffer_R.lnk (start DNSQuerySniffer_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU QuickL cls&goto startQuickLookPromptDialerMode
 if /I %input% EQU QuickL- cls&goto startQuickLookPromptDialerMode
 if /I %input% EQU QuickL-A set input=Background-3QA&if exist QuickLook_A.lnk (start QuickLook_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -142385,16 +146886,16 @@ goto :eof
 :menuSearchEngineAlphabetized3StartWithU
 if /I %input% EQU UltraS cls&goto startUltraSearchPromptDialerMode
 if /I %input% EQU UltraS- cls&goto startUltraSearchPromptDialerMode
-if /I %input% EQU UltraS-A set input=Background-7A&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU UltraS-R set input=Background-7R&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU UltraS-I set input=Background-7I&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU UltraS-O set input=Background-7O&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU UltraS-A set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU UltraS-R set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU UltraS-I set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU UltraS-O set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU UltraSearch cls&goto startUltraSearchPromptDialerMode
 if /I %input% EQU UltraSearch- cls&goto startUltraSearchPromptDialerMode
-if /I %input% EQU UltraSearch-A set input=Background-7A&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU UltraSearch-R set input=Background-7R&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU UltraSearch-I set input=Background-7I&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU UltraSearch-O set input=Background-7O&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU UltraSearch-A set input=Background-7UA&if exist UltraSearch_A.lnk (start UltraSearch_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU UltraSearch-R set input=Background-7UR&if exist UltraSearch_R.lnk (start UltraSearch_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU UltraSearch-I set input=Background-7UI&if exist UltraSearch_I.exe (start UltraSearch_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU UltraSearch-O set input=Background-7UO&if exist UltraSearch_O.lnk (start UltraSearch_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU UltraV cls&goto startUltraViewerPromptDialerMode
 if /I %input% EQU UltraV- cls&goto startUltraViewerPromptDialerMode
 if /I %input% EQU UltraV-A set input=Workspace-6UA&if exist UltraViewer_A.lnk (start UltraViewer_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -143213,11 +147714,29 @@ if /I %input% EQU RustD cls&goto startRustDeskPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Fragments Start With Q
 :menuSearchEngineAlphabetized3FragmentsStartWithQ
+if /I %input% EQU QRVP cls&goto startQRVPNpromptDialerMode
+if /I %input% EQU Query-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Query-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU QueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU Quer cls&goto startDNSquerySnifferPromptSubDialerMode
 if /I %input% EQU QuickLoo cls&goto startQuickLookPromptDialerMode
 if /I %input% EQU QuickLo cls&goto startQuickLookPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Fragments Start With P
 :menuSearchEngineAlphabetized3FragmentsStartWithP
+if /I %input% EQU PACE-Suit cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Sui cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-Su cls&goto startPACEsuitePromptDialerMode
+if /I %input% EQU PACE-S cls&goto startPACEsuitePromptDialerMode
 if /I %input% EQU PackagesVie cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU PackagesVi cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU PackVie cls&goto startInstalledPackagesViewPromptDialerMode
@@ -143374,6 +147893,15 @@ if /I %input% EQU Malw cls&goto startMBSetupPromptDialerMode
 if /I %input% EQU MassTub cls&goto startMassTubePromptDialerMode
 if /I %input% EQU MassTu cls&goto startMassTubePromptDialerMode
 if /I %input% EQU MassT cls&goto startMassTubePromptDialerMode
+if /I %input% EQU Master-Package cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packag cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Packa cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pack cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pac cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-Pa cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Master-P cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Maste cls&goto startMasterPackagerPromptDialerMode
+if /I %input% EQU Mast cls&goto startMasterPackagerPromptDialerMode
 if /I %input% EQU Mathematic cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathemati cls&goto startWolframMathematicaPromptDialerMode
 if /I %input% EQU Mathemat cls&goto startWolframMathematicaPromptDialerMode
@@ -143631,6 +148159,10 @@ if /I %input% EQU InstalledPack cls&goto startInstalledPackagesViewPromptDialerM
 if /I %input% EQU InstalledPac cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledPa cls&goto startInstalledPackagesViewPromptDialerMode
 if /I %input% EQU InstalledP cls&goto startInstalledPackagesViewPromptDialerMode
+if /I %input% EQU InstallForg cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallFor cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallFo cls&goto startInstallForgePromptDialerMode
+if /I %input% EQU InstallF cls&goto startInstallForgePromptDialerMode
 if /I %input% EQU InstallShiel cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShie cls&goto startInstallShieldPromptDialerMode
 if /I %input% EQU InstallShi cls&goto startInstallShieldPromptDialerMode
@@ -143646,8 +148178,26 @@ if /I %input% EQU ISXP cls&goto startISXPMpromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Fragments Start With H
 :menuSearchEngineAlphabetized3FragmentsStartWithH
+if /I %input% EQU Hard-Disk-Sentine cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sentin cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Senti cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sent cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Sen cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-Se cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Disk-S cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Dis cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-Di cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU Hard-D cls&goto startHardDiskSentinelPromptDialerMode
 if /I %input% EQU Hashca cls&goto startHashcatPromptDialerMode
 if /I %input% EQU Hashc cls&goto startHashcatPromptDialerMode
+if /I %input% EQU HD-Sentine cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sentin cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Senti cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sent cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Sen cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Se cls&goto startHardDiskSentinelPromptDialerMode
+if /I %input% EQU HD-Tun cls&goto startHDtunePromptDialerMode
+if /I %input% EQU HD-Tu cls&goto startHDtunePromptDialerMode
 if /I %input% EQU HelpWir cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWi cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpW cls&goto startHelpWirePromptDialerMode
@@ -143765,6 +148315,7 @@ if /I %input% EQU Flow-Lau cls&goto startFlowLauncherPromptDialerMode
 if /I %input% EQU Flow-La cls&goto startFlowLauncherPromptDialerMode
 if /I %input% EQU Flow-L cls&goto startFlowLauncherPromptDialerMode
 if /I %input% EQU Flo cls&goto startFlowLauncherPromptDialerMode
+if /I %input% EQU Forg cls&goto startInstallForgePromptDialerMode
 if /I %input% EQU Frankenstein-Folde cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein-Fold cls&goto startFrankensteinFolderPromptDialerMode
 if /I %input% EQU Frankenstein-Fol cls&goto startFrankensteinFolderPromptDialerMode
@@ -143839,6 +148390,11 @@ if /I %input% EQU Essenti cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essent cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essen cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Esse cls&goto startEssentialNetToolsPromptDialerMode
+if /I %input% EQU Everythin cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everythi cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everyth cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Everyt cls&goto startEverythingPromptDialerMode
+if /I %input% EQU Ever cls&goto startEverythingPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Fragments Start With D
 :menuSearchEngineAlphabetized3FragmentsStartWithD
@@ -143891,6 +148447,38 @@ if /I %input% EQU DNS-Jumpe cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Jum cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-Ju cls&goto startDNSjumperPromptDialerMode
 if /I %input% EQU DNS-J cls&goto startDNSjumperPromptDialerMode
+if /I %input% EQU DNS-Query-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Query-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-QueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Quer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Que cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Qu cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNS-Q cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Snif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-Sn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuery-S cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniffe cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySniff cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySnif cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySni cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuerySn cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQueryS cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQuer cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQue cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQu cls&goto startDNSquerySnifferPromptSubDialerMode
+if /I %input% EQU DNSQ cls&goto startDNSquerySnifferPromptSubDialerMode
 if /I %input% EQU dotN-Versio cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Versi cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotN-Vers cls&goto startdotNETframeworkPromptDialerMode
@@ -144185,6 +148773,7 @@ if /I %input% EQU Avira-Antiv cls&goto startAviraAntivirusPromptDialerMode
 if /I %input% EQU Avira-Anti cls&goto startAviraAntivirusPromptDialerMode
 if /I %input% EQU Avira-Ant cls&goto startAviraAntivirusPromptDialerMode
 if /I %input% EQU Avira-An cls&goto startAviraAntivirusPromptDialerMode
+if /I %input% EQU Awar cls&goto startInstallAwarePromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Fragments Start With 9
 :menuSearchEngineAlphabetized3FragmentsStartWith9
@@ -148983,8 +153572,8 @@ echo           Website: https://github.com/DavyJones324/DavyJonesOS; Custom Dire
 echo  Founded/Released: 04/18/2025
 echo         Publicity: Public
 echo            Status: Inactive
-echo    Current Update: 1.9.0.3
-echo        Patch Date: 08/31/2026
+echo    Current Update: 1.9.0.4
+echo        Patch Date: 09/07/2026
 echo  Target Filenames: Applications.bat
 echo   Additional Info: Compatible with Windows 10 ^& 11. No administrator privilages required.
 echo                 +: Art Design taken from https://patorjk.com. Dot Art does not show for Windows 10.
@@ -149028,6 +153617,7 @@ echo           File Signatures:"https://en.wikipedia.org/wiki/List_of_file_signa
 echo            Finite Element:"https://en.wikipedia.org/wiki/List_of_finite_element_software_packages"
 echo  Freeware Health Software:"https://en.wikipedia.org/wiki/List_of_freeware_health_software"
 echo               FTP Clients:"https://en.wikipedia.org/wiki/Comparison_of_FTP_client_software"
+echo            FTP Comparison:"https://en.wikipedia.org/wiki/Comparison_of_file_transfer_protocols"
 echo               FTP Servers:"https://en.wikipedia.org/wiki/Comparison_of_FTP_server_software_packages"
 echo              Game Engines:"https://en.wikipedia.org/wiki/List_of_game_engines"
 echo       Genetic Engineering:"https://en.wikipedia.org/wiki/List_of_genetic_engineering_software"
@@ -149036,6 +153626,7 @@ echo               Hex Editors:"https://en.wikipedia.org/wiki/Comparison_of_hex_
 echo              IDE Software:"https://en.wikipedia.org/wiki/Comparison_of_integrated_development_environments"
 echo             Image Viewers:"https://en.wikipedia.org/wiki/Comparison_of_image_viewers"
 echo     Installation Software:"https://en.wikipedia.org/wiki/List_of_installation_software"
+echo   IP Protocol Number List:"https://en.wikipedia.org/wiki/List_of_IP_protocol_numbers"
 echo     Mathematical Software:"https://en.wikipedia.org/wiki/Mathematical_software"
 echo   Mobile App Distribution:"https://en.wikipedia.org/wiki/List_of_mobile_app_distribution_platforms"
 echo        Molecular Graphics:"https://en.wikipedia.org/wiki/List_of_molecular_graphics_systems"
@@ -149044,6 +153635,7 @@ echo  Molecular Mechanics List:"https://en.wikipedia.org/wiki/List_of_software_f
 echo Monte Carlo Mol. Modeling:"https://en.wikipedia.org/wiki/List_of_software_for_Monte_Carlo_molecular_modeling"
 echo   Nanostructures Modeling:"https://en.wikipedia.org/wiki/List_of_software_for_nanostructures_modeling"
 echo        Network Monitoring:"https://en.wikipedia.org/wiki/Comparison_of_network_monitoring_systems"
+echo     Network Protocol List:"https://en.wikipedia.org/wiki/Lists_of_network_protocols"
 echo       Nuclear Engineering:"https://en.wikipedia.org/wiki/List_of_software_for_nuclear_engineering"
 echo   Nucleic Acid Simulation:"https://en.wikipedia.org/wiki/Comparison_of_nucleic_acid_simulation_software"
 echo             Office Suites:"https://en.wikipedia.org/wiki/Comparison_of_office_suites"
@@ -149068,6 +153660,7 @@ echo               SSH Clients:"https://en.wikipedia.org/wiki/Comparison_of_SSH_
 echo               SSH Servers:"https://en.wikipedia.org/wiki/Comparison_of_SSH_servers"
 echo      Statistical Packages:"https://en.wikipedia.org/wiki/Comparison_of_statistical_packages"
 echo  Sys. Biological Modeling:"https://en.wikipedia.org/wiki/List_of_systems_biology_modelling_software"
+echo  TCP and UDP Port Numbers:"https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers"
 echo        Terminal Emulators:"https://en.wikipedia.org/wiki/List_of_terminal_emulators"
 echo              Text Editors:"https://en.wikipedia.org/wiki/Comparison_of_text_editors"
 echo         Unicode Encodings:"https://en.wikipedia.org/wiki/Comparison_of_Unicode_encodings"
@@ -149191,7 +153784,25 @@ echo 'Android: Netrunner' Game:"https://www.jinteki.net/"
 echo.
 echo.
 echo.
-echo List of System32 executables:
+echo [If you really are curious, have a look. This is just the tip of the iceberg from the actual black data market.]
+echo Example Software Download Aggregator Websites: (be careful with who you trust and where the sources come from)
+echo.
+echo                   Site #1:"https://filecr.com/" (safest option, but instances of bad actors are rare: 1 in 1,000)
+echo                   Site #2:"https://pesktop.com/" (similar to FileCR, but with advertisements on archives)
+echo                   Site #3:"https://getintopc.com/" (files are encrypted; must use a virtual machine before opening)
+echo                   Site #4:"https://github.com/massgravel/microsoft-activation-scripts" (GitHub crack for Microsoft365)
+echo                   Site #5:"https://www.dr-farfar.com/" (highly questionable; loads of adware, cracks leave fingerprints)
+echo                   Site #6:"igetintopc[REDACTEDLNK]" (worst pick; loads of malware and misinfo from advertisements, etc.)
+echo.
+echo.
+echo.
+echo The Pirate Bay Website:
+echo.
+echo                   Website:"https://thepiratebay.org/"
+echo.
+echo.
+echo.
+echo List of System32 executables that can be executed from the terminal:
 echo.
 echo appverif
 echo arp
@@ -158779,6 +163390,16 @@ if exist ShieldApps_Cyber_Privacy_Suite_I.exe (
 ) else (
     echo "ShieldApps_Cyber_Privacy_Suite_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist HD_Tune_I.exe (
+    echo "HD_Tune_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "HD_Tune_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Hard_Disk_Sentinel_I.exe (
+    echo "Hard_Disk_Sentinel_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Hard_Disk_Sentinel_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Disk_Drill_I.exe (
     echo "Disk_Drill_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -158871,6 +163492,11 @@ if exist Opera_GX_I.exe (
 ) else (
     echo "Opera_GX_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist Everything_I.exe (
+    echo "Everything_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Everything_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist UltraSearch_I.exe (
     echo "UltraSearch_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -158885,6 +163511,11 @@ if exist OpenVPN_I.msi (
     echo "OpenVPN_I.msi" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "OpenVPN_I.msi" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist QRVPN_I.exe (
+    echo "QRVPN_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "QRVPN_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist Notepad++_I.exe (
     echo "Notepad++_I.exe" [38;2;0;255;0mcurrently exists[0m.
@@ -159077,6 +163708,11 @@ if exist MSI_to_EXE_Creator_I.exe (
 ) else (
     echo "MSI_to_EXE_Creator_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist InstallForge_I.exe (
+    echo "InstallForge_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "InstallForge_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist InstallShield_I.exe (
     echo "InstallShield_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -159096,6 +163732,21 @@ if exist Setup_Factory_I.exe (
     echo "Setup_Factory_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Setup_Factory_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Packager_I.msi (
+    echo "Master_Packager_I.msi" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Packager_I.msi" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Packager_Developer_I.msi (
+    echo "Master_Packager_Developer_I.msi" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Packager_Developer_I.msi" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist PACE_Suite_I.msi (
+    echo "PACE_Suite_I.msi" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "PACE_Suite_I.msi" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist InstallAware_I.exe (
     echo "InstallAware_I.exe" [38;2;0;255;0mcurrently exists[0m.
@@ -159770,6 +164421,11 @@ if exist Octoparse_I.exe (
 ) else (
     echo "Octoparse_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist Octo_Browser_I.exe (
+    echo "Octo_Browser_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Octo_Browser_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
 echo.
 echo.
 echo.
@@ -159988,6 +164644,16 @@ if exist Cygwin_I.exe (
     echo "Cygwin_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Cygwin_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MongoDB_I.msi (
+    echo "MongoDB_I.msi" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MongoDB_I.msi" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MongoDB_Shell_I.msi (
+    echo "MongoDB_Shell_I.msi" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MongoDB_Shell_I.msi" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist Go_I.msi (
     echo "Go_I.msi" [38;2;0;255;0mcurrently exists[0m.
@@ -162358,6 +167024,7 @@ echo [38;2;0;0;255mGame-Fire[0m
 echo [38;2;0;0;255mGhostpress[0m
 echo [38;2;0;0;255mGlassWire[0m
 echo [38;2;0;0;255mGo-Board-Game[0m
+echo [38;2;0;0;255mHD-Tune[0m
 echo [38;2;0;0;255mHex-Editor-Neo[0m
 echo [38;2;0;0;255mHex-Rays-IDA[0m
 echo [38;2;0;0;255mInnoExtractor[0m
@@ -162370,6 +167037,7 @@ echo [38;2;0;0;255mMalcat[0m
 echo [38;2;0;0;255mMaltego[0m
 echo [38;2;0;0;255mMalwarebytes[0m
 echo [38;2;0;0;255mMassTube[0m
+echo [38;2;0;0;255mMaster-Packager[0m
 echo [38;2;0;0;255mMetasploit[0m
 echo [38;2;0;0;255mNetSetMan[0m
 echo [38;2;0;0;255mNetSpot[0m
@@ -162484,6 +167152,7 @@ echo [38;2;0;255;0mDNS-Jumper[0m
 echo [38;2;0;255;0mdnSpy-x32[0m
 echo [38;2;0;255;0mdnSpy-x64[0m
 echo [38;2;0;255;0mdnSpy-NET[0m
+echo [38;2;0;255;0mDNSQueryScanner[0m
 echo [38;2;0;255;0mdotPeek[0m
 echo [38;2;0;255;0mdotNET-Version[0m
 echo [38;2;0;255;0mDrive-Scanner[0m
@@ -162509,6 +167178,7 @@ echo [38;2;0;255;0mEpubor-PDF-Merger-and-Splitter[0m
 echo [38;2;0;255;0mEpubor-PDF-Password-Remover[0m
 echo [38;2;0;255;0mESET-Online-Scanner[0m
 echo [38;2;0;255;0mEssential-NetTools[0m
+echo [38;2;0;255;0mEverything[0m
 echo [38;2;0;255;0mExplorerPatcher[0m
 echo [38;2;0;255;0mF2KO-BAT2EXE[0m
 echo [38;2;0;255;0mFadCrypt[0m
@@ -162560,6 +167230,7 @@ echo [38;2;0;255;0mInkball[0m
 echo [38;2;0;255;0mInno-Script-Studio[0m
 echo [38;2;0;255;0mInno-Setup[0m
 echo [38;2;0;255;0mInno-Unpacker[0m
+echo [38;2;0;255;0mInstallForge[0m
 echo [38;2;0;255;0mISXPM[0m
 echo [38;2;0;255;0mIZArc[0m
 echo [38;2;0;255;0mJan-AI[0m
@@ -162593,6 +167264,7 @@ echo [38;2;0;255;0mMinGW[0m
 echo [38;2;0;255;0mMiniforge[0m
 echo [38;2;0;255;0mMinipro[0m
 echo [38;2;0;255;0mModMii[0m
+echo [38;2;0;255;0mMongoDB[0m
 echo [38;2;0;255;0mMotorola-Driver[0m
 echo [38;2;0;255;0mMSI-Afterburner[0m
 echo [38;2;0;255;0mMSXML-Version[0m
@@ -162621,6 +167293,7 @@ echo [38;2;0;255;0mOpenMPT[0m
 echo [38;2;0;255;0mOpera-Browser[0m
 echo [38;2;0;255;0mOpera-GX[0m
 echo [38;2;0;255;0mOracle-Virtualbox[0m
+echo [38;2;0;255;0mOrca[0m
 echo [38;2;0;255;0mOutlook[0m
 echo [38;2;0;255;0mPageant[0m
 echo [38;2;0;255;0mPaint[0m
@@ -162660,6 +167333,7 @@ echo [38;2;0;255;0mPython-Version[0m
 echo [38;2;0;255;0mQalculate[0m
 echo [38;2;0;255;0mqBittorrent[0m
 echo [38;2;0;255;0mQEMU[0m
+echo [38;2;0;255;0mQRVPN[0m
 echo [38;2;0;255;0mQuickLook[0m
 echo [38;2;0;255;0mQ-SYS-Designer[0m
 echo [38;2;0;255;0mRadare2[0m
@@ -162892,6 +167566,7 @@ echo [38;2;255;128;0mGeneious-Prime[0m
 echo [38;2;255;128;0mGilisoft-Utilities[0m
 echo [38;2;255;128;0mGitHub-Fork[0m
 echo [38;2;255;128;0mGoLand[0m
+echo [38;2;255;128;0mHard-Disk-Sentinel[0m
 echo [38;2;255;128;0minstall4j[0m
 echo [38;2;255;128;0mInstallAware[0m
 echo [38;2;255;128;0mInstallShield[0m
@@ -162924,6 +167599,7 @@ echo [38;2;255;128;0mON1-Portrait-AI[0m
 echo [38;2;255;128;0mON1-Resize-AI[0m
 echo [38;2;255;128;0mOneNote[0m
 echo [38;2;255;128;0mOpManager[0m
+echo [38;2;255;128;0mPACE-Suite[0m
 echo [38;2;255;128;0mPassware-Kit[0m
 echo [38;2;255;128;0mperfino[0m
 echo [38;2;255;128;0mPhpStorm[0m
@@ -163012,6 +167688,7 @@ echo [38;2;255;0;0mMaple-Flow[0m
 echo [38;2;255;0;0mMATLAB[0m
 echo [38;2;255;0;0mMicrosoft-Defender-Endpoint-Security[0m
 echo [38;2;255;0;0mMullvad-VPN[0m
+echo [38;2;255;0;0mOcto-Browser[0m
 echo [38;2;255;0;0mSARDU (others)[0m
 echo [38;2;255;0;0mSchrodinger-Suite[0m
 echo [38;2;255;0;0mSentinelOne[0m
@@ -163556,6 +168233,36 @@ if exist ShieldApps_Cyber_Privacy_Suite_R.lnk (
 ) else (
     echo "ShieldApps_Cyber_Privacy_Suite_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist HD_Tune_A.lnk (
+    echo "HD_Tune_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "HD_Tune_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist HD_Tune_R.lnk (
+    echo "HD_Tune_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "HD_Tune_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist HD_Tune_O.lnk (
+    echo "HD_Tune_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "HD_Tune_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Hard_Disk_Sentinel_A.lnk (
+    echo "Hard_Disk_Sentinel_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Hard_Disk_Sentinel_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Hard_Disk_Sentinel_R.lnk (
+    echo "Hard_Disk_Sentinel_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Hard_Disk_Sentinel_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Hard_Disk_Sentinel_O.lnk (
+    echo "Hard_Disk_Sentinel_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Hard_Disk_Sentinel_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Disk_Drill_A.lnk (
     echo "Disk_Drill_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -163783,6 +168490,21 @@ if exist Opera_GX_R.lnk (
 ) else (
     echo "Opera_GX_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist Everything_A.lnk (
+    echo "Everything_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Everything_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Everything_R.lnk (
+    echo "Everything_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Everything_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Everything_O.lnk (
+    echo "Everything_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Everything_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist UltraSearch_A.lnk (
     echo "UltraSearch_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -163817,6 +168539,21 @@ if exist OpenVPN_R.lnk (
     echo "OpenVPN_R.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "OpenVPN_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist QRVPN_A.lnk (
+    echo "QRVPN_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "QRVPN_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist QRVPN_R.lnk (
+    echo "QRVPN_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "QRVPN_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist QRVPN_O.lnk (
+    echo "QRVPN_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "QRVPN_O.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist Notepad_A.lnk (
     echo "Notepad_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -164494,6 +169231,16 @@ if exist IExpress_R.lnk (
 ) else (
     echo "IExpress_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist Orca_A.lnk (
+    echo "Orca_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Orca_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Orca_R.lnk (
+    echo "Orca_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Orca_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Inno_Setup_A.lnk (
     echo "Inno_Setup_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -164649,6 +169396,16 @@ if exist MSI_to_EXE_Creator_O.lnk (
 ) else (
     echo "MSI_to_EXE_Creator_O.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist InstallForge_A.lnk (
+    echo "InstallForge_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "InstallForge_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist InstallForge_R.lnk (
+    echo "InstallForge_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "InstallForge_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist InstallShield_A.lnk (
     echo "InstallShield_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -164693,6 +169450,136 @@ if exist Setup_Factory_R.lnk (
     echo "Setup_Factory_R.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Setup_Factory_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Packager_A.lnk (
+    echo "Master_Packager_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Packager_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Packager_R.lnk (
+    echo "Master_Packager_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Packager_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Repackager_A.lnk (
+    echo "Master_Repackager_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Repackager_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Repackager_R.lnk (
+    echo "Master_Repackager_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Repackager_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Packager_Toolbox_A.lnk (
+    echo "Master_Packager_Toolbox_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Packager_Toolbox_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Packager_Toolbox_R.lnk (
+    echo "Master_Packager_Toolbox_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Packager_Toolbox_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Wrapper_A.lnk (
+    echo "Master_Wrapper_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Wrapper_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Wrapper_R.lnk (
+    echo "Master_Wrapper_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Wrapper_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Packager_Developer_A.lnk (
+    echo "Master_Packager_Developer_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Packager_Developer_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Master_Packager_Developer_R.lnk (
+    echo "Master_Packager_Developer_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Master_Packager_Developer_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist PACE_Suite_A.lnk (
+    echo "PACE_Suite_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "PACE_Suite_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist PACE_Suite_R.lnk (
+    echo "PACE_Suite_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "PACE_Suite_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Docu_Generator_A.lnk (
+    echo "Docu_Generator_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Docu_Generator_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Docu_Generator_R.lnk (
+    echo "Docu_Generator_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Docu_Generator_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MSI_Editor_A.lnk (
+    echo "MSI_Editor_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MSI_Editor_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MSI_Editor_R.lnk (
+    echo "MSI_Editor_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MSI_Editor_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MSIX_Editor_A.lnk (
+    echo "MSIX_Editor_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MSIX_Editor_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MSIX_Editor_R.lnk (
+    echo "MSIX_Editor_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MSIX_Editor_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Package_Generator_A.lnk (
+    echo "Package_Generator_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Package_Generator_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Package_Generator_R.lnk (
+    echo "Package_Generator_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Package_Generator_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Quality_Approver_A.lnk (
+    echo "Quality_Approver_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Quality_Approver_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Quality_Approver_R.lnk (
+    echo "Quality_Approver_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Quality_Approver_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Local_Setup_Capture_A.lnk (
+    echo "Local_Setup_Capture_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Local_Setup_Capture_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Local_Setup_Capture_R.lnk (
+    echo "Local_Setup_Capture_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Local_Setup_Capture_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Remote_Setup_Capture_A.lnk (
+    echo "Remote_Setup_Capture_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Remote_Setup_Capture_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Remote_Setup_Capture_R.lnk (
+    echo "Remote_Setup_Capture_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Remote_Setup_Capture_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist InstallAware_A.lnk (
     echo "InstallAware_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -165170,6 +170057,16 @@ if exist Xming_O.lnk (
     echo "Xming_O.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Xming_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist DNSQueryScanner_A.lnk (
+    echo "DNSQueryScanner_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "DNSQueryScanner_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist DNSQueryScanner_R.lnk (
+    echo "DNSQueryScanner_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "DNSQueryScanner_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist Wireshark_A.lnk (
     echo "Wireshark_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -166737,6 +171634,16 @@ if exist Octoparse_O.lnk (
 ) else (
     echo "Octoparse_O.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist Octo_Browser_A.lnk (
+    echo "Octo_Browser_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Octo_Browser_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Octo_Browser_R.lnk (
+    echo "Octo_Browser_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Octo_Browser_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 echo.
 echo.
 echo.
@@ -167415,6 +172322,36 @@ if exist Cygwin_R.lnk (
     echo "Cygwin_R.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Cygwin_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MongoDB_A.lnk (
+    echo "MongoDB_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MongoDB_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MongoDB_R.lnk (
+    echo "MongoDB_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MongoDB_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MongoDB_Compass_A.lnk (
+    echo "MongoDB_Compass_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MongoDB_Compass_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MongoDB_Compass_R.lnk (
+    echo "MongoDB_Compass_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MongoDB_Compass_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MongoDB_Shell_A.lnk (
+    echo "MongoDB_Shell_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MongoDB_Shell_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MongoDB_Shell_R.lnk (
+    echo "MongoDB_Shell_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MongoDB_Shell_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist Go_A.lnk (
     echo "Go_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -174071,8 +179008,6 @@ goto :eof
 echo.
 echo.
 echo.
-echo.
-echo.
 echo [38;2;12;12;12mI am a sigma. I never speak much. I mostly do things for people. The rest of the time, I observe people for the actions
 echo.
 echo they take. I have psychological color blindness, so here is my code of honor: "I cannot see green flags, only red ones."
@@ -174158,11 +179093,11 @@ goto :eof
 :: Size Section
 :Size
 echo.
-echo Lines used: 176,556
+echo Lines used: 181,526
 echo.
-echo Size on file: ~11.5 MiB (~11,852 KiB, or 12,137,100 bytes)
+echo Size on file: ~11.9 MiB (~12,210 KiB, or 12,503,804 bytes)
 echo.
-echo Size on Disk: ~11.5 MiB (~11,856 KiB, or 12,140,544 bytes)
+echo Size on Disk: ~11.9 MiB (~12,212 KiB, or 12,505,088 bytes)
 echo.
 goto :eof
 :: Tree Section
@@ -174793,6 +179728,8 @@ echo [38;2;0;0;255mdnSpy-x64-A[0m
 echo [38;2;0;255;0mdnSpy-x64-R[0m
 echo [38;2;0;0;255mdnSpy-NET-A[0m
 echo [38;2;0;255;0mdnSpy-NET-R[0m
+echo [38;2;0;0;255mDNSQueryScanner-A[0m
+echo [38;2;0;255;0mDNSQueryScanner-R[0m
 echo [38;2;0;0;255mDocker-Desktop-A[0m
 echo [38;2;0;255;0mDocker-Desktop-R[0m
 echo [38;2;255;255;0mDocker-Desktop-I[0m
@@ -174995,6 +179932,10 @@ echo [38;2;0;0;255mEssential-NetTools-A[0m
 echo [38;2;0;255;0mEssential-NetTools-R[0m
 echo [38;2;255;255;0mEssential-NetTools-I[0m
 echo [38;2;255;0;0mEssential-NetTools-O[0m
+echo [38;2;0;0;255mEverything-A[0m
+echo [38;2;0;255;0mEverything-R[0m
+echo [38;2;255;255;0mEverything-I[0m
+echo [38;2;255;0;0mEverything-O[0m
 echo [38;2;0;0;255mEvidence-Center-A[0m
 echo [38;2;0;255;0mEvidence-Center-R[0m
 echo [38;2;255;255;0mEvidence-Center-I[0m
@@ -175166,8 +180107,16 @@ echo [38;2;0;0;255mGzip-A[0m
 echo [38;2;0;255;0mGzip-R[0m
 echo [38;2;255;255;0mGzip-I[0m
 echo [38;2;255;0;0mGzip-O[0m
+echo [38;2;0;0;255mHard-Disk-Sentinel-A[0m
+echo [38;2;0;255;0mHard-Disk-Sentinel-R[0m
+echo [38;2;255;255;0mHard-Disk-Sentinel-I[0m
+echo [38;2;255;0;0mHard-Disk-Sentinel-O[0m
 echo [38;2;0;0;255mHashcat-A[0m
 echo [38;2;0;255;0mHashcat-R[0m
+echo [38;2;0;0;255mHD-Tune-A[0m
+echo [38;2;0;255;0mHD-Tune-R[0m
+echo [38;2;255;255;0mHD-Tune-I[0m
+echo [38;2;255;0;0mHD-Tune-O[0m
 echo [38;2;0;0;255mHearts-A[0m
 echo [38;2;0;255;0mHearts-R[0m
 echo [38;2;0;0;255mHelpWire-A[0m
@@ -175210,6 +180159,9 @@ echo [38;2;255;255;0mInstallAware-I[0m
 echo [38;2;255;0;0mInstallAware-O[0m
 echo [38;2;0;0;255mInstalledPackagesView-A[0m
 echo [38;2;0;255;0mInstalledPackagesView-R[0m
+echo [38;2;0;0;255mInstallForge-A[0m
+echo [38;2;0;255;0mInstallForge-R[0m
+echo [38;2;255;255;0mInstallForge-I[0m
 echo [38;2;0;0;255mInstallShield-A[0m
 echo [38;2;0;255;0mInstallShield-R[0m
 echo [38;2;255;255;0mInstallShield-I[0m
@@ -175367,6 +180319,9 @@ echo [38;2;0;0;255mMassTube-A[0m
 echo [38;2;0;255;0mMassTube-R[0m
 echo [38;2;255;255;0mMassTube-I[0m
 echo [38;2;255;0;0mMassTube-O[0m
+echo [38;2;0;0;255mMaster-Packager-A[0m
+echo [38;2;0;255;0mMaster-Packager-R[0m
+echo [38;2;255;255;0mMaster-Packager-I[0m
 echo [38;2;0;0;255mMATLAB-A[0m
 echo [38;2;0;255;0mMATLAB-R[0m
 echo [38;2;255;255;0mMATLAB-I[0m
@@ -175429,6 +180384,9 @@ echo [38;2;255;255;0mMobaXterm-I[0m
 echo [38;2;0;0;255mModMii-A[0m
 echo [38;2;0;255;0mModMii-R[0m
 echo [38;2;255;0;0mModMii-O[0m
+echo [38;2;0;0;255mMongoDB-A[0m
+echo [38;2;0;255;0mMongoDB-R[0m
+echo [38;2;255;255;0mMongoDB-I[0m
 echo [38;2;255;255;0mMotorola-DriverI[0m
 echo [38;2;0;0;255mMSI-Afterburner-A[0m
 echo [38;2;0;255;0mMSI-Afterburner-R[0m
@@ -175558,6 +180516,9 @@ echo [38;2;0;0;255mOctave-GUI-A[0m
 echo [38;2;0;255;0mOctave-GUI-R[0m
 echo [38;2;255;255;0mOctave-I[0m
 echo [38;2;255;0;0mOctave-O[0m
+echo [38;2;0;0;255mOcto-Browser-A[0m
+echo [38;2;0;255;0mOcto-Browser-R[0m
+echo [38;2;255;255;0mOcto-Browser-I[0m
 echo [38;2;0;0;255mOctoparse-A[0m
 echo [38;2;0;255;0mOctoparse-R[0m
 echo [38;2;255;255;0mOctoparse-I[0m
@@ -175610,8 +180571,13 @@ echo [38;2;255;255;0mOpManager-I[0m
 echo [38;2;0;0;255mOracle-Virtualbox-A[0m
 echo [38;2;0;255;0mOracle-Virtualbox-R[0m
 echo [38;2;255;255;0mOracle-Virtualbox-I[0m
+echo [38;2;0;0;255mOrca-A[0m
+echo [38;2;0;255;0mOrca-R[0m
 echo [38;2;0;0;255mOutlook-A[0m
 echo [38;2;0;255;0mOutlook-R[0m
+echo [38;2;0;0;255mPACE-Suite-A[0m
+echo [38;2;0;255;0mPACE-Suite-R[0m
+echo [38;2;255;255;0mPACE-Suite-I[0m
 echo [38;2;0;0;255mPageant-A[0m
 echo [38;2;0;255;0mPageant-R[0m
 echo [38;2;0;0;255mPaint-A[0m
@@ -175775,6 +180741,10 @@ echo [38;2;255;0;0mqBittorrent-O[0m
 echo [38;2;0;255;0mQEMU-R[0m
 echo [38;2;255;255;0mQEMU-I[0m
 echo [38;2;255;0;0mQEMU-O[0m
+echo [38;2;0;0;255mQRVPN-A[0m
+echo [38;2;0;255;0mQRVPN-R[0m
+echo [38;2;255;255;0mQRVPN-I[0m
+echo [38;2;255;0;0mQRVPN-O[0m
 echo [38;2;0;0;255mQuickLook-A[0m
 echo [38;2;0;255;0mQuickLook-R[0m
 echo [38;2;255;255;0mQuickLook-I[0m
