@@ -1,3 +1,18 @@
+Patch 1.9.0.5
+
+* Added ESET SysInspector to the Alert menu alongside ESET Online Scanner.
+* Added support for a standalone ESET NOD32 Antivirus uninstaller.
+* Added the MicroSys Suite (specifically developed by Micro-Sys ApS) to Menu 1 alongside the other Web Crawlers and Scrapers.
+* Added Helium Web Scraper and Screaming Frog SEO Spider to Menu 1 alongside the other Web Crawlers and Scrapers.
+* Added Winamp and Clownfish to Menu 5 alongside the Photo, Music, & Video Managers.
+* Added Faceswap to Menu 5 alongside the Video Editing and Motion Capture Studios.
+* Added PaperCut, PrintHarbor, and Bullzip PDF printer to Menu 7b alongside Adobe Acrobat.
+* Added the apostrophe (" ' ") universal refresh and the grave accent (" ` "), tilde (" ~ "), and colon (" : ") Trump Card operators.
+* Added support for the Orca installer, but only if the shortcut points toward its original location.
+* Added additional links to the Comparisons section.
+* Added the capability for the Batch Script Launcher to print its own lines of source code.
+* Updated support for line count, size on file, and size on disk features.
+
 Patch 1.9.0.4
 
 * Added HD Tune and Hard Disk Sentinel to the AlertAlt menu alongside Disk Drill.

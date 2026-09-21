@@ -1,8 +1,8 @@
 @echo off
 :: Settings
 Title Applications
-CHCP 65001>nul
 CD C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold
+CHCP 65001>nul
 SetLocal EnableDelayedExpansion
 Set input=0
 :: Start of Batch Script
@@ -103,7 +103,7 @@ echo        [38;2;255;255;255m╔═0) Exit Alert Menu                   ⠀⠀
 echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟[0m
 echo        [38;2;204;255;204m╠══1) Sophos HitmanPro Scanner + Alert ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀[0m
 echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹[0m
-echo        [38;2;153;255;153m╠═══2) ESET Online Scanner             ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
+echo        [38;2;153;255;153m╠═══2) ESET Online Scanner/SysInspector⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
 echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁[0m
 echo        [38;2;102;255;102m╠════3) Malwarebytes AdwCleaner        ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇[0m
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠[0m
@@ -129,7 +129,7 @@ if /I %input% EQU + cls&goto startBackground
 if /I %input% EQU ++ cls&goto startCLI
 if /I %input% EQU +++ cls&goto startInstaller
 if /I %input% EQU 1 cls&goto startHitmanDuoPrompt
-if /I %input% EQU 2 cls&goto startESETonlineScannerPrompt
+if /I %input% EQU 2 cls&goto startESETonlineScannerAndSysInspectorPrompt
 if /I %input% EQU 3 cls&goto startMWBadwCleanerPrompt
 if /I %input% EQU 4 cls&goto startNortonPowerEraserPrompt
 if /I %input% EQU 5 cls&goto startStingerPrompt
@@ -139,10 +139,8 @@ if /I %input% EQU 8 cls&goto startRevoToolsPrompt
 if /I %input% EQU 9 cls&goto startAlertAlt
 if /I %input% EQU 1S cls&goto startHitmanProPromptSubDialerMode
 if /I %input% EQU 1A cls&goto startHitmanProAlertPromptSubDialerMode
-if /I %input% EQU 2A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 2R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 2I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 2O cls&set input=Alert-2O&goto startUninstallationInstructions
+if /I %input% EQU 2S cls&goto startESETonlineScannerPromptSubDialerMode
+if /I %input% EQU 2I cls&goto startESETsysInspectorPromptSubDialerMode
 if /I %input% EQU 3A set input=Alert-3A&if exist MWB_ADWcleaner_A.lnk (start MWB_ADWcleaner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3R set input=Alert-3R&if exist MWB_ADWcleaner_R.lnk (start MWB_ADWcleaner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4A set input=Alert-4A&if exist Norton_Power_Eraser_A.lnk (start Norton_Power_Eraser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -174,6 +172,14 @@ if /I %input% EQU 1AA set input=Alert-1AA&if exist HitmanPro.Alert_A.lnk (start 
 if /I %input% EQU 1AR set input=Alert-1AR&if exist HitmanPro.Alert_R.lnk (start HitmanPro.Alert_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1AI set input=Alert-1AI&if exist HitmanPro.Alert_I.exe (start HitmanPro.Alert_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1AO cls&set input=Alert-1AO&goto startUninstallationInstructions
+if /I %input% EQU 2SA set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2SR set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2SI set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2SO cls&set input=Alert-2SO&goto startUninstallationInstructions
+if /I %input% EQU 2IA set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2IR set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2II set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2IO cls&set input=Alert-2IO&goto startUninstallationInstructions
 if /I %input% EQU 6AA set input=Alert-6AA&if exist KART_A.lnk (start KART_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6AR set input=Alert-6AR&if exist KART_R.lnk (start KART_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6AI set input=Alert-6AI&if exist KART_I.exe (start KART_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -197,7 +203,7 @@ if /I %input% EQU 91O cls&set input=Alert-91O&goto startUninstallationInstructio
 if /I %input% EQU 92A set input=Alert-92A&if exist ESET_NOD32_A.lnk (start ESET_NOD32_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 92R set input=Alert-92R&if exist ESET_NOD32_R.lnk (start ESET_NOD32_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 92I set input=Alert-92I&if exist ESET_NOD32_I.exe (start ESET_NOD32_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 92O cls&set input=Alert-92O&goto startUninstallationInstructions
+if /I %input% EQU 92O set input=Alert-92O&if exist ESET_NOD32_O.exe (start ESET_NOD32_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 93A set input=Alert-93A&if exist Malwarebytes_A.lnk (start Malwarebytes_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 93R set input=Alert-93R&if exist Malwarebytes_R.lnk (start Malwarebytes_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 93I set input=Alert-93I&if exist Malwarebytes_I.exe (start Malwarebytes_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -525,7 +531,94 @@ if /I %input% EQU R set input=Alert-1AR&if exist HitmanPro.Alert_R.lnk (start Hi
 if /I %input% EQU I set input=Alert-1AI&if exist HitmanPro.Alert_I.exe (start HitmanPro.Alert_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O cls&set input=Alert-1AO&goto startUninstallationInstructions
 goto :eof
-:startESETonlineScannerPrompt
+:startESETonlineScannerAndSysInspectorPrompt
+call :banner
+call :menuESETonlineScannerAndSysInspectorPrompt
+call :menuESETonlineScannerAndSysInspector
+if /I %input% EQU 0 cls&goto startAlert
+if /I %input% EQU S cls&goto startESETonlineScannerPrompt1
+if /I %input% EQU I cls&goto startESETsysInspectorPrompt1
+if /I %input% EQU -+ cls&goto startAlert
+if /I %input% EQU +- cls&goto startAlert
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startESETonlineScannerAndSysInspectorPrompt
+:startESETonlineScannerAndSysInspectorPromptDialerMode
+call :banner
+call :menuESETonlineScannerAndSysInspectorPrompt
+call :menuESETonlineScannerAndSysInspector
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU S cls&goto startESETonlineScannerPrompt2
+if /I %input% EQU I cls&goto startESETsysInspectorPrompt2
+if /I %input% EQU -+ cls&goto startAlert
+if /I %input% EQU +- cls&goto startAlert
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startESETonlineScannerAndSysInspectorPromptDialerMode
+:menuESETonlineScannerAndSysInspectorPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: ESET, spol. s.r.o.
+echo     Software Type: Online Anti-malware Scanner and System Inspector
+echo          Category: Freeware
+echo      License Type: Proprietary
+echo           Website: https://www.eset.com/
+echo  Founded/Released: 2020s
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: ESET_Online_Scanner_R.lnk, ESET_Online_Scanner_I.exe,
+echo                 +: ESET_SysInspector_R.lnk, ESET_SysInspector_I.exe
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter for ESET Online Scanner/ESET SysInspector ("S/I"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuESETonlineScannerAndSysInspector
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU S goto :eof
+if /I %input% EQU I goto :eof
+if /I %input% EQU SA set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SR set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SI set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SO cls&set input=Alert-2SO&goto startUninstallationInstructions
+if /I %input% EQU IA set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IR set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU II set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IO cls&set input=Alert-2IO&goto startUninstallationInstructions
+goto :eof
+:startESETonlineScannerPrompt1
+call :banner
+call :menuESETonlineScannerPrompt
+call :menuESETonlineScanner
+if /I %input% EQU 0 cls&goto startESETonlineScannerAndSysInspectorPrompt
+if /I %input% EQU -+ cls&goto startAlert
+if /I %input% EQU +- cls&goto startAlert
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startESETonlineScannerPrompt1
+:startESETonlineScannerPrompt2
+call :banner
+call :menuESETonlineScannerPrompt
+call :menuESETonlineScanner
+if /I %input% EQU 0 cls&goto startESETonlineScannerAndSysInspectorPromptDialerMode
+if /I %input% EQU -+ cls&goto startAlert
+if /I %input% EQU +- cls&goto startAlert
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startESETonlineScannerPrompt2
+:startESETonlineScannerPromptSubDialerMode
 call :banner
 call :menuESETonlineScannerPrompt
 call :menuESETonlineScanner
@@ -536,7 +629,7 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startESETonlineScannerPrompt
+cls&goto startESETonlineScannerPromptSubDialerMode
 :startESETonlineScannerPromptDialerMode
 call :banner
 call :menuESETonlineScannerPrompt
@@ -573,10 +666,87 @@ goto :eof
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU O cls&set input=Alert-2O&goto startUninstallationInstructions
+if /I %input% EQU A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O cls&set input=Alert-2SO&goto startUninstallationInstructions
+goto :eof
+:startESETsysInspectorPrompt1
+call :banner
+call :menuESETsysInspectorPrompt
+call :menuESETsysInspector
+if /I %input% EQU 0 cls&goto startESETonlineScannerAndSysInspectorPrompt
+if /I %input% EQU -+ cls&goto startAlert
+if /I %input% EQU +- cls&goto startAlert
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startESETsysInspectorPrompt1
+:startESETsysInspectorPrompt2
+call :banner
+call :menuESETsysInspectorPrompt
+call :menuESETsysInspector
+if /I %input% EQU 0 cls&goto startESETonlineScannerAndSysInspectorPromptDialerMode
+if /I %input% EQU -+ cls&goto startAlert
+if /I %input% EQU +- cls&goto startAlert
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startESETsysInspectorPrompt2
+:startESETsysInspectorPromptSubDialerMode
+call :banner
+call :menuESETsysInspectorPrompt
+call :menuESETsysInspector
+if /I %input% EQU 0 cls&goto startAlert
+if /I %input% EQU -+ cls&goto startAlert
+if /I %input% EQU +- cls&goto startAlert
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startESETsysInspectorPromptSubDialerMode
+:startESETsysInspectorPromptDialerMode
+call :banner
+call :menuESETsysInspectorPrompt
+call :menuESETsysInspector
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startAlert
+if /I %input% EQU +- cls&goto startAlert
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startESETsysInspectorPromptDialerMode
+:menuESETsysInspectorPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: ESET, spol. s.r.o.
+echo     Software Type: Online System Inspector
+echo          Category: Freeware
+echo      License Type: Proprietary
+echo           Website: https://www.eset.com/
+echo  Founded/Released: 2020s
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: ESET_SysInspector_R.lnk, ESET_SysInspector_I.exe
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall ESET SysInspector ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuESETsysInspector
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O cls&set input=Alert-2IO&goto startUninstallationInstructions
 goto :eof
 :startMWBadwCleanerPrompt
 call :banner
@@ -1279,7 +1449,7 @@ if /I %input% EQU 1O cls&set input=Alert-91O&goto startUninstallationInstruction
 if /I %input% EQU 2A set input=Alert-92A&if exist ESET_NOD32_A.lnk (start ESET_NOD32_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2R set input=Alert-92R&if exist ESET_NOD32_R.lnk (start ESET_NOD32_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2I set input=Alert-92I&if exist ESET_NOD32_I.exe (start ESET_NOD32_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 2O cls&set input=Alert-92O&goto startUninstallationInstructions
+if /I %input% EQU 2O set input=Alert-92O&if exist ESET_NOD32_O.exe (start ESET_NOD32_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3A set input=Alert-93A&if exist Malwarebytes_A.lnk (start Malwarebytes_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3R set input=Alert-93R&if exist Malwarebytes_R.lnk (start Malwarebytes_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3I set input=Alert-93I&if exist Malwarebytes_I.exe (start Malwarebytes_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -1518,7 +1688,7 @@ if /I %input% EQU 0 goto :eof
 if /I %input% EQU A set input=Alert-92A&if exist ESET_NOD32_A.lnk (start ESET_NOD32_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU R set input=Alert-92R&if exist ESET_NOD32_R.lnk (start ESET_NOD32_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU I set input=Alert-92I&if exist ESET_NOD32_I.exe (start ESET_NOD32_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU O cls&set input=Alert-92O&goto startUninstallationInstructions
+if /I %input% EQU O set input=Alert-92O&if exist ESET_NOD32_O.exe (start ESET_NOD32_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startMBSetupPrompt
 call :banner
@@ -19523,6 +19693,8 @@ if /I %input% EQU 2IA set input=Installer-2IA&if exist IExpress_A.lnk (start IEx
 if /I %input% EQU 2IR set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2OA set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2OR set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2OI set input=Installer-2OI&if exist Orca_I.lnk (start Orca_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2OO cls&set input=Installer-2OO&goto startUninstallationInstructions
 if /I %input% EQU 3IA set input=Installer-3IA&if exist Inno_Setup_A.lnk (start Inno_Setup_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3IR set input=Installer-3IR&if exist Inno_Setup_R.lnk (start Inno_Setup_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3II set input=Installer-3II&if exist Inno_Setup_I.exe (start Inno_Setup_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -19741,6 +19913,8 @@ if /I %input% EQU IA set input=Installer-2IA&if exist IExpress_A.lnk (start IExp
 if /I %input% EQU IR set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU OA set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU OR set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OI set input=Installer-2OI&if exist Orca_I.lnk (start Orca_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OO cls&set input=Installer-2OO&goto startUninstallationInstructions
 goto :eof
 :startIExpressPrompt1
 call :banner
@@ -19877,12 +20051,12 @@ echo         Publicity: N/A
 echo            Status: N/A
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: Orca_R.lnk
+echo  Target Filenames: Orca_R.lnk, Orca_I.lnk
 echo   Additional Info: Orca does have an installer, but it only exists/executes from its original Windows SDK folder.
 echo                 +: Installer Directory: "C:\Program Files (x86)\Windows Kits\10\bin\SDK_VERSION\x86"
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Would you like to run Orca ("R")? Input zero ("0") to cancel.
+echo Would you like to run/install/uninstall Orca ("R/I/O")? Input zero ("0") to cancel.
 echo.
 goto :eof
 :menuOrca
@@ -19891,6 +20065,8 @@ set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU A set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU R set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=Installer-2OI&if exist Orca_I.lnk (start Orca_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O cls&set input=Installer-2OO&goto startUninstallationInstructions
 goto :eof
 :startInnoToolsPrompt
 call :banner
@@ -40566,6 +40742,9 @@ if /I %input% EQU 9H cls&goto startParseHubPromptSubDialerMode
 if /I %input% EQU 9P cls&goto startPlaywrightPromptSubDialerMode
 if /I %input% EQU 9O cls&goto startOctoparsePromptSubDialerMode
 if /I %input% EQU 9B cls&goto startOctoBrowserPromptSubDialerMode
+if /I %input% EQU 9M cls&goto startMicroSysPromptSubDialerMode
+if /I %input% EQU 9E cls&goto startHeliumScraperPromptSubDialerMode
+if /I %input% EQU 9F cls&goto startScreamingFrogSEOspiderPromptSubDialerMode
 if /I %input% EQU 1IA set input=11IA&if exist Internet_Download_Manager_A.lnk (start Internet_Download_Manager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1IR set input=11IR&if exist Internet_Download_Manager_R.lnk (start Internet_Download_Manager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 1II set input=11II&if exist Internet_Download_Manager_I.exe (start Internet_Download_Manager_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -40640,6 +40819,18 @@ if /I %input% EQU 9BA set input=19BA&if exist Octo_Browser_A.lnk (start Octo_Bro
 if /I %input% EQU 9BR set input=19BR&if exist Octo_Browser_R.lnk (start Octo_Browser_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 9BI set input=19BI&if exist Octo_Browser_I.exe (start Octo_Browser_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 9BO cls&set input=19BO&goto startUninstallationInstructions
+if /I %input% EQU 9MA cls&goto startMicroSysRunAdminPromptSubDialerMode
+if /I %input% EQU 9MR cls&goto startMicroSysRunPromptSubDialerMode
+if /I %input% EQU 9MI cls&goto startMicroSysInstallPromptSubDialerMode
+if /I %input% EQU 9MO cls&goto startMicroSysUninstallPromptSubDialerMode
+if /I %input% EQU 9EA set input=19EA&if exist Helium_Scraper_A.lnk (start Helium_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9ER set input=19ER&if exist Helium_Scraper_R.lnk (start Helium_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9EI set input=19EI&if exist Helium_Scraper_I.exe (start Helium_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9EO set input=19EO&if exist Helium_Scraper_O.lnk (start Helium_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9FA set input=19FA&if exist Screaming_Frog_SEO_Spider_A.lnk (start Screaming_Frog_SEO_Spider_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9FR set input=19FR&if exist Screaming_Frog_SEO_Spider_R.lnk (start Screaming_Frog_SEO_Spider_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9FI set input=19FI&if exist Screaming_Frog_SEO_Spider_I.exe (start Screaming_Frog_SEO_Spider_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9FO set input=19FO&if exist Screaming_Frog_SEO_Spider_O.lnk (start Screaming_Frog_SEO_Spider_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5CAY set input=15CAY&if exist Firefox_Browser_Private_A.lnk (start Firefox_Browser_Private_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5CAN set input=15CAN&if exist Firefox_Browser_A.lnk (start Firefox_Browser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5CRY set input=15CRY&if exist Firefox_Browser_Private_R.lnk (start Firefox_Browser_Private_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -40664,6 +40855,54 @@ if /I %input% EQU 8CCA set input=18CCA&if exist Chrome_Browser_Canary_A.lnk (sta
 if /I %input% EQU 8CCR set input=18CCR&if exist Chrome_Browser_Canary_R.lnk (start Chrome_Browser_Canary_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8CCI set input=18CCI&if exist Chrome_Browser_Canary_I.exe (start Chrome_Browser_Canary_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8CCO cls&set input=18CCO&goto startUninstallationInstructions
+if /I %input% EQU 9MA1 set input=19MA1&if exist MicroSys_A1_Keyword_Research_A.lnk (start MicroSys_A1_Keyword_Research_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MA2 set input=19MA2&if exist MicroSys_A1_Sitemap_Generator_A.lnk (start MicroSys_A1_Sitemap_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MA3 set input=19MA3&if exist MicroSys_A1_Website_Analyzer_A.lnk (start MicroSys_A1_Website_Analyzer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MA4 set input=19MA4&if exist MicroSys_A1_Website_Download_A.lnk (start MicroSys_A1_Website_Download_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MA5 set input=19MA5&if exist MicroSys_A1_Website_Scraper_A.lnk (start MicroSys_A1_Website_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MA6 set input=19MA6&if exist MicroSys_A1_Website_Search_Engine_A.lnk (start MicroSys_A1_Website_Search_Engine_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MA7 set input=19MA7&if exist MicroSys_TechSEO360_A.lnk (start MicroSys_TechSEO360_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MAA set input=19MAA&if exist MicroSys_TimeSage_Timesheets_A.lnk (start MicroSys_TimeSage_Timesheets_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MAB set input=19MAB&if exist MicroSys_Automation_Batch_Tools_A.lnk (start MicroSys_Automation_Batch_Tools_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MAC set input=19MAC&if exist MicroSys_Ajour_A.lnk (start MicroSys_Ajour_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MAD set input=19MAD&if exist MicroSys_Corner_A.lnk (start MicroSys_Corner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MAE set input=19MAE&if exist MicroSys_Launcher_A.lnk (start MicroSys_Launcher_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MR1 set input=19MR1&if exist MicroSys_A1_Keyword_Research_R.lnk (start MicroSys_A1_Keyword_Research_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MR2 set input=19MR2&if exist MicroSys_A1_Sitemap_Generator_R.lnk (start MicroSys_A1_Sitemap_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MR3 set input=19MR3&if exist MicroSys_A1_Website_Analyzer_R.lnk (start MicroSys_A1_Website_Analyzer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MR4 set input=19MR4&if exist MicroSys_A1_Website_Download_R.lnk (start MicroSys_A1_Website_Download_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MR5 set input=19MR5&if exist MicroSys_A1_Website_Scraper_R.lnk (start MicroSys_A1_Website_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MR6 set input=19MR6&if exist MicroSys_A1_Website_Search_Engine_R.lnk (start MicroSys_A1_Website_Search_Engine_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MR7 set input=19MR7&if exist MicroSys_TechSEO360_R.lnk (start MicroSys_TechSEO360_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MRA set input=19MRA&if exist MicroSys_TimeSage_Timesheets_R.lnk (start MicroSys_TimeSage_Timesheets_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MRB set input=19MRB&if exist MicroSys_Automation_Batch_Tools_R.lnk (start MicroSys_Automation_Batch_Tools_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MRC set input=19MRC&if exist MicroSys_Ajour_R.lnk (start MicroSys_Ajour_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MRD set input=19MRD&if exist MicroSys_Corner_R.lnk (start MicroSys_Corner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MRE set input=19MRE&if exist MicroSys_Launcher_R.lnk (start MicroSys_Launcher_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MI1 set input=19MI1&if exist MicroSys_A1_Keyword_Research_I.exe (start MicroSys_A1_Keyword_Research_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MI2 set input=19MI2&if exist MicroSys_A1_Sitemap_Generator_I.exe (start MicroSys_A1_Sitemap_Generator_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MI3 set input=19MI3&if exist MicroSys_A1_Website_Analyzer_I.exe (start MicroSys_A1_Website_Analyzer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MI4 set input=19MI4&if exist MicroSys_A1_Website_Download_I.exe (start MicroSys_A1_Website_Download_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MI5 set input=19MI5&if exist MicroSys_A1_Website_Scraper_I.exe (start MicroSys_A1_Website_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MI6 set input=19MI6&if exist MicroSys_A1_Website_Search_Engine_I.exe (start MicroSys_A1_Website_Search_Engine_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MI7 set input=19MI7&if exist MicroSys_TechSEO360_I.exe (start MicroSys_TechSEO360_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MIA set input=19MIA&if exist MicroSys_TimeSage_Timesheets_I.exe (start MicroSys_TimeSage_Timesheets_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MIB set input=19MIB&if exist MicroSys_Automation_Batch_Tools_I.exe (start MicroSys_Automation_Batch_Tools_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MIC set input=19MIC&if exist MicroSys_Ajour_I.exe (start MicroSys_Ajour_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MID set input=19MID&if exist MicroSys_Corner_I.exe (start MicroSys_Corner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MIE set input=19MIE&if exist MicroSys_Launcher_I.exe (start MicroSys_Launcher_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MO1 set input=19MO1&if exist MicroSys_A1_Keyword_Research_O.lnk (start MicroSys_A1_Keyword_Research_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MO2 set input=19MO2&if exist MicroSys_A1_Sitemap_Generator_O.lnk (start MicroSys_A1_Sitemap_Generator_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MO3 set input=19MO3&if exist MicroSys_A1_Website_Analyzer_O.lnk (start MicroSys_A1_Website_Analyzer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MO4 set input=19MO4&if exist MicroSys_A1_Website_Download_O.lnk (start MicroSys_A1_Website_Download_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MO5 set input=19MO5&if exist MicroSys_A1_Website_Scraper_O.lnk (start MicroSys_A1_Website_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MO6 set input=19MO6&if exist MicroSys_A1_Website_Search_Engine_O.lnk (start MicroSys_A1_Website_Search_Engine_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MO7 set input=19MO7&if exist MicroSys_TechSEO360_O.lnk (start MicroSys_TechSEO360_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MOA set input=19MOA&if exist MicroSys_TimeSage_Timesheets_O.lnk (start MicroSys_TimeSage_Timesheets_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MOB set input=19MOB&if exist MicroSys_Automation_Batch_Tools_O.lnk (start MicroSys_Automation_Batch_Tools_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MOC set input=19MOC&if exist MicroSys_Ajour_O.lnk (start MicroSys_Ajour_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MOD set input=19MOD&if exist MicroSys_Corner_O.lnk (start MicroSys_Corner_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 9MOE set input=19MOE&if exist MicroSys_Launcher_O.lnk (start MicroSys_Launcher_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startDownloadManagerPrompt
 call :banner
@@ -43410,6 +43649,13 @@ if /I %input% EQU H cls&goto startParseHubPrompt1
 if /I %input% EQU P cls&goto startPlaywrightPrompt1
 if /I %input% EQU O cls&goto startOctoparsePrompt1
 if /I %input% EQU B cls&goto startOctoBrowserPrompt1
+if /I %input% EQU M cls&goto startMicroSysPrompt1
+if /I %input% EQU E cls&goto startHeliumScraperPrompt1
+if /I %input% EQU F cls&goto startScreamingFrogSEOspiderPrompt1
+if /I %input% EQU MA cls&goto startMicroSysRunAdminPrompt1
+if /I %input% EQU MR cls&goto startMicroSysRunPrompt1
+if /I %input% EQU MI cls&goto startMicroSysInstallPrompt1
+if /I %input% EQU MO cls&goto startMicroSysUninstallPrompt1
 if /I %input% EQU -+ cls&goto start1
 if /I %input% EQU +- cls&goto start1
 call :menuAuxiliaryCommands
@@ -43426,6 +43672,13 @@ if /I %input% EQU H cls&goto startParseHubPrompt2
 if /I %input% EQU P cls&goto startPlaywrightPrompt2
 if /I %input% EQU O cls&goto startOctoparsePrompt2
 if /I %input% EQU B cls&goto startOctoBrowserPrompt2
+if /I %input% EQU M cls&goto startMicroSysPrompt2
+if /I %input% EQU E cls&goto startHeliumScraperPrompt2
+if /I %input% EQU F cls&goto startScreamingFrogSEOspiderPrompt2
+if /I %input% EQU MA cls&goto startMicroSysRunAdminPrompt2
+if /I %input% EQU MR cls&goto startMicroSysRunPrompt2
+if /I %input% EQU MI cls&goto startMicroSysInstallPrompt2
+if /I %input% EQU MO cls&goto startMicroSysUninstallPrompt2
 if /I %input% EQU -+ cls&goto start1
 if /I %input% EQU +- cls&goto start1
 call :menuAuxiliaryCommands
@@ -43445,12 +43698,12 @@ echo         Publicity: Public
 echo            Status: Active
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: ParseHub_R.lnk, ParseHub_I.exe, ParseHub_O.lnk, Octoparse_R.lnk, Octoparse_I.exe, Octoparse_O.lnk
-echo                 +: Playwright_R.lnk with other installation instructions
+echo  Target Filenames: Various
 echo   Additional Info: 
+echo                 +: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for ParseHub/Playwright/Octoparse/Octo Browser ("H/P/O/B"). Input zero ("0") to cancel.
+echo Input the letter for PH/PR/Octoparse/Octo Browser/MicroSys/Helium/SFSS ("H/P/O/B/M/E/F"). Input zero ("0") to cancel.
 echo.
 goto :eof
 :menuWebCrawlersAndScrapers
@@ -43461,6 +43714,13 @@ if /I %input% EQU H goto :eof
 if /I %input% EQU P goto :eof
 if /I %input% EQU O goto :eof
 if /I %input% EQU B goto :eof
+if /I %input% EQU M goto :eof
+if /I %input% EQU E goto :eof
+if /I %input% EQU F goto :eof
+if /I %input% EQU MA goto :eof
+if /I %input% EQU MR goto :eof
+if /I %input% EQU MI goto :eof
+if /I %input% EQU MO goto :eof
 if /I %input% EQU HA set input=19HA&if exist ParseHub_A.lnk (start ParseHub_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU HR set input=19HR&if exist ParseHub_R.lnk (start ParseHub_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU HI set input=19HI&if exist ParseHub_I.exe (start ParseHub_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -43475,6 +43735,62 @@ if /I %input% EQU BA set input=19BA&if exist Octo_Browser_A.lnk (start Octo_Brow
 if /I %input% EQU BR set input=19BR&if exist Octo_Browser_R.lnk (start Octo_Browser_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU BI set input=19BI&if exist Octo_Browser_I.exe (start Octo_Browser_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU BO cls&set input=19BO&goto startUninstallationInstructions
+if /I %input% EQU EA set input=19EA&if exist Helium_Scraper_A.lnk (start Helium_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ER set input=19ER&if exist Helium_Scraper_R.lnk (start Helium_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU EI set input=19EI&if exist Helium_Scraper_I.exe (start Helium_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU EO set input=19EO&if exist Helium_Scraper_O.lnk (start Helium_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FA set input=19FA&if exist Screaming_Frog_SEO_Spider_A.lnk (start Screaming_Frog_SEO_Spider_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FR set input=19FR&if exist Screaming_Frog_SEO_Spider_R.lnk (start Screaming_Frog_SEO_Spider_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FI set input=19FI&if exist Screaming_Frog_SEO_Spider_I.exe (start Screaming_Frog_SEO_Spider_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FO set input=19FO&if exist Screaming_Frog_SEO_Spider_O.lnk (start Screaming_Frog_SEO_Spider_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MA1 set input=19MA1&if exist MicroSys_A1_Keyword_Research_A.lnk (start MicroSys_A1_Keyword_Research_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MA2 set input=19MA2&if exist MicroSys_A1_Sitemap_Generator_A.lnk (start MicroSys_A1_Sitemap_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MA3 set input=19MA3&if exist MicroSys_A1_Website_Analyzer_A.lnk (start MicroSys_A1_Website_Analyzer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MA4 set input=19MA4&if exist MicroSys_A1_Website_Download_A.lnk (start MicroSys_A1_Website_Download_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MA5 set input=19MA5&if exist MicroSys_A1_Website_Scraper_A.lnk (start MicroSys_A1_Website_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MA6 set input=19MA6&if exist MicroSys_A1_Website_Search_Engine_A.lnk (start MicroSys_A1_Website_Search_Engine_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MA7 set input=19MA7&if exist MicroSys_TechSEO360_A.lnk (start MicroSys_TechSEO360_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MAA set input=19MAA&if exist MicroSys_TimeSage_Timesheets_A.lnk (start MicroSys_TimeSage_Timesheets_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MAB set input=19MAB&if exist MicroSys_Automation_Batch_Tools_A.lnk (start MicroSys_Automation_Batch_Tools_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MAC set input=19MAC&if exist MicroSys_Ajour_A.lnk (start MicroSys_Ajour_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MAD set input=19MAD&if exist MicroSys_Corner_A.lnk (start MicroSys_Corner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MAE set input=19MAE&if exist MicroSys_Launcher_A.lnk (start MicroSys_Launcher_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MR1 set input=19MR1&if exist MicroSys_A1_Keyword_Research_R.lnk (start MicroSys_A1_Keyword_Research_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MR2 set input=19MR2&if exist MicroSys_A1_Sitemap_Generator_R.lnk (start MicroSys_A1_Sitemap_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MR3 set input=19MR3&if exist MicroSys_A1_Website_Analyzer_R.lnk (start MicroSys_A1_Website_Analyzer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MR4 set input=19MR4&if exist MicroSys_A1_Website_Download_R.lnk (start MicroSys_A1_Website_Download_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MR5 set input=19MR5&if exist MicroSys_A1_Website_Scraper_R.lnk (start MicroSys_A1_Website_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MR6 set input=19MR6&if exist MicroSys_A1_Website_Search_Engine_R.lnk (start MicroSys_A1_Website_Search_Engine_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MR7 set input=19MR7&if exist MicroSys_TechSEO360_R.lnk (start MicroSys_TechSEO360_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MRA set input=19MRA&if exist MicroSys_TimeSage_Timesheets_R.lnk (start MicroSys_TimeSage_Timesheets_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MRB set input=19MRB&if exist MicroSys_Automation_Batch_Tools_R.lnk (start MicroSys_Automation_Batch_Tools_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MRC set input=19MRC&if exist MicroSys_Ajour_R.lnk (start MicroSys_Ajour_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MRD set input=19MRD&if exist MicroSys_Corner_R.lnk (start MicroSys_Corner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MRE set input=19MRE&if exist MicroSys_Launcher_R.lnk (start MicroSys_Launcher_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MI1 set input=19MI1&if exist MicroSys_A1_Keyword_Research_I.exe (start MicroSys_A1_Keyword_Research_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MI2 set input=19MI2&if exist MicroSys_A1_Sitemap_Generator_I.exe (start MicroSys_A1_Sitemap_Generator_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MI3 set input=19MI3&if exist MicroSys_A1_Website_Analyzer_I.exe (start MicroSys_A1_Website_Analyzer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MI4 set input=19MI4&if exist MicroSys_A1_Website_Download_I.exe (start MicroSys_A1_Website_Download_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MI5 set input=19MI5&if exist MicroSys_A1_Website_Scraper_I.exe (start MicroSys_A1_Website_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MI6 set input=19MI6&if exist MicroSys_A1_Website_Search_Engine_I.exe (start MicroSys_A1_Website_Search_Engine_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MI7 set input=19MI7&if exist MicroSys_TechSEO360_I.exe (start MicroSys_TechSEO360_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MIA set input=19MIA&if exist MicroSys_TimeSage_Timesheets_I.exe (start MicroSys_TimeSage_Timesheets_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MIB set input=19MIB&if exist MicroSys_Automation_Batch_Tools_I.exe (start MicroSys_Automation_Batch_Tools_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MIC set input=19MIC&if exist MicroSys_Ajour_I.exe (start MicroSys_Ajour_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MID set input=19MID&if exist MicroSys_Corner_I.exe (start MicroSys_Corner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MIE set input=19MIE&if exist MicroSys_Launcher_I.exe (start MicroSys_Launcher_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MO1 set input=19MO1&if exist MicroSys_A1_Keyword_Research_O.lnk (start MicroSys_A1_Keyword_Research_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MO2 set input=19MO2&if exist MicroSys_A1_Sitemap_Generator_O.lnk (start MicroSys_A1_Sitemap_Generator_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MO3 set input=19MO3&if exist MicroSys_A1_Website_Analyzer_O.lnk (start MicroSys_A1_Website_Analyzer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MO4 set input=19MO4&if exist MicroSys_A1_Website_Download_O.lnk (start MicroSys_A1_Website_Download_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MO5 set input=19MO5&if exist MicroSys_A1_Website_Scraper_O.lnk (start MicroSys_A1_Website_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MO6 set input=19MO6&if exist MicroSys_A1_Website_Search_Engine_O.lnk (start MicroSys_A1_Website_Search_Engine_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MO7 set input=19MO7&if exist MicroSys_TechSEO360_O.lnk (start MicroSys_TechSEO360_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MOA set input=19MOA&if exist MicroSys_TimeSage_Timesheets_O.lnk (start MicroSys_TimeSage_Timesheets_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MOB set input=19MOB&if exist MicroSys_Automation_Batch_Tools_O.lnk (start MicroSys_Automation_Batch_Tools_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MOC set input=19MOC&if exist MicroSys_Ajour_O.lnk (start MicroSys_Ajour_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MOD set input=19MOD&if exist MicroSys_Corner_O.lnk (start MicroSys_Corner_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MOE set input=19MOE&if exist MicroSys_Launcher_O.lnk (start MicroSys_Launcher_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startParseHubPrompt1
 call :banner
@@ -43781,6 +44097,897 @@ if /I %input% EQU A set input=19BA&if exist Octo_Browser_A.lnk (start Octo_Brows
 if /I %input% EQU R set input=19BR&if exist Octo_Browser_R.lnk (start Octo_Browser_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU I set input=19BI&if exist Octo_Browser_I.exe (start Octo_Browser_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O cls&set input=19BO&goto startUninstallationInstructions
+goto :eof
+:startMicroSysPrompt1
+call :banner
+call :menuMicroSysPrompt
+call :menuMicroSys
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPrompt
+if /I %input% EQU A cls&goto startMicroSysRunAdminPromptA
+if /I %input% EQU R cls&goto startMicroSysRunPromptA
+if /I %input% EQU I cls&goto startMicroSysInstallPromptA
+if /I %input% EQU O cls&goto startMicroSysUninstallPromptA
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysPrompt1
+:startMicroSysPrompt2
+call :banner
+call :menuMicroSysPrompt
+call :menuMicroSys
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPromptDialerMode
+if /I %input% EQU A cls&goto startMicroSysRunAdminPromptB
+if /I %input% EQU R cls&goto startMicroSysRunPromptB
+if /I %input% EQU I cls&goto startMicroSysInstallPromptB
+if /I %input% EQU O cls&goto startMicroSysUninstallPromptB
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysPrompt2
+:startMicroSysPromptSubDialerMode
+call :banner
+call :menuMicroSysPrompt
+call :menuMicroSys
+if /I %input% EQU 0 cls&goto start1
+if /I %input% EQU A cls&goto startMicroSysRunAdminPromptC
+if /I %input% EQU R cls&goto startMicroSysRunPromptC
+if /I %input% EQU I cls&goto startMicroSysInstallPromptC
+if /I %input% EQU O cls&goto startMicroSysUninstallPromptC
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysPromptSubDialerMode
+:startMicroSysPromptDialerMode
+call :banner
+call :menuMicroSysPrompt
+call :menuMicroSys
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU A cls&goto startMicroSysRunAdminPromptD
+if /I %input% EQU R cls&goto startMicroSysRunPromptD
+if /I %input% EQU I cls&goto startMicroSysInstallPromptD
+if /I %input% EQU O cls&goto startMicroSysUninstallPromptD
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysPromptDialerMode
+:menuMicroSysPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Henning Schulz/Micro-Sys ApS
+echo     Software Type: A1 Webmaster and SEO Tools Suite
+echo          Category: Trialware/Freeware for Personal Use only
+echo      License Type: Proprietary
+echo           Website: https://www.microsystools.com/
+echo  Founded/Released: 1997
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Various
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall a particular MicroSys program ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuMicroSys
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A goto :eof
+if /I %input% EQU R goto :eof
+if /I %input% EQU I goto :eof
+if /I %input% EQU O goto :eof
+if /I %input% EQU A1 set input=19MA1&if exist MicroSys_A1_Keyword_Research_A.lnk (start MicroSys_A1_Keyword_Research_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A2 set input=19MA2&if exist MicroSys_A1_Sitemap_Generator_A.lnk (start MicroSys_A1_Sitemap_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A3 set input=19MA3&if exist MicroSys_A1_Website_Analyzer_A.lnk (start MicroSys_A1_Website_Analyzer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A4 set input=19MA4&if exist MicroSys_A1_Website_Download_A.lnk (start MicroSys_A1_Website_Download_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A5 set input=19MA5&if exist MicroSys_A1_Website_Scraper_A.lnk (start MicroSys_A1_Website_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A6 set input=19MA6&if exist MicroSys_A1_Website_Search_Engine_A.lnk (start MicroSys_A1_Website_Search_Engine_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A7 set input=19MA7&if exist MicroSys_TechSEO360_A.lnk (start MicroSys_TechSEO360_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AA set input=19MAA&if exist MicroSys_TimeSage_Timesheets_A.lnk (start MicroSys_TimeSage_Timesheets_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AB set input=19MAB&if exist MicroSys_Automation_Batch_Tools_A.lnk (start MicroSys_Automation_Batch_Tools_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AC set input=19MAC&if exist MicroSys_Ajour_A.lnk (start MicroSys_Ajour_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AD set input=19MAD&if exist MicroSys_Corner_A.lnk (start MicroSys_Corner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AE set input=19MAE&if exist MicroSys_Launcher_A.lnk (start MicroSys_Launcher_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R1 set input=19MR1&if exist MicroSys_A1_Keyword_Research_R.lnk (start MicroSys_A1_Keyword_Research_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R2 set input=19MR2&if exist MicroSys_A1_Sitemap_Generator_R.lnk (start MicroSys_A1_Sitemap_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R3 set input=19MR3&if exist MicroSys_A1_Website_Analyzer_R.lnk (start MicroSys_A1_Website_Analyzer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R4 set input=19MR4&if exist MicroSys_A1_Website_Download_R.lnk (start MicroSys_A1_Website_Download_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R5 set input=19MR5&if exist MicroSys_A1_Website_Scraper_R.lnk (start MicroSys_A1_Website_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R6 set input=19MR6&if exist MicroSys_A1_Website_Search_Engine_R.lnk (start MicroSys_A1_Website_Search_Engine_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R7 set input=19MR7&if exist MicroSys_TechSEO360_R.lnk (start MicroSys_TechSEO360_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RA set input=19MRA&if exist MicroSys_TimeSage_Timesheets_R.lnk (start MicroSys_TimeSage_Timesheets_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RB set input=19MRB&if exist MicroSys_Automation_Batch_Tools_R.lnk (start MicroSys_Automation_Batch_Tools_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RC set input=19MRC&if exist MicroSys_Ajour_R.lnk (start MicroSys_Ajour_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RD set input=19MRD&if exist MicroSys_Corner_R.lnk (start MicroSys_Corner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RE set input=19MRE&if exist MicroSys_Launcher_R.lnk (start MicroSys_Launcher_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I1 set input=19MI1&if exist MicroSys_A1_Keyword_Research_I.exe (start MicroSys_A1_Keyword_Research_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I2 set input=19MI2&if exist MicroSys_A1_Sitemap_Generator_I.exe (start MicroSys_A1_Sitemap_Generator_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I3 set input=19MI3&if exist MicroSys_A1_Website_Analyzer_I.exe (start MicroSys_A1_Website_Analyzer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I4 set input=19MI4&if exist MicroSys_A1_Website_Download_I.exe (start MicroSys_A1_Website_Download_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I5 set input=19MI5&if exist MicroSys_A1_Website_Scraper_I.exe (start MicroSys_A1_Website_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I6 set input=19MI6&if exist MicroSys_A1_Website_Search_Engine_I.exe (start MicroSys_A1_Website_Search_Engine_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I7 set input=19MI7&if exist MicroSys_TechSEO360_I.exe (start MicroSys_TechSEO360_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IA set input=19MIA&if exist MicroSys_TimeSage_Timesheets_I.exe (start MicroSys_TimeSage_Timesheets_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IB set input=19MIB&if exist MicroSys_Automation_Batch_Tools_I.exe (start MicroSys_Automation_Batch_Tools_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IC set input=19MIC&if exist MicroSys_Ajour_I.exe (start MicroSys_Ajour_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ID set input=19MID&if exist MicroSys_Corner_I.exe (start MicroSys_Corner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU IE set input=19MIE&if exist MicroSys_Launcher_I.exe (start MicroSys_Launcher_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O1 set input=19MO1&if exist MicroSys_A1_Keyword_Research_O.lnk (start MicroSys_A1_Keyword_Research_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O2 set input=19MO2&if exist MicroSys_A1_Sitemap_Generator_O.lnk (start MicroSys_A1_Sitemap_Generator_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O3 set input=19MO3&if exist MicroSys_A1_Website_Analyzer_O.lnk (start MicroSys_A1_Website_Analyzer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O4 set input=19MO4&if exist MicroSys_A1_Website_Download_O.lnk (start MicroSys_A1_Website_Download_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O5 set input=19MO5&if exist MicroSys_A1_Website_Scraper_O.lnk (start MicroSys_A1_Website_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O6 set input=19MO6&if exist MicroSys_A1_Website_Search_Engine_O.lnk (start MicroSys_A1_Website_Search_Engine_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O7 set input=19MO7&if exist MicroSys_TechSEO360_O.lnk (start MicroSys_TechSEO360_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OA set input=19MOA&if exist MicroSys_TimeSage_Timesheets_O.lnk (start MicroSys_TimeSage_Timesheets_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OB set input=19MOB&if exist MicroSys_Automation_Batch_Tools_O.lnk (start MicroSys_Automation_Batch_Tools_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OC set input=19MOC&if exist MicroSys_Ajour_O.lnk (start MicroSys_Ajour_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OD set input=19MOD&if exist MicroSys_Corner_O.lnk (start MicroSys_Corner_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU OE set input=19MOE&if exist MicroSys_Launcher_O.lnk (start MicroSys_Launcher_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMicroSysRunAdminPromptA
+call :banner
+call :menuMicroSysRunAdminPrompt
+call :menuMicroSysRunAdmin
+if /I %input% EQU 0 cls&goto startMicroSysPrompt1
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunAdminPromptA
+:startMicroSysRunAdminPromptB
+call :banner
+call :menuMicroSysRunAdminPrompt
+call :menuMicroSysRunAdmin
+if /I %input% EQU 0 cls&goto startMicroSysPrompt2
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunAdminPromptB
+:startMicroSysRunAdminPromptC
+call :banner
+call :menuMicroSysRunAdminPrompt
+call :menuMicroSysRunAdmin
+if /I %input% EQU 0 cls&goto startMicroSysPromptSubDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunAdminPromptC
+:startMicroSysRunAdminPromptD
+call :banner
+call :menuMicroSysRunAdminPrompt
+call :menuMicroSysRunAdmin
+if /I %input% EQU 0 cls&goto startMicroSysPromptDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunAdminPromptD
+:startMicroSysRunAdminPrompt1
+call :banner
+call :menuMicroSysRunAdminPrompt
+call :menuMicroSysRunAdmin
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPrompt
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunAdminPrompt1
+:startMicroSysRunAdminPrompt2
+call :banner
+call :menuMicroSysRunAdminPrompt
+call :menuMicroSysRunAdmin
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPromptDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunAdminPrompt2
+:startMicroSysRunAdminPromptSubDialerMode
+call :banner
+call :menuMicroSysRunAdminPrompt
+call :menuMicroSysRunAdmin
+if /I %input% EQU 0 cls&goto start1
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunAdminPromptSubDialerMode
+:startMicroSysRunAdminPromptDialerMode
+call :banner
+call :menuMicroSysRunAdminPrompt
+call :menuMicroSysRunAdmin
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunAdminPromptDialerMode
+:menuMicroSysRunAdminPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Henning Schulz/Micro-Sys ApS
+echo     Software Type: A1 Webmaster and SEO Tools Suite
+echo          Category: Trialware/Freeware for Personal Use only
+echo      License Type: Proprietary
+echo           Website: https://www.microsystools.com/
+echo  Founded/Released: 1997
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: MicroSys_{ProgramName}_A.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the number to administrate a specific MicroSys program. Input zero ("0") to cancel.
+echo.
+echo (1): MicroSys A1 Keyword Research
+echo (2): MicroSys A1 Sitemap Generator
+echo (3): MicroSys A1 Website Analyzer
+echo (4): MicroSys A1 Website Download
+echo (5): MicroSys A1 Website Scraper
+echo (6): MicroSys A1 Website Search Engine
+echo (7): MicroSys TechSEO360
+echo (A): MicroSys TimeSage Timesheets
+echo (B): MicroSys Automation Batch Tools
+echo (C): MicroSys Ajour*
+echo (D): MicroSys Corner*
+echo (E): MicroSys Launcher
+echo.
+echo * = Freeware for Personal Use only
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuMicroSysRunAdmin
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU 1 set input=19MA1&if exist MicroSys_A1_Keyword_Research_A.lnk (start MicroSys_A1_Keyword_Research_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2 set input=19MA2&if exist MicroSys_A1_Sitemap_Generator_A.lnk (start MicroSys_A1_Sitemap_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3 set input=19MA3&if exist MicroSys_A1_Website_Analyzer_A.lnk (start MicroSys_A1_Website_Analyzer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4 set input=19MA4&if exist MicroSys_A1_Website_Download_A.lnk (start MicroSys_A1_Website_Download_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5 set input=19MA5&if exist MicroSys_A1_Website_Scraper_A.lnk (start MicroSys_A1_Website_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 6 set input=19MA6&if exist MicroSys_A1_Website_Search_Engine_A.lnk (start MicroSys_A1_Website_Search_Engine_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7 set input=19MA7&if exist MicroSys_TechSEO360_A.lnk (start MicroSys_TechSEO360_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A set input=19MAA&if exist MicroSys_TimeSage_Timesheets_A.lnk (start MicroSys_TimeSage_Timesheets_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU B set input=19MAB&if exist MicroSys_Automation_Batch_Tools_A.lnk (start MicroSys_Automation_Batch_Tools_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU C set input=19MAC&if exist MicroSys_Ajour_A.lnk (start MicroSys_Ajour_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU D set input=19MAD&if exist MicroSys_Corner_A.lnk (start MicroSys_Corner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU E set input=19MAE&if exist MicroSys_Launcher_A.lnk (start MicroSys_Launcher_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMicroSysRunPromptA
+call :banner
+call :menuMicroSysRunPrompt
+call :menuMicroSysRun
+if /I %input% EQU 0 cls&goto startMicroSysPrompt1
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunPromptA
+:startMicroSysRunPromptB
+call :banner
+call :menuMicroSysRunPrompt
+call :menuMicroSysRun
+if /I %input% EQU 0 cls&goto startMicroSysPrompt2
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunPromptB
+:startMicroSysRunPromptC
+call :banner
+call :menuMicroSysRunPrompt
+call :menuMicroSysRun
+if /I %input% EQU 0 cls&goto startMicroSysPromptSubDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunPromptC
+:startMicroSysRunPromptD
+call :banner
+call :menuMicroSysRunPrompt
+call :menuMicroSysRun
+if /I %input% EQU 0 cls&goto startMicroSysPromptDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunPromptD
+:startMicroSysRunPrompt1
+call :banner
+call :menuMicroSysRunPrompt
+call :menuMicroSysRun
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPrompt
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunPrompt1
+:startMicroSysRunPrompt2
+call :banner
+call :menuMicroSysRunPrompt
+call :menuMicroSysRun
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPromptDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunPrompt2
+:startMicroSysRunPromptSubDialerMode
+call :banner
+call :menuMicroSysRunPrompt
+call :menuMicroSysRun
+if /I %input% EQU 0 cls&goto start1
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunPromptSubDialerMode
+:startMicroSysRunPromptDialerMode
+call :banner
+call :menuMicroSysRunPrompt
+call :menuMicroSysRun
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysRunPromptDialerMode
+:menuMicroSysRunPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Henning Schulz/Micro-Sys ApS
+echo     Software Type: A1 Webmaster and SEO Tools Suite
+echo          Category: Trialware/Freeware for Personal Use only
+echo      License Type: Proprietary
+echo           Website: https://www.microsystools.com/
+echo  Founded/Released: 1997
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: MicroSys_{ProgramName}_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the number to run a specific MicroSys program. Input zero ("0") to cancel.
+echo.
+echo (1): MicroSys A1 Keyword Research
+echo (2): MicroSys A1 Sitemap Generator
+echo (3): MicroSys A1 Website Analyzer
+echo (4): MicroSys A1 Website Download
+echo (5): MicroSys A1 Website Scraper
+echo (6): MicroSys A1 Website Search Engine
+echo (7): MicroSys TechSEO360
+echo (A): MicroSys TimeSage Timesheets
+echo (B): MicroSys Automation Batch Tools
+echo (C): MicroSys Ajour*
+echo (D): MicroSys Corner*
+echo (E): MicroSys Launcher
+echo.
+echo * = Freeware for Personal Use only
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuMicroSysRun
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU 1 set input=19MR1&if exist MicroSys_A1_Keyword_Research_R.lnk (start MicroSys_A1_Keyword_Research_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2 set input=19MR2&if exist MicroSys_A1_Sitemap_Generator_R.lnk (start MicroSys_A1_Sitemap_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3 set input=19MR3&if exist MicroSys_A1_Website_Analyzer_R.lnk (start MicroSys_A1_Website_Analyzer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4 set input=19MR4&if exist MicroSys_A1_Website_Download_R.lnk (start MicroSys_A1_Website_Download_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5 set input=19MR5&if exist MicroSys_A1_Website_Scraper_R.lnk (start MicroSys_A1_Website_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 6 set input=19MR6&if exist MicroSys_A1_Website_Search_Engine_R.lnk (start MicroSys_A1_Website_Search_Engine_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7 set input=19MR7&if exist MicroSys_TechSEO360_R.lnk (start MicroSys_TechSEO360_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A set input=19MRA&if exist MicroSys_TimeSage_Timesheets_R.lnk (start MicroSys_TimeSage_Timesheets_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU B set input=19MRB&if exist MicroSys_Automation_Batch_Tools_R.lnk (start MicroSys_Automation_Batch_Tools_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU C set input=19MRC&if exist MicroSys_Ajour_R.lnk (start MicroSys_Ajour_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU D set input=19MRD&if exist MicroSys_Corner_R.lnk (start MicroSys_Corner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU E set input=19MRE&if exist MicroSys_Launcher_R.lnk (start MicroSys_Launcher_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMicroSysInstallPromptA
+call :banner
+call :menuMicroSysInstallPrompt
+call :menuMicroSysInstall
+if /I %input% EQU 0 cls&goto startMicroSysPrompt1
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysInstallPromptA
+:startMicroSysInstallPromptB
+call :banner
+call :menuMicroSysInstallPrompt
+call :menuMicroSysInstall
+if /I %input% EQU 0 cls&goto startMicroSysPrompt2
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysInstallPromptB
+:startMicroSysInstallPromptC
+call :banner
+call :menuMicroSysInstallPrompt
+call :menuMicroSysInstall
+if /I %input% EQU 0 cls&goto startMicroSysPromptSubDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysInstallPromptC
+:startMicroSysInstallPromptD
+call :banner
+call :menuMicroSysInstallPrompt
+call :menuMicroSysInstall
+if /I %input% EQU 0 cls&goto startMicroSysPromptDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysInstallPromptD
+:startMicroSysInstallPrompt1
+call :banner
+call :menuMicroSysInstallPrompt
+call :menuMicroSysInstall
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPrompt
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysInstallPrompt1
+:startMicroSysInstallPrompt2
+call :banner
+call :menuMicroSysInstallPrompt
+call :menuMicroSysInstall
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPromptDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysInstallPrompt2
+:startMicroSysInstallPromptSubDialerMode
+call :banner
+call :menuMicroSysInstallPrompt
+call :menuMicroSysInstall
+if /I %input% EQU 0 cls&goto start1
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysInstallPromptSubDialerMode
+:startMicroSysInstallPromptDialerMode
+call :banner
+call :menuMicroSysInstallPrompt
+call :menuMicroSysInstall
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysInstallPromptDialerMode
+:menuMicroSysInstallPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Henning Schulz/Micro-Sys ApS
+echo     Software Type: A1 Webmaster and SEO Tools Suite
+echo          Category: Trialware/Freeware for Personal Use only
+echo      License Type: Proprietary
+echo           Website: https://www.microsystools.com/
+echo  Founded/Released: 1997
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: MicroSys_{ProgramName}_I.exe
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the number to install a specific MicroSys program. Input zero ("0") to cancel.
+echo.
+echo (1): MicroSys A1 Keyword Research
+echo (2): MicroSys A1 Sitemap Generator
+echo (3): MicroSys A1 Website Analyzer
+echo (4): MicroSys A1 Website Download
+echo (5): MicroSys A1 Website Scraper
+echo (6): MicroSys A1 Website Search Engine
+echo (7): MicroSys TechSEO360
+echo (A): MicroSys TimeSage Timesheets
+echo (B): MicroSys Automation Batch Tools
+echo (C): MicroSys Ajour*
+echo (D): MicroSys Corner*
+echo (E): MicroSys Launcher
+echo.
+echo * = Freeware for Personal Use only
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuMicroSysInstall
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU 1 set input=19MI1&if exist MicroSys_A1_Keyword_Research_I.exe (start MicroSys_A1_Keyword_Research_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2 set input=19MI2&if exist MicroSys_A1_Sitemap_Generator_I.exe (start MicroSys_A1_Sitemap_Generator_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3 set input=19MI3&if exist MicroSys_A1_Website_Analyzer_I.exe (start MicroSys_A1_Website_Analyzer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4 set input=19MI4&if exist MicroSys_A1_Website_Download_I.exe (start MicroSys_A1_Website_Download_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5 set input=19MI5&if exist MicroSys_A1_Website_Scraper_I.exe (start MicroSys_A1_Website_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 6 set input=19MI6&if exist MicroSys_A1_Website_Search_Engine_I.exe (start MicroSys_A1_Website_Search_Engine_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7 set input=19MI7&if exist MicroSys_TechSEO360_I.exe (start MicroSys_TechSEO360_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A set input=19MIA&if exist MicroSys_TimeSage_Timesheets_I.exe (start MicroSys_TimeSage_Timesheets_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU B set input=19MIB&if exist MicroSys_Automation_Batch_Tools_I.exe (start MicroSys_Automation_Batch_Tools_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU C set input=19MIC&if exist MicroSys_Ajour_I.exe (start MicroSys_Ajour_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU D set input=19MID&if exist MicroSys_Corner_I.exe (start MicroSys_Corner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU E set input=19MIE&if exist MicroSys_Launcher_I.exe (start MicroSys_Launcher_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startMicroSysUninstallPromptA
+call :banner
+call :menuMicroSysUninstallPrompt
+call :menuMicroSysUninstall
+if /I %input% EQU 0 cls&goto startMicroSysPrompt1
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysUninstallPromptA
+:startMicroSysUninstallPromptB
+call :banner
+call :menuMicroSysUninstallPrompt
+call :menuMicroSysUninstall
+if /I %input% EQU 0 cls&goto startMicroSysPrompt2
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysUninstallPromptB
+:startMicroSysUninstallPromptC
+call :banner
+call :menuMicroSysUninstallPrompt
+call :menuMicroSysUninstall
+if /I %input% EQU 0 cls&goto startMicroSysPromptSubDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysUninstallPromptC
+:startMicroSysUninstallPromptD
+call :banner
+call :menuMicroSysUninstallPrompt
+call :menuMicroSysUninstall
+if /I %input% EQU 0 cls&goto startMicroSysPromptDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysUninstallPromptD
+:startMicroSysUninstallPrompt1
+call :banner
+call :menuMicroSysUninstallPrompt
+call :menuMicroSysUninstall
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPrompt
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysUninstallPrompt1
+:startMicroSysUninstallPrompt2
+call :banner
+call :menuMicroSysUninstallPrompt
+call :menuMicroSysUninstall
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPromptDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysUninstallPrompt2
+:startMicroSysUninstallPromptSubDialerMode
+call :banner
+call :menuMicroSysUninstallPrompt
+call :menuMicroSysUninstall
+if /I %input% EQU 0 cls&goto start1
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysUninstallPromptSubDialerMode
+:startMicroSysUninstallPromptDialerMode
+call :banner
+call :menuMicroSysUninstallPrompt
+call :menuMicroSysUninstall
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMicroSysUninstallPromptDialerMode
+:menuMicroSysUninstallPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Henning Schulz/Micro-Sys ApS
+echo     Software Type: A1 Webmaster and SEO Tools Suite
+echo          Category: Trialware/Freeware for Personal Use only
+echo      License Type: Proprietary
+echo           Website: https://www.microsystools.com/
+echo  Founded/Released: 1997
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: MicroSys_{ProgramName}_O.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the number to uninstall a specific MicroSys program. Input zero ("0") to cancel.
+echo.
+echo (1): MicroSys A1 Keyword Research
+echo (2): MicroSys A1 Sitemap Generator
+echo (3): MicroSys A1 Website Analyzer
+echo (4): MicroSys A1 Website Download
+echo (5): MicroSys A1 Website Scraper
+echo (6): MicroSys A1 Website Search Engine
+echo (7): MicroSys TechSEO360
+echo (A): MicroSys TimeSage Timesheets
+echo (B): MicroSys Automation Batch Tools
+echo (C): MicroSys Ajour*
+echo (D): MicroSys Corner*
+echo (E): MicroSys Launcher
+echo.
+echo * = Freeware for Personal Use only
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuMicroSysUninstall
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU 1 set input=19MO1&if exist MicroSys_A1_Keyword_Research_O.lnk (start MicroSys_A1_Keyword_Research_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2 set input=19MO2&if exist MicroSys_A1_Sitemap_Generator_O.lnk (start MicroSys_A1_Sitemap_Generator_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3 set input=19MO3&if exist MicroSys_A1_Website_Analyzer_O.lnk (start MicroSys_A1_Website_Analyzer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4 set input=19MO4&if exist MicroSys_A1_Website_Download_O.lnk (start MicroSys_A1_Website_Download_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 5 set input=19MO5&if exist MicroSys_A1_Website_Scraper_O.lnk (start MicroSys_A1_Website_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 6 set input=19MO6&if exist MicroSys_A1_Website_Search_Engine_O.lnk (start MicroSys_A1_Website_Search_Engine_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7 set input=19MO7&if exist MicroSys_TechSEO360_O.lnk (start MicroSys_TechSEO360_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU A set input=19MOA&if exist MicroSys_TimeSage_Timesheets_O.lnk (start MicroSys_TimeSage_Timesheets_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU B set input=19MOB&if exist MicroSys_Automation_Batch_Tools_O.lnk (start MicroSys_Automation_Batch_Tools_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU C set input=19MOC&if exist MicroSys_Ajour_O.lnk (start MicroSys_Ajour_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU D set input=19MOD&if exist MicroSys_Corner_O.lnk (start MicroSys_Corner_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU E set input=19MOE&if exist MicroSys_Launcher_O.lnk (start MicroSys_Launcher_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startHeliumScraperPrompt1
+call :banner
+call :menuHeliumScraperPrompt
+call :menuHeliumScraper
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPrompt
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHeliumScraperPrompt1
+:startHeliumScraperPrompt2
+call :banner
+call :menuHeliumScraperPrompt
+call :menuHeliumScraper
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPromptDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHeliumScraperPrompt2
+:startHeliumScraperPromptSubDialerMode
+call :banner
+call :menuHeliumScraperPrompt
+call :menuHeliumScraper
+if /I %input% EQU 0 cls&goto start1
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHeliumScraperPromptSubDialerMode
+:startHeliumScraperPromptDialerMode
+call :banner
+call :menuHeliumScraperPrompt
+call :menuHeliumScraper
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHeliumScraperPromptDialerMode
+:menuHeliumScraperPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Helium Software
+echo     Software Type: Powerful Point ^& Click Web Scraper
+echo          Category: Trialware
+echo      License Type: Proprietary
+echo           Website: https://www.heliumscraper.com/
+echo  Founded/Released: 02/21/2011
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Helium_Scraper_R.lnk, Helium_Scraper_I.exe, Helium_Scraper_O.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall Helium Web Scraper ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuHeliumScraper
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=19EA&if exist Helium_Scraper_A.lnk (start Helium_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=19ER&if exist Helium_Scraper_R.lnk (start Helium_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=19EI&if exist Helium_Scraper_I.exe (start Helium_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=19EO&if exist Helium_Scraper_O.lnk (start Helium_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startScreamingFrogSEOspiderPrompt1
+call :banner
+call :menuScreamingFrogSEOspiderPrompt
+call :menuScreamingFrogSEOspider
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPrompt
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startScreamingFrogSEOspiderPrompt1
+:startScreamingFrogSEOspiderPrompt2
+call :banner
+call :menuScreamingFrogSEOspiderPrompt
+call :menuScreamingFrogSEOspider
+if /I %input% EQU 0 cls&goto startWebCrawlersAndScrapersPromptDialerMode
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startScreamingFrogSEOspiderPrompt2
+:startScreamingFrogSEOspiderPromptSubDialerMode
+call :banner
+call :menuScreamingFrogSEOspiderPrompt
+call :menuScreamingFrogSEOspider
+if /I %input% EQU 0 cls&goto start1
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startScreamingFrogSEOspiderPromptSubDialerMode
+:startScreamingFrogSEOspiderPromptDialerMode
+call :banner
+call :menuScreamingFrogSEOspiderPrompt
+call :menuScreamingFrogSEOspider
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start1
+if /I %input% EQU +- cls&goto start1
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startScreamingFrogSEOspiderPromptDialerMode
+:menuScreamingFrogSEOspiderPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Screaming Frog, Ltd.
+echo     Software Type: Industry-Leading, Desktop-Based Website Crawler used by SEO Professionals
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.screamingfrog.co.uk/seo-spider/
+echo  Founded/Released: 11/23/2010
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Screaming_Frog_SEO_Spider_R.lnk, Screaming_Frog_SEO_Spider_I.exe, Screaming_Frog_SEO_Spider_O.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall Screaming Frog SEO Spider ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuScreamingFrogSEOspider
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=19FA&if exist Screaming_Frog_SEO_Spider_A.lnk (start Screaming_Frog_SEO_Spider_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=19FR&if exist Screaming_Frog_SEO_Spider_R.lnk (start Screaming_Frog_SEO_Spider_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=19FI&if exist Screaming_Frog_SEO_Spider_I.exe (start Screaming_Frog_SEO_Spider_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=19FO&if exist Screaming_Frog_SEO_Spider_O.lnk (start Screaming_Frog_SEO_Spider_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :: Section 2
 :start2
@@ -59571,10 +60778,13 @@ if /I %input% EQU 7G cls&goto startSnagitPromptSubDialerMode
 if /I %input% EQU 7P cls&goto startPhotolinePromptSubDialerMode
 if /I %input% EQU 7D cls&goto startPureDataPromptSubDialerMode
 if /I %input% EQU 7V cls&goto startVLCpromptSubDialerMode
+if /I %input% EQU 7W cls&goto startWinampPromptSubDialerMode
+if /I %input% EQU 7F cls&goto startClownfishPromptSubDialerMode
 if /I %input% EQU 8B cls&goto startBlenderPromptSubDialerMode
 if /I %input% EQU 8C cls&goto startCascadeurPromptSubDialerMode
 if /I %input% EQU 8D cls&goto startDaVinciResolvePromptSubDialerMode
 if /I %input% EQU 8E cls&goto startRemocappStudioPromptSubDialerMode
+if /I %input% EQU 8F cls&goto startFaceswapPromptSubDialerMode
 if /I %input% EQU 8K cls&goto startRokokoStudioPromptSubDialerMode
 if /I %input% EQU 9C cls&goto startSymetrixComposerPromptSubDialerMode
 if /I %input% EQU 9S cls&goto startSymetrixSymVuePromptSubDialerMode
@@ -59667,10 +60877,18 @@ if /I %input% EQU 7VA set input=57VA&if exist VLC_Media_Player_A.lnk (start VLC_
 if /I %input% EQU 7VR set input=57VR&if exist VLC_Media_Player_R.lnk (start VLC_Media_Player_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 7VI set input=57VI&if exist VLC_Media_Player_I.exe (start VLC_Media_Player_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 7VO set input=57VO&if exist VLC_Media_Player_O.lnk (start VLC_Media_Player_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7WA set input=57WA&if exist Winamp_A.lnk (start Winamp_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7WR set input=57WR&if exist Winamp_R.lnk (start Winamp_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7WI set input=57WI&if exist Winamp_I.exe (start Winamp_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7WO set input=57WO&if exist Winamp_O.lnk (start Winamp_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FA cls&goto startClownfishRunAdminPromptSubDialerMode
+if /I %input% EQU 7FR cls&goto startClownfishRunPromptSubDialerMode
+if /I %input% EQU 7FI set input=57FI&if exist Clownfish_I.exe (start Clownfish_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FO set input=57FO&if exist Clownfish_O.lnk (start Clownfish_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8BA set input=58BA&if exist Blender_A.lnk (start Blender_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8BR set input=58BR&if exist Blender_R.lnk (start Blender_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 8BI set input=58BI&if exist Blender_I.exe (start Blender_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 8BO cls&set input=58BO&goto startUninstallationInstructions
+if /I %input% EQU 8BI set input=58BI&if exist Blender_I.msi (start Blender_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8BO set input=58BO&if exist Blender_I.msi (start Blender_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8CA set input=58CA&if exist Cascadeur_A.lnk (start Cascadeur_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8CR set input=58CR&if exist Cascadeur_R.lnk (start Cascadeur_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8CI set input=58CI&if exist Cascadeur_I.exe (start Cascadeur_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -59683,6 +60901,10 @@ if /I %input% EQU 8EA set input=58EA&if exist Remocapp_Studio_A.lnk (start Remoc
 if /I %input% EQU 8ER set input=58ER&if exist Remocapp_Studio_R.lnk (start Remocapp_Studio_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8EI set input=58EI&if exist Remocapp_Studio_I.exe (start Remocapp_Studio_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8EO set input=58EO&if exist Remocapp_Studio_O.lnk (start Remocapp_Studio_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8FA set input=58FA&if exist Faceswap_A.lnk (start Faceswap_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8FR set input=58FR&if exist Faceswap_R.lnk (start Faceswap_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8FI set input=58FI&if exist Faceswap_I.exe (start Faceswap_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 8FO cls&set input=58FO&goto startUninstallationInstructions
 if /I %input% EQU 8KA set input=58KA&if exist Rokoko_Studio_A.lnk (start Rokoko_Studio_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8KR set input=58KR&if exist Rokoko_Studio_R.lnk (start Rokoko_Studio_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 8KI set input=58KI&if exist Rokoko_Studio_I.exe (start Rokoko_Studio_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -59920,6 +61142,14 @@ if /I %input% EQU 4DIW set input=54DIW&if exist Adobe_Prelude_I.lnk (start Adobe
 if /I %input% EQU 4DIX set input=54DIX&if exist Adobe_RoboHelp_I.lnk (start Adobe_RoboHelp_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4DIY set input=54DIY&if exist Adobe_SpeedGrade_I.lnk (start Adobe_SpeedGrade_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4DIZ set input=54DIZ&if exist Adobe_XD_Y.WWW (start Adobe_XD_Y.WWW&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FAM set input=57FAM&if exist Clownfish_A.lnk (start Clownfish_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FAP set input=57FAP&if exist Clownfish_Push2Talk_A.lnk (start Clownfish_Push2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FAS set input=57FAS&if exist Clownfish_SoundBoard_A.lnk (start Clownfish_SoundBoard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FAW set input=57FAW&if exist Clownfish_Win2Talk_A.lnk (start Clownfish_Win2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FRM set input=57FRM&if exist Clownfish_R.lnk (start Clownfish_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FRP set input=57FRP&if exist Clownfish_Push2Talk_R.lnk (start Clownfish_Push2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FRS set input=57FRS&if exist Clownfish_SoundBoard_R.lnk (start Clownfish_SoundBoard_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 7FRW set input=57FRW&if exist Clownfish_Win2Talk_R.lnk (start Clownfish_Win2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startIDAninjaRelyzeAndAndroidStudioPrompt
 call :banner
@@ -63992,6 +65222,10 @@ if /I %input% EQU G cls&goto startSnagitPrompt1
 if /I %input% EQU P cls&goto startPhotolinePrompt1
 if /I %input% EQU D cls&goto startPureDataPrompt1
 if /I %input% EQU V cls&goto startVLCprompt1
+if /I %input% EQU W cls&goto startWinampPrompt1
+if /I %input% EQU F cls&goto startClownfishPrompt1
+if /I %input% EQU FA cls&goto startClownfishRunAdminPrompt1
+if /I %input% EQU FR cls&goto startClownfishRunPrompt1
 if /I %input% EQU -+ cls&goto start5
 if /I %input% EQU +- cls&goto start5
 call :menuAuxiliaryCommands
@@ -64011,6 +65245,10 @@ if /I %input% EQU G cls&goto startSnagitPrompt2
 if /I %input% EQU P cls&goto startPhotolinePrompt2
 if /I %input% EQU D cls&goto startPureDataPrompt2
 if /I %input% EQU V cls&goto startVLCprompt2
+if /I %input% EQU W cls&goto startWinampPrompt2
+if /I %input% EQU F cls&goto startClownfishPrompt2
+if /I %input% EQU FA cls&goto startClownfishRunAdminPrompt2
+if /I %input% EQU FR cls&goto startClownfishRunPrompt2
 if /I %input% EQU -+ cls&goto start5
 if /I %input% EQU +- cls&goto start5
 call :menuAuxiliaryCommands
@@ -64030,12 +65268,12 @@ echo         Publicity: Public
 echo            Status: Active
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: Asperite_{R/O}.lnk, Asperite_I.exe, OBS_Studio_{R/O}.lnk, OBS_Studio_I.exe,
-echo                 +: Camtasia_R.lnk, Camtasia_I.exe, Snagit_R.lnk, Snagit_I.exe, Photoline_{R/O}.lnk, Photoline_I.exe,
-echo                 +: Pure_Data_{R/O}.lnk, Pure_Data_I.exe, VLC_Media_Player_{R/O}.lnk, VLC_Media_Player_I.exe
+echo  Target Filenames: Various
+echo   Additional Info: 
+echo                 +: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for Asperite/OBS/Camtasia/Snagit/Photoline/PD/VLC ("S/B/C/G/P/D/V"). Input zero ("0") to cancel.
+echo Input the letter for Asp/OBS/Camtasia/Snagit/Photoline/PD/VLC/WA/CF ("S/B/C/G/P/D/V/W/F"). Input zero ("0") to cancel.
 echo.
 goto :eof
 :menuPMV
@@ -64049,6 +65287,10 @@ if /I %input% EQU G goto :eof
 if /I %input% EQU P goto :eof
 if /I %input% EQU D goto :eof
 if /I %input% EQU V goto :eof
+if /I %input% EQU W goto :eof
+if /I %input% EQU F goto :eof
+if /I %input% EQU FA goto :eof
+if /I %input% EQU FR goto :eof
 if /I %input% EQU SA set input=57SA&if exist Asperite_A.lnk (start Asperite_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU SR set input=57SR&if exist Asperite_R.lnk (start Asperite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU SI set input=57SI&if exist Asperite_I.exe (start Asperite_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -64077,6 +65319,20 @@ if /I %input% EQU VA set input=57VA&if exist VLC_Media_Player_A.lnk (start VLC_M
 if /I %input% EQU VR set input=57VR&if exist VLC_Media_Player_R.lnk (start VLC_Media_Player_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU VI set input=57VI&if exist VLC_Media_Player_I.exe (start VLC_Media_Player_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU VO set input=57VO&if exist VLC_Media_Player_O.lnk (start VLC_Media_Player_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU WA set input=57WA&if exist Winamp_A.lnk (start Winamp_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU WR set input=57WR&if exist Winamp_R.lnk (start Winamp_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU WI set input=57WI&if exist Winamp_I.exe (start Winamp_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU WO set input=57WO&if exist Winamp_O.lnk (start Winamp_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FI set input=57FI&if exist Clownfish_I.exe (start Clownfish_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FO set input=57FO&if exist Clownfish_O.lnk (start Clownfish_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FAM set input=57FAM&if exist Clownfish_A.lnk (start Clownfish_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FAP set input=57FAP&if exist Clownfish_Push2Talk_A.lnk (start Clownfish_Push2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FAS set input=57FAS&if exist Clownfish_SoundBoard_A.lnk (start Clownfish_SoundBoard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FAW set input=57FAW&if exist Clownfish_Win2Talk_A.lnk (start Clownfish_Win2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FRM set input=57FRM&if exist Clownfish_R.lnk (start Clownfish_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FRP set input=57FRP&if exist Clownfish_Push2Talk_R.lnk (start Clownfish_Push2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FRS set input=57FRS&if exist Clownfish_SoundBoard_R.lnk (start Clownfish_SoundBoard_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FRW set input=57FRW&if exist Clownfish_Win2Talk_R.lnk (start Clownfish_Win2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startAsperitePrompt1
 call :banner
@@ -64617,6 +65873,438 @@ if /I %input% EQU R set input=57VR&if exist VLC_Media_Player_R.lnk (start VLC_Me
 if /I %input% EQU I set input=57VI&if exist VLC_Media_Player_I.exe (start VLC_Media_Player_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O set input=57VO&if exist VLC_Media_Player_O.lnk (start VLC_Media_Player_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
+:startWinampPrompt1
+call :banner
+call :menuWinampPrompt
+call :menuWinamp
+if /I %input% EQU 0 cls&goto startPMVprompt
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startWinampPrompt1
+:startWinampPrompt2
+call :banner
+call :menuWinampPrompt
+call :menuWinamp
+if /I %input% EQU 0 cls&goto startPMVpromptDialerMode
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startWinampPrompt2
+:startWinampPromptSubDialerMode
+call :banner
+call :menuWinampPrompt
+call :menuWinamp
+if /I %input% EQU 0 cls&goto start5
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startWinampPromptSubDialerMode
+:startWinampPromptDialerMode
+call :banner
+call :menuWinampPrompt
+call :menuWinamp
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startWinampPromptDialerMode
+:menuWinampPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Nullsoft/Winamp Group
+echo     Software Type: Media Player for Microsoft Windows
+echo          Category: Freeware for Personal Use only for Legacy version; Trialware for other versions
+echo      License Type: Winamp Collaborative License 1.0.1 for Legacy version; Proprietary for other versions
+echo           Website: https://winamp.com/player; Community-sourced: https://getwacup.com/
+echo  Founded/Released: 04/21/1997
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: v5.9.2.10042
+echo        Patch Date: 04/27/2023
+echo  Target Filenames: Winamp_R.lnk, Winamp_I.exe, Winamp_O.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall Winamp ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuWinamp
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=57WA&if exist Winamp_A.lnk (start Winamp_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=57WR&if exist Winamp_R.lnk (start Winamp_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=57WI&if exist Winamp_I.exe (start Winamp_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=57WO&if exist Winamp_O.lnk (start Winamp_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startClownfishPrompt1
+call :banner
+call :menuClownfishPrompt
+call :menuClownfish
+if /I %input% EQU 0 cls&goto startPMVprompt
+if /I %input% EQU A cls&goto startClownfishRunAdminPromptA
+if /I %input% EQU R cls&goto startClownfishRunPromptA
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishPrompt1
+:startClownfishPrompt2
+call :banner
+call :menuClownfishPrompt
+call :menuClownfish
+if /I %input% EQU 0 cls&goto startPMVpromptDialerMode
+if /I %input% EQU A cls&goto startClownfishRunAdminPromptB
+if /I %input% EQU R cls&goto startClownfishRunPromptB
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishPrompt2
+:startClownfishPromptSubDialerMode
+call :banner
+call :menuClownfishPrompt
+call :menuClownfish
+if /I %input% EQU 0 cls&goto start5
+if /I %input% EQU A cls&goto startClownfishRunAdminPromptC
+if /I %input% EQU R cls&goto startClownfishRunPromptC
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishPromptSubDialerMode
+:startClownfishPromptDialerMode
+call :banner
+call :menuClownfishPrompt
+call :menuClownfish
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU A cls&goto startClownfishRunAdminPromptD
+if /I %input% EQU R cls&goto startClownfishRunPromptD
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishPromptDialerMode
+:menuClownfishPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Bogdan Sharkov/Shark Labs
+echo     Software Type: Ultimate System Wide Voice Changer
+echo          Category: Freeware
+echo      License Type: MIT License
+echo           Website: https://clownfish-translator.com/voicechanger/
+echo  Founded/Released: 2008
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Clownfish_R.lnk, Clownfish_Push2Talk_R.lnk, Clownfish_SoundBoard_R.lnk, Clownfish_Win2Talk_R.lnk
+echo                 +: Clownfish_I.exe, Clownfish_O.lnk
+echo   Additional Info: Runs in the background. Some components require manual installation/uninstallation.
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall Clownfish Voice Changer ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuClownfish
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A goto :eof
+if /I %input% EQU R goto :eof
+if /I %input% EQU AM set input=57FAM&if exist Clownfish_A.lnk (start Clownfish_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AP set input=57FAP&if exist Clownfish_Push2Talk_A.lnk (start Clownfish_Push2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AS set input=57FAS&if exist Clownfish_SoundBoard_A.lnk (start Clownfish_SoundBoard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AW set input=57FAW&if exist Clownfish_Win2Talk_A.lnk (start Clownfish_Win2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RM set input=57FRM&if exist Clownfish_R.lnk (start Clownfish_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RP set input=57FRP&if exist Clownfish_Push2Talk_R.lnk (start Clownfish_Push2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RS set input=57FRS&if exist Clownfish_SoundBoard_R.lnk (start Clownfish_SoundBoard_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU RW set input=57FRW&if exist Clownfish_Win2Talk_R.lnk (start Clownfish_Win2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=57FI&if exist Clownfish_I.exe (start Clownfish_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=57FO&if exist Clownfish_O.lnk (start Clownfish_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startClownfishRunAdminPromptA
+call :banner
+call :menuClownfishRunAdminPrompt
+call :menuClownfishRunAdmin
+if /I %input% EQU 0 cls&goto startClownfishPrompt1
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunAdminPromptA
+:startClownfishRunAdminPromptB
+call :banner
+call :menuClownfishRunAdminPrompt
+call :menuClownfishRunAdmin
+if /I %input% EQU 0 cls&goto startClownfishPrompt2
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunAdminPromptB
+:startClownfishRunAdminPromptC
+call :banner
+call :menuClownfishRunAdminPrompt
+call :menuClownfishRunAdmin
+if /I %input% EQU 0 cls&goto startClownfishPromptSubDialerMode
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunAdminPromptC
+:startClownfishRunAdminPromptD
+call :banner
+call :menuClownfishRunAdminPrompt
+call :menuClownfishRunAdmin
+if /I %input% EQU 0 cls&goto startClownfishPromptDialerMode
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunAdminPromptD
+:startClownfishRunAdminPrompt1
+call :banner
+call :menuClownfishRunAdminPrompt
+call :menuClownfishRunAdmin
+if /I %input% EQU 0 cls&goto startPMVprompt
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunAdminPrompt1
+:startClownfishRunAdminPrompt2
+call :banner
+call :menuClownfishRunAdminPrompt
+call :menuClownfishRunAdmin
+if /I %input% EQU 0 cls&goto startPMVpromptDialerMode
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunAdminPrompt2
+:startClownfishRunAdminPromptSubDialerMode
+call :banner
+call :menuClownfishRunAdminPrompt
+call :menuClownfishRunAdmin
+if /I %input% EQU 0 cls&goto start5
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunAdminPromptSubDialerMode
+:startClownfishRunAdminPromptDialerMode
+call :banner
+call :menuClownfishRunAdminPrompt
+call :menuClownfishRunAdmin
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunAdminPromptDialerMode
+:menuClownfishRunAdminPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Bogdan Sharkov/Shark Labs
+echo     Software Type: Ultimate System Wide Voice Changer
+echo          Category: Freeware
+echo      License Type: MIT License
+echo           Website: https://clownfish-translator.com/voicechanger/
+echo  Founded/Released: 2008
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Clownfish_A.lnk, Clownfish_Push2Talk_A.lnk, Clownfish_SoundBoard_A.lnk, Clownfish_Win2Talk_A.lnk
+echo   Additional Info: Runs in the background. Some components require manual installation/uninstallation.
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter to administrate a specific feature of Clownfish Voice Changer. Input zero ("0") to cancel.
+echo.
+echo (M): Launch Main Application
+echo (P): Push2Talk  (Requires Main Application)
+echo (S): Soundboard (Requires Main Application)
+echo (W): Win2Talk   (Requires Main Application)
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuClownfishRunAdmin
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU M set input=57FAM&if exist Clownfish_A.lnk (start Clownfish_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU P set input=57FAP&if exist Clownfish_Push2Talk_A.lnk (start Clownfish_Push2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU S set input=57FAS&if exist Clownfish_SoundBoard_A.lnk (start Clownfish_SoundBoard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU W set input=57FAW&if exist Clownfish_Win2Talk_A.lnk (start Clownfish_Win2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startClownfishRunPromptA
+call :banner
+call :menuClownfishRunPrompt
+call :menuClownfishRun
+if /I %input% EQU 0 cls&goto startClownfishPrompt1
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunPromptA
+:startClownfishRunPromptB
+call :banner
+call :menuClownfishRunPrompt
+call :menuClownfishRun
+if /I %input% EQU 0 cls&goto startClownfishPrompt2
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunPromptB
+:startClownfishRunPromptC
+call :banner
+call :menuClownfishRunPrompt
+call :menuClownfishRun
+if /I %input% EQU 0 cls&goto startClownfishPromptSubDialerMode
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunPromptC
+:startClownfishRunPromptD
+call :banner
+call :menuClownfishRunPrompt
+call :menuClownfishRun
+if /I %input% EQU 0 cls&goto startClownfishPromptDialerMode
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunPromptD
+:startClownfishRunPrompt1
+call :banner
+call :menuClownfishRunPrompt
+call :menuClownfishRun
+if /I %input% EQU 0 cls&goto startPMVprompt
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunPrompt1
+:startClownfishRunPrompt2
+call :banner
+call :menuClownfishRunPrompt
+call :menuClownfishRun
+if /I %input% EQU 0 cls&goto startPMVpromptDialerMode
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunPrompt2
+:startClownfishRunPromptSubDialerMode
+call :banner
+call :menuClownfishRunPrompt
+call :menuClownfishRun
+if /I %input% EQU 0 cls&goto start5
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunPromptSubDialerMode
+:startClownfishRunPromptDialerMode
+call :banner
+call :menuClownfishRunPrompt
+call :menuClownfishRun
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startClownfishRunPromptDialerMode
+:menuClownfishRunPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Bogdan Sharkov/Shark Labs
+echo     Software Type: Ultimate System Wide Voice Changer
+echo          Category: Freeware
+echo      License Type: MIT License
+echo           Website: https://clownfish-translator.com/voicechanger/
+echo  Founded/Released: 2008
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Clownfish_R.lnk, Clownfish_Push2Talk_R.lnk, Clownfish_SoundBoard_R.lnk, Clownfish_Win2Talk_R.lnk
+echo   Additional Info: Runs in the background. Some components require manual installation/uninstallation.
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter to run a specific feature of Clownfish Voice Changer. Input zero ("0") to cancel.
+echo.
+echo (M): Launch Main Application
+echo (P): Push2Talk  (Requires Main Application)
+echo (S): Soundboard (Requires Main Application)
+echo (W): Win2Talk   (Requires Main Application)
+echo.
+powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:menuClownfishRun
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU M set input=57FRM&if exist Clownfish_R.lnk (start Clownfish_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU P set input=57FRP&if exist Clownfish_Push2Talk_R.lnk (start Clownfish_Push2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU S set input=57FRS&if exist Clownfish_SoundBoard_R.lnk (start Clownfish_SoundBoard_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU W set input=57FRW&if exist Clownfish_Win2Talk_R.lnk (start Clownfish_Win2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
 :startVideoAndMotionCaptureStudiosPrompt
 call :banner
 call :menuVideoAndMotionCaptureStudiosPrompt
@@ -64626,6 +66314,7 @@ if /I %input% EQU B cls&goto startBlenderPrompt1
 if /I %input% EQU C cls&goto startCascadeurPrompt1
 if /I %input% EQU D cls&goto startDaVinciResolvePrompt1
 if /I %input% EQU E cls&goto startRemocappStudioPrompt1
+if /I %input% EQU F cls&goto startFaceswapPrompt1
 if /I %input% EQU K cls&goto startRokokoStudioPrompt1
 if /I %input% EQU -+ cls&goto start5
 if /I %input% EQU +- cls&goto start5
@@ -64643,6 +66332,7 @@ if /I %input% EQU B cls&goto startBlenderPrompt2
 if /I %input% EQU C cls&goto startCascadeurPrompt2
 if /I %input% EQU D cls&goto startDaVinciResolvePrompt2
 if /I %input% EQU E cls&goto startRemocappStudioPrompt2
+if /I %input% EQU F cls&goto startFaceswapPrompt2
 if /I %input% EQU K cls&goto startRokokoStudioPrompt2
 if /I %input% EQU -+ cls&goto start5
 if /I %input% EQU +- cls&goto start5
@@ -64663,12 +66353,12 @@ echo         Publicity: Public
 echo            Status: Active
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: Blender_R.lnk, Blender_I.msi, Cascadeur_R.lnk, Cascadeur_I.exe, DaVinci_Resolve_R.lnk,
-echo                 +: DaVinci_Resolve_I.exe, DaVinci_Resolve_O.lnk, Remocapp_Studio_R.lnk, Remocapp_Studio_I.exe,
-echo                 +: Remocapp_Studio_O.lnk, Rokoko_Studio_R.lnk, Rokoko_Studio_I.exe, Rokoko_Studio_O.lnk
+echo  Target Filenames: Various
+echo   Additional Info: 
+echo                 +: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter ("B/C/D/E/K") for Blender/Cascadeur/DaVinci Resolve/Remocapp/Rokoko. Input zero ("0") to cancel.
+echo Input the letter for Blender/Cascadeur/DaVinci Resolve/Remocapp/FS/Rokoko ("B/C/D/E/F/K"). Input zero ("0") to cancel.
 echo.
 goto :eof
 :menuVideoAndMotionCaptureStudios
@@ -64679,11 +66369,12 @@ if /I %input% EQU B goto :eof
 if /I %input% EQU C goto :eof
 if /I %input% EQU D goto :eof
 if /I %input% EQU E goto :eof
+if /I %input% EQU F goto :eof
 if /I %input% EQU K goto :eof
 if /I %input% EQU BA set input=58BA&if exist Blender_A.lnk (start Blender_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU BR set input=58BR&if exist Blender_R.lnk (start Blender_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU BI set input=58BI&if exist Blender_I.exe (start Blender_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU BO cls&set input=58BO&goto startUninstallationInstructions
+if /I %input% EQU BI set input=58BI&if exist Blender_I.msi (start Blender_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU BO set input=58BO&if exist Blender_I.msi (start Blender_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CA set input=58CA&if exist Cascadeur_A.lnk (start Cascadeur_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CR set input=58CR&if exist Cascadeur_R.lnk (start Cascadeur_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CI set input=58CI&if exist Cascadeur_I.exe (start Cascadeur_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -64696,6 +66387,10 @@ if /I %input% EQU EA set input=58EA&if exist Remocapp_Studio_A.lnk (start Remoca
 if /I %input% EQU ER set input=58ER&if exist Remocapp_Studio_R.lnk (start Remocapp_Studio_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU EI set input=58EI&if exist Remocapp_Studio_I.exe (start Remocapp_Studio_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU EO set input=58EO&if exist Remocapp_Studio_O.lnk (start Remocapp_Studio_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FA set input=58FA&if exist Faceswap_A.lnk (start Faceswap_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FR set input=58FR&if exist Faceswap_R.lnk (start Faceswap_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FI set input=58FI&if exist Faceswap_I.exe (start Faceswap_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU FO cls&set input=58FO&goto startUninstallationInstructions
 if /I %input% EQU KA set input=58KA&if exist Rokoko_Studio_A.lnk (start Rokoko_Studio_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU KR set input=58KR&if exist Rokoko_Studio_R.lnk (start Rokoko_Studio_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU KI set input=58KI&if exist Rokoko_Studio_I.exe (start Rokoko_Studio_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -64775,8 +66470,8 @@ set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU A set input=58BA&if exist Blender_A.lnk (start Blender_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU R set input=58BR&if exist Blender_R.lnk (start Blender_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU I set input=58BI&if exist Blender_I.exe (start Blender_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU O cls&set input=58BO&goto startUninstallationInstructions
+if /I %input% EQU I set input=58BI&if exist Blender_I.msi (start Blender_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=58BO&if exist Blender_I.msi (start Blender_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startCascadeurPrompt1
 call :banner
@@ -65008,6 +66703,83 @@ if /I %input% EQU A set input=58EA&if exist Remocapp_Studio_A.lnk (start Remocap
 if /I %input% EQU R set input=58ER&if exist Remocapp_Studio_R.lnk (start Remocapp_Studio_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU I set input=58EI&if exist Remocapp_Studio_I.exe (start Remocapp_Studio_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O set input=58EO&if exist Remocapp_Studio_O.lnk (start Remocapp_Studio_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startFaceswapPrompt1
+call :banner
+call :menuFaceswapPrompt
+call :menuFaceswap
+if /I %input% EQU 0 cls&goto startVideoAndMotionCaptureStudiosPrompt
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startFaceswapPrompt1
+:startFaceswapPrompt2
+call :banner
+call :menuFaceswapPrompt
+call :menuFaceswap
+if /I %input% EQU 0 cls&goto startVideoAndMotionCaptureStudiosPromptDialerMode
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startFaceswapPrompt2
+:startFaceswapPromptSubDialerMode
+call :banner
+call :menuFaceswapPrompt
+call :menuFaceswap
+if /I %input% EQU 0 cls&goto start5
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startFaceswapPromptSubDialerMode
+:startFaceswapPromptDialerMode
+call :banner
+call :menuFaceswapPrompt
+call :menuFaceswap
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start5
+if /I %input% EQU +- cls&goto start5
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startFaceswapPromptDialerMode
+:menuFaceswapPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: BryanLyon
+echo     Software Type: Multi-Platform Deepfake Software
+echo          Category: Freeware
+echo      License Type: GNU GPL-3.0
+echo           Website: https://faceswap.dev/
+echo  Founded/Released: 2018
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Faceswap_R.lnk, Faceswap_I.exe
+echo   Additional Info: Requires advanced GPU requirements, such as NVIDIA, and Python libraries such as Conda and others
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall Faceswap ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuFaceswap
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=58FA&if exist Faceswap_A.lnk (start Faceswap_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=58FR&if exist Faceswap_R.lnk (start Faceswap_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=58FI&if exist Faceswap_I.exe (start Faceswap_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O cls&set input=58FO&goto startUninstallationInstructions
 goto :eof
 :startRokokoStudioPrompt1
 call :banner
@@ -69469,7 +71241,7 @@ if /I %input% EQU 8I set input=78I&if exist JRiver_Media_Center_I.exe (start JRi
 if /I %input% EQU 8O set input=78O&if exist JRiver_Media_Center_O.lnk (start JRiver_Media_Center_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 91 cls&goto startPowerISOpromptSubDialerMode
 if /I %input% EQU 92 cls&goto startUltraISOpromptSubDialerMode
-if /I %input% EQU 93 cls&goto startAdobeAcrobatPromptSubDialerMode
+if /I %input% EQU 93 cls&goto startAdobeAcrobatAndPrinterConfigPromptSubDialerMode
 if /I %input% EQU 94 cls&goto startEBookAndDRMmanagerPromptSubDialerMode
 if /I %input% EQU 95 cls&goto startDVDFabPromptSubDialerMode
 if /I %input% EQU 96 cls&goto startUniFabPromptSubDialerMode
@@ -69497,10 +71269,10 @@ if /I %input% EQU 92A set input=792A&if exist UltraISO_A.lnk (start UltraISO_A.l
 if /I %input% EQU 92R set input=792R&if exist UltraISO_R.lnk (start UltraISO_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 92I set input=792I&if exist UltraISO_I.exe (start UltraISO_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 92O set input=792O&if exist UltraISO_O.lnk (start UltraISO_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 93A set input=793A&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 93R set input=793R&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 93I set input=793I&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 93O cls&set input=793O&goto startUninstallationInstructions
+if /I %input% EQU 93C cls&goto startPaperCutPromptSubDialerMode1
+if /I %input% EQU 93H cls&goto startPrintHarborPromptSubDialerMode1
+if /I %input% EQU 93A cls&goto startAdobeAcrobatPromptSubDialerMode1
+if /I %input% EQU 93D cls&goto startBullzipPDFprinterPromptSubDialerMode1
 if /I %input% EQU 94C cls&goto startCalibrePromptSubDialerMode1
 if /I %input% EQU 94A cls&goto startAlfaPromptSubDialerMode1
 if /I %input% EQU 94N cls&goto startNoteBurnerPromptSubDialerMode1
@@ -69538,6 +71310,23 @@ if /I %input% EQU 6AAE set input=76AAE&if exist Magnet_Examine_A.lnk (start Magn
 if /I %input% EQU 6AAP set input=76AAP&if exist Magnet_Process_A.lnk (start Magnet_Process_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6ARE set input=76ARE&if exist Magnet_Examine_R.lnk (start Magnet_Examine_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 6ARP set input=76ARP&if exist Magnet_Process_R.lnk (start Magnet_Process_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93CA set input=793CA&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93CR set input=793CR&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93CI set input=793CI&if exist PaperCut_I.exe (start PaperCut_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93CO set input=793CO&if exist PaperCut_O.lnk (start PaperCut_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93HA set input=793HA&if exist PrintHarbor_A.lnk (start PrintHarbor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93HR set input=793HR&if exist PrintHarbor_R.lnk (start PrintHarbor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93HI set input=793HI&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93HO set input=793HO&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93AA set input=793AA&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93AR set input=793AR&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93AI set input=793AI&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93AO cls&set input=793AO&goto startUninstallationInstructions
+if /I %input% EQU 93DA set input=793DA&if exist Bullzip_PDF_Printer_A.lnk (start Bullzip_PDF_Printer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93DR set input=793DR&if exist Bullzip_PDF_Printer_R.lnk (start Bullzip_PDF_Printer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93DI set input=793DI&if exist Bullzip_PDF_Printer_I.exe (start Bullzip_PDF_Printer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93DO set input=793DO&if exist Bullzip_PDF_Printer_O.lnk (start Bullzip_PDF_Printer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 93DC set input=793DC&if exist Bullzip_PDF_Printer_C.lnk (start Bullzip_PDF_Printer_C.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94CA set input=794CA&if exist Calibre_A.lnk (start Calibre_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94CR set input=794CR&if exist Calibre_R.lnk (start Calibre_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94CI set input=794CI&if exist Calibre_I.msi (start Calibre_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -71841,7 +73630,7 @@ echo        [38;2;204;255;204m╠══1) PowerISO                         ⠀�
 echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹[0m
 echo        [38;2;153;255;153m╠═══2) UltraISO                        ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
 echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁[0m
-echo        [38;2;102;255;102m╠════3) Adobe Acrobat                  ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇[0m
+echo        [38;2;102;255;102m╠════3) Adobe Acrobat/Printer Config   ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇[0m
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠[0m
 echo        [38;2;51;255;51m╠═════4) Universal DRM Managers        ⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿[0m
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧[0m
@@ -71868,7 +73657,7 @@ if /I %input% EQU ++ cls&goto start9a
 if /I %input% EQU +++ cls&goto start1
 if /I %input% EQU 1 cls&goto startPowerISOprompt
 if /I %input% EQU 2 cls&goto startUltraISOprompt
-if /I %input% EQU 3 cls&goto startAdobeAcrobatPrompt
+if /I %input% EQU 3 cls&goto startAdobeAcrobatAndPrinterConfigPrompt
 if /I %input% EQU 4 cls&goto startEBookAndDRMmanagerPrompt
 if /I %input% EQU 5 cls&goto startDVDFabPrompt
 if /I %input% EQU 6 cls&goto startUniFabPrompt
@@ -71883,10 +73672,10 @@ if /I %input% EQU 2A set input=792A&if exist UltraISO_A.lnk (start UltraISO_A.ln
 if /I %input% EQU 2R set input=792R&if exist UltraISO_R.lnk (start UltraISO_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2I set input=792I&if exist UltraISO_I.exe (start UltraISO_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2O set input=792O&if exist UltraISO_O.lnk (start UltraISO_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 3A set input=793A&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 3R set input=793R&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 3I set input=793I&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 3O cls&set input=793O&goto startUninstallationInstructions
+if /I %input% EQU 3C cls&goto startPaperCutPromptSubDialerMode2
+if /I %input% EQU 3H cls&goto startPrintHarborPromptSubDialerMode2
+if /I %input% EQU 3A cls&goto startAdobeAcrobatPromptSubDialerMode2
+if /I %input% EQU 3D cls&goto startBullzipPDFprinterPromptSubDialerMode2
 if /I %input% EQU 4C cls&goto startCalibrePromptSubDialerMode2
 if /I %input% EQU 4A cls&goto startAlfaPromptSubDialerMode2
 if /I %input% EQU 4N cls&goto startNoteBurnerPromptSubDialerMode2
@@ -71918,6 +73707,23 @@ if /I %input% EQU 95 cls&goto startPowerArchiverPromptSubDialerMode
 if /I %input% EQU 96 cls&goto startForensicsAnalysisSuitesPromptSubDialerMode
 if /I %input% EQU 97 cls&goto startPasswareKitPromptSubDialerMode
 if /I %input% EQU 98 cls&goto startJRiverMediaCenterPrompt
+if /I %input% EQU 3CA set input=793CA&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3CR set input=793CR&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3CI set input=793CI&if exist PaperCut_I.exe (start PaperCut_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3CO set input=793CO&if exist PaperCut_O.lnk (start PaperCut_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3HA set input=793HA&if exist PrintHarbor_A.lnk (start PrintHarbor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3HR set input=793HR&if exist PrintHarbor_R.lnk (start PrintHarbor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3HI set input=793HI&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3HO set input=793HO&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3AA set input=793AA&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3AR set input=793AR&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3AI set input=793AI&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3AO cls&set input=793AO&goto startUninstallationInstructions
+if /I %input% EQU 3DA set input=793DA&if exist Bullzip_PDF_Printer_A.lnk (start Bullzip_PDF_Printer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3DR set input=793DR&if exist Bullzip_PDF_Printer_R.lnk (start Bullzip_PDF_Printer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3DI set input=793DI&if exist Bullzip_PDF_Printer_I.exe (start Bullzip_PDF_Printer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3DO set input=793DO&if exist Bullzip_PDF_Printer_O.lnk (start Bullzip_PDF_Printer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 3DC set input=793DC&if exist Bullzip_PDF_Printer_C.lnk (start Bullzip_PDF_Printer_C.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4CA set input=794CA&if exist Calibre_A.lnk (start Calibre_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4CR set input=794CR&if exist Calibre_R.lnk (start Calibre_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4CI set input=794CI&if exist Calibre_I.msi (start Calibre_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -72511,10 +74317,152 @@ if /I %input% EQU R set input=792R&if exist UltraISO_R.lnk (start UltraISO_R.lnk
 if /I %input% EQU I set input=792I&if exist UltraISO_I.exe (start UltraISO_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU O set input=792O&if exist UltraISO_O.lnk (start UltraISO_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
-:startAdobeAcrobatPrompt
+:startAdobeAcrobatAndPrinterConfigPrompt
 call :banner
-call :menuAdobeAcrobatPrompt
-call :menuAdobeAcrobat
+call :menuAdobeAcrobatAndPrinterConfigPrompt
+call :menuAdobeAcrobatAndPrinterConfig
+if /I %input% EQU 0 cls&goto start7b
+if /I %input% EQU C cls&goto startPaperCutPrompt1
+if /I %input% EQU H cls&goto startPrintHarborPrompt1
+if /I %input% EQU A cls&goto startAdobeAcrobatPrompt1
+if /I %input% EQU D cls&goto startBullzipPDFprinterPrompt1
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAdobeAcrobatAndPrinterConfigPrompt
+:startAdobeAcrobatAndPrinterConfigPromptSubDialerMode
+call :banner
+call :menuAdobeAcrobatAndPrinterConfigPrompt
+call :menuAdobeAcrobatAndPrinterConfig
+if /I %input% EQU 0 cls&goto start7a
+if /I %input% EQU C cls&goto startPaperCutPrompt2
+if /I %input% EQU H cls&goto startPrintHarborPrompt2
+if /I %input% EQU A cls&goto startAdobeAcrobatPrompt2
+if /I %input% EQU D cls&goto startBullzipPDFprinterPrompt2
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAdobeAcrobatAndPrinterConfigPromptSubDialerMode
+:startAdobeAcrobatAndPrinterConfigPromptDialerMode
+call :banner
+call :menuAdobeAcrobatAndPrinterConfigPrompt
+call :menuAdobeAcrobatAndPrinterConfig
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU C cls&goto startPaperCutPrompt3
+if /I %input% EQU H cls&goto startPrintHarborPrompt3
+if /I %input% EQU A cls&goto startAdobeAcrobatPrompt3
+if /I %input% EQU D cls&goto startBullzipPDFprinterPrompt3
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAdobeAcrobatAndPrinterConfigPromptDialerMode
+:menuAdobeAcrobatAndPrinterConfigPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Depends
+echo     Software Type: Depends
+echo          Category: Depends
+echo      License Type: Proprietary
+echo           Website: Depends
+echo  Founded/Released: Depends
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Various
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter for PaperCut/PrintHarbor/Adobe Acrobat/Bullzip PDF Printer ("C/H/A/D"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuAdobeAcrobatAndPrinterConfig
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU C goto :eof
+if /I %input% EQU H goto :eof
+if /I %input% EQU A goto :eof
+if /I %input% EQU D goto :eof
+if /I %input% EQU CA set input=793CA&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CR set input=793CR&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CI set input=793CI&if exist PaperCut_I.exe (start PaperCut_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CO set input=793CO&if exist PaperCut_O.lnk (start PaperCut_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HA set input=793HA&if exist PrintHarbor_A.lnk (start PrintHarbor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HR set input=793HR&if exist PrintHarbor_R.lnk (start PrintHarbor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HI set input=793HI&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU HO set input=793HO&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AA set input=793AA&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AR set input=793AR&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AI set input=793AI&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AO cls&set input=793AO&goto startUninstallationInstructions
+if /I %input% EQU DA set input=793DA&if exist Bullzip_PDF_Printer_A.lnk (start Bullzip_PDF_Printer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DR set input=793DR&if exist Bullzip_PDF_Printer_R.lnk (start Bullzip_PDF_Printer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DI set input=793DI&if exist Bullzip_PDF_Printer_I.exe (start Bullzip_PDF_Printer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DO set input=793DO&if exist Bullzip_PDF_Printer_O.lnk (start Bullzip_PDF_Printer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DC set input=793DC&if exist Bullzip_PDF_Printer_C.lnk (start Bullzip_PDF_Printer_C.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startPaperCutPrompt1
+call :banner
+call :menuPaperCutPrompt
+call :menuPaperCut
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPrompt
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPaperCutPrompt1
+:startPaperCutPrompt2
+call :banner
+call :menuPaperCutPrompt
+call :menuPaperCut
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPromptSubDialerMode
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPaperCutPrompt2
+:startPaperCutPrompt3
+call :banner
+call :menuPaperCutPrompt
+call :menuPaperCut
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPromptDialerMode
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPaperCutPrompt3
+:startPaperCutPromptSubDialerMode1
+call :banner
+call :menuPaperCutPrompt
+call :menuPaperCut
+if /I %input% EQU 0 cls&goto start7a
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPaperCutPromptSubDialerMode1
+:startPaperCutPromptSubDialerMode2
+call :banner
+call :menuPaperCutPrompt
+call :menuPaperCut
 if /I %input% EQU 0 cls&goto start7b
 if /I %input% EQU -+ cls&goto start7b
 if /I %input% EQU +- cls&goto start7b
@@ -72522,8 +74470,186 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startAdobeAcrobatPrompt
-:startAdobeAcrobatPromptSubDialerMode
+cls&goto startPaperCutPromptSubDialerMode2
+:startPaperCutPromptDialerMode
+call :banner
+call :menuPaperCutPrompt
+call :menuPaperCut
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPaperCutPromptDialerMode
+:menuPaperCutPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: PaperCut Software Pty., Ltd.
+echo     Software Type: Print Management Software
+echo          Category: Freemium
+echo      License Type: Proprietary
+echo           Website: https://www.papercut.com/
+echo  Founded/Released: 1998
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: PaperCut_R.lnk, PaperCut_I.exe, PaperCut_O.lnk
+echo   Additional Info: Forced administration functions are not supported for PaperCut.
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall PaperCut ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuPaperCut
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=793CA&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=793CR&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=793CI&if exist PaperCut_I.exe (start PaperCut_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=793CO&if exist PaperCut_O.lnk (start PaperCut_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startPrintHarborPrompt1
+call :banner
+call :menuPrintHarborPrompt
+call :menuPrintHarbor
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPrompt
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPrintHarborPrompt1
+:startPrintHarborPrompt2
+call :banner
+call :menuPrintHarborPrompt
+call :menuPrintHarbor
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPromptSubDialerMode
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPrintHarborPrompt2
+:startPrintHarborPrompt3
+call :banner
+call :menuPrintHarborPrompt
+call :menuPrintHarbor
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPromptDialerMode
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPrintHarborPrompt3
+:startPrintHarborPromptSubDialerMode1
+call :banner
+call :menuPrintHarborPrompt
+call :menuPrintHarbor
+if /I %input% EQU 0 cls&goto start7a
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPrintHarborPromptSubDialerMode1
+:startPrintHarborPromptSubDialerMode2
+call :banner
+call :menuPrintHarborPrompt
+call :menuPrintHarbor
+if /I %input% EQU 0 cls&goto start7b
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPrintHarborPromptSubDialerMode2
+:startPrintHarborPromptDialerMode
+call :banner
+call :menuPrintHarborPrompt
+call :menuPrintHarbor
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startPrintHarborPromptDialerMode
+:menuPrintHarborPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Baturi/IAM_DEV
+echo     Software Type: Printer Management Simplification Software
+echo          Category: Commercialware
+echo      License Type: Proprietary
+echo           Website: https://printharbor.iamdev.me/
+echo  Founded/Released: 12/11/2009
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: PrintHarbor_R.lnk, PrintHarbor_I.msi
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/[install ^& uninstall] PrintHarbor ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuPrintHarbor
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=793HA&if exist PrintHarbor_A.lnk (start PrintHarbor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=793HR&if exist PrintHarbor_R.lnk (start PrintHarbor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=793HI&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=793HO&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startAdobeAcrobatPrompt1
+call :banner
+call :menuAdobeAcrobatPrompt
+call :menuAdobeAcrobat
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPrompt
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAdobeAcrobatPrompt1
+:startAdobeAcrobatPrompt2
+call :banner
+call :menuAdobeAcrobatPrompt
+call :menuAdobeAcrobat
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPromptSubDialerMode
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAdobeAcrobatPrompt2
+:startAdobeAcrobatPrompt3
+call :banner
+call :menuAdobeAcrobatPrompt
+call :menuAdobeAcrobat
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPromptDialerMode
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAdobeAcrobatPrompt3
+:startAdobeAcrobatPromptSubDialerMode1
 call :banner
 call :menuAdobeAcrobatPrompt
 call :menuAdobeAcrobat
@@ -72534,7 +74660,19 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startAdobeAcrobatPromptSubDialerMode
+cls&goto startAdobeAcrobatPromptSubDialerMode1
+:startAdobeAcrobatPromptSubDialerMode2
+call :banner
+call :menuAdobeAcrobatPrompt
+call :menuAdobeAcrobat
+if /I %input% EQU 0 cls&goto start7b
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startAdobeAcrobatPromptSubDialerMode2
 :startAdobeAcrobatPromptDialerMode
 call :banner
 call :menuAdobeAcrobatPrompt
@@ -72571,10 +74709,112 @@ goto :eof
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=793A&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU R set input=793R&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU I set input=793I&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU O cls&set input=793O&goto startUninstallationInstructions
+if /I %input% EQU A set input=793AA&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=793AR&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=793AI&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O cls&set input=793AO&goto startUninstallationInstructions
+goto :eof
+:startBullzipPDFprinterPrompt1
+call :banner
+call :menuBullzipPDFprinterPrompt
+call :menuBullzipPDFprinter
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPrompt
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startBullzipPDFprinterPrompt1
+:startBullzipPDFprinterPrompt2
+call :banner
+call :menuBullzipPDFprinterPrompt
+call :menuBullzipPDFprinter
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPromptSubDialerMode
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startBullzipPDFprinterPrompt2
+:startBullzipPDFprinterPrompt3
+call :banner
+call :menuBullzipPDFprinterPrompt
+call :menuBullzipPDFprinter
+if /I %input% EQU 0 cls&goto startAdobeAcrobatAndPrinterConfigPromptDialerMode
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startBullzipPDFprinterPrompt3
+:startBullzipPDFprinterPromptSubDialerMode1
+call :banner
+call :menuBullzipPDFprinterPrompt
+call :menuBullzipPDFprinter
+if /I %input% EQU 0 cls&goto start7a
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startBullzipPDFprinterPromptSubDialerMode1
+:startBullzipPDFprinterPromptSubDialerMode2
+call :banner
+call :menuBullzipPDFprinterPrompt
+call :menuBullzipPDFprinter
+if /I %input% EQU 0 cls&goto start7b
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startBullzipPDFprinterPromptSubDialerMode2
+:startBullzipPDFprinterPromptDialerMode
+call :banner
+call :menuBullzipPDFprinterPrompt
+call :menuBullzipPDFprinter
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU -+ cls&goto start7b
+if /I %input% EQU +- cls&goto start7b
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startBullzipPDFprinterPromptDialerMode
+:menuBullzipPDFprinterPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Bullzip
+echo     Software Type: Virtual Printer Computer Software
+echo          Category: Freeware for 10 or less users; Payware for 11 or more users
+echo      License Type: Proprietary
+echo           Website: https://www.bullzip.com/products/pdf/info.php
+echo  Founded/Released: 11/17/2005
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Bullzip_PDF_Printer_{R/O/C}.lnk, Bullzip_PDF_Printer_I.exe
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall/contact Bullzip PDF Printer ("R/I/O/C")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuBullzipPDFprinter
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=793DA&if exist Bullzip_PDF_Printer_A.lnk (start Bullzip_PDF_Printer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=793DR&if exist Bullzip_PDF_Printer_R.lnk (start Bullzip_PDF_Printer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU I set input=793DI&if exist Bullzip_PDF_Printer_I.exe (start Bullzip_PDF_Printer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU O set input=793DO&if exist Bullzip_PDF_Printer_O.lnk (start Bullzip_PDF_Printer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU C set input=793DC&if exist Bullzip_PDF_Printer_C.lnk (start Bullzip_PDF_Printer_C.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startEBookAndDRMmanagerPrompt
 call :banner
@@ -113802,6 +116042,10 @@ cls&goto startStatusRedirectManager
 call :Plugins
 pause
 cls&goto startStatusRedirectManager
+:startPrint
+call :Print
+pause
+cls&goto startStatusRedirectManager
 :startShortcutChecker
 call :ShortcutChecker
 pause
@@ -113972,6 +116216,10 @@ pause
 cls&goto startMainInstream
 :startPluginsInstream
 call :Plugins
+pause
+cls&goto startMainInstream
+:startPrintInstream
+call :Print
 pause
 cls&goto startMainInstream
 :startShortcutCheckerInstream
@@ -114449,8 +116697,9 @@ if /I %input% EQU exit goto exitBatchProgram
 if /I %input% EQU guide cls&set input=Guide&goto startGuideSample
 if /I %input% EQU help cls&set input=Help&goto startHelpSample
 if /I %input% EQU instream set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU print cls&set input=0&goto startPrintSample
 if /I %input% EQU sigma cls&set input=Sigma&goto startSigmaSample
-if /I %input% EQU size cls&set input=Size&goto startSizeSample
+if /I %input% EQU size cls&echo Processing.&set input=Size&goto startSizeSample
 if /I %input% EQU stealth set input=nul&set status=stealth&call :startStealthShortcutReplace
 if /I %input% EQU tree cls&set input=Tree&goto startTreeSample
 if /I %input% EQU VM cls&set input=VM&goto startVirtualMachineListSample
@@ -114510,7 +116759,9 @@ if /I %input% EQU instre set input=0&set status=instreamsample&call :startInstre
 if /I %input% EQU instr set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
 if /I %input% EQU inst set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
 if /I %input% EQU ins set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU prin cls&set input=0&goto startPrintSample
 if /I %input% EQU sigm cls&set input=Sigma&goto startSigmaSample
+if /I %input% EQU siz cls&echo Processing.&set input=Size&goto startSizeSample
 if /I %input% EQU stealt set input=nul&set status=stealth&call :startStealthShortcutReplace
 if /I %input% EQU steal set input=nul&set status=stealth&call :startStealthShortcutReplace
 if /I %input% EQU stea set input=nul&set status=stealth&call :startStealthShortcutReplace
@@ -114697,6 +116948,10 @@ cls&goto startMainSample
 call :Help
 pause
 cls&goto startMainSample
+:startPrintSample
+call :Print
+pause
+cls&goto startMainSample
 :startSigmaSample
 call :Sigma
 pause
@@ -114763,8 +117018,9 @@ if /I %input% EQU exit goto exitBatchProgram
 if /I %input% EQU guide cls&set input=Guide&goto startGuideInstreamSample
 if /I %input% EQU help cls&set input=Help&goto startHelpInstreamSample
 if /I %input% EQU instreamXXXX set input=0&set status=instream&call :startInstreamShortcutReplace
+if /I %input% EQU print cls&set input=0&goto startPrintInstreamSample
 if /I %input% EQU sigma cls&set input=Sigma&goto startSigmaInstreamSample
-if /I %input% EQU size cls&set input=Size&goto startSizeInstreamSample
+if /I %input% EQU size cls&echo Processing.&set input=Size&goto startSizeInstreamSample
 if /I %input% EQU tree cls&set input=Tree&goto startTreeInstreamSample
 if /I %input% EQU VM cls&set input=VM&goto startVirtualMachineListInstreamSample
 if /I %input% EQU manager set input=0&set status=sample&call :startSampleShortcutReplace
@@ -114817,7 +117073,9 @@ if /I %input% EQU manage set input=0&set status=sample&call :startSampleShortcut
 if /I %input% EQU manag set input=0&set status=sample&call :startSampleShortcutReplace
 if /I %input% EQU mana set input=0&set status=sample&call :startSampleShortcutReplace
 if /I %input% EQU man set input=0&set status=sample&call :startSampleShortcutReplace
+if /I %input% EQU prin cls&set input=0&goto startPrintInstreamSample
 if /I %input% EQU sigm cls&set input=Sigma&goto startSigmaInstreamSample
+if /I %input% EQU siz cls&echo Processing.&set input=Size&goto startSizeInstreamSample
 if /I %input% EQU a-driv cls&set input=A-drive&CD /D A:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfigInstreamSample||goto startDriveDirectoryConfigInstreamSampleFailed
 if /I %input% EQU b-driv cls&set input=B-drive&CD /D B:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfigInstreamSample||goto startDriveDirectoryConfigInstreamSampleFailed
 if /I %input% EQU c-driv cls&set input=C-drive&CD /D C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfigInstreamSample||goto startDriveDirectoryConfigInstreamSampleFailed
@@ -115053,6 +117311,10 @@ pause
 cls&goto startMainInstreamSample
 :startHelpInstreamSample
 call :Help
+pause
+cls&goto startMainInstreamSample
+:startPrintInstreamSample
+call :Print
 pause
 cls&goto startMainInstreamSample
 :startSigmaInstreamSample
@@ -116003,6 +118265,9 @@ if /I %input% EQU 19H cls&goto startParseHubPromptDialerMode
 if /I %input% EQU 19P cls&goto startPlaywrightPromptDialerMode
 if /I %input% EQU 19O cls&goto startOctoparsePromptDialerMode
 if /I %input% EQU 19B cls&goto startOctoBrowserPromptDialerMode
+if /I %input% EQU 19M cls&goto startMicroSysPromptDialerMode
+if /I %input% EQU 19E cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU 19F cls&goto startScreamingFrogSEOspiderPromptDialerMode
 if /I %input% EQU 11IA set input=11IA&if exist Internet_Download_Manager_A.lnk (start Internet_Download_Manager_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 11IR set input=11IR&if exist Internet_Download_Manager_R.lnk (start Internet_Download_Manager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 11II set input=11II&if exist Internet_Download_Manager_I.exe (start Internet_Download_Manager_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116077,6 +118342,18 @@ if /I %input% EQU 19BA set input=19BA&if exist Octo_Browser_A.lnk (start Octo_Br
 if /I %input% EQU 19BR set input=19BR&if exist Octo_Browser_R.lnk (start Octo_Browser_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 19BI set input=19BI&if exist Octo_Browser_I.exe (start Octo_Browser_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 19BO cls&set input=19BO&goto startUninstallationInstructions
+if /I %input% EQU 19MA cls&goto startMicroSysRunAdminPromptDialerMode
+if /I %input% EQU 19MR cls&goto startMicroSysRunPromptDialerMode
+if /I %input% EQU 19MI cls&goto startMicroSysInstallPromptDialerMode
+if /I %input% EQU 19MO cls&goto startMicroSysUninstallPromptDialerMode
+if /I %input% EQU 19EA set input=19EA&if exist Helium_Scraper_A.lnk (start Helium_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19ER set input=19ER&if exist Helium_Scraper_R.lnk (start Helium_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19EI set input=19EI&if exist Helium_Scraper_I.exe (start Helium_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19EO set input=19EO&if exist Helium_Scraper_O.lnk (start Helium_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19FA set input=19FA&if exist Screaming_Frog_SEO_Spider_A.lnk (start Screaming_Frog_SEO_Spider_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19FR set input=19FR&if exist Screaming_Frog_SEO_Spider_R.lnk (start Screaming_Frog_SEO_Spider_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19FI set input=19FI&if exist Screaming_Frog_SEO_Spider_I.exe (start Screaming_Frog_SEO_Spider_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19FO set input=19FO&if exist Screaming_Frog_SEO_Spider_O.lnk (start Screaming_Frog_SEO_Spider_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 15CAY set input=15CAY&if exist Firefox_Browser_Private_A.lnk (start Firefox_Browser_Private_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 15CAN set input=15CAN&if exist Firefox_Browser_A.lnk (start Firefox_Browser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 15CRY set input=15CRY&if exist Firefox_Browser_Private_R.lnk (start Firefox_Browser_Private_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116101,6 +118378,54 @@ if /I %input% EQU 18CCA set input=18CCA&if exist Chrome_Browser_Canary_A.lnk (st
 if /I %input% EQU 18CCR set input=18CCR&if exist Chrome_Browser_Canary_R.lnk (start Chrome_Browser_Canary_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 18CCI set input=18CCI&if exist Chrome_Browser_Canary_I.exe (start Chrome_Browser_Canary_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 18CCO cls&set input=18CCO&goto startUninstallationInstructions
+if /I %input% EQU 19MA1 set input=19MA1&if exist MicroSys_A1_Keyword_Research_A.lnk (start MicroSys_A1_Keyword_Research_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MA2 set input=19MA2&if exist MicroSys_A1_Sitemap_Generator_A.lnk (start MicroSys_A1_Sitemap_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MA3 set input=19MA3&if exist MicroSys_A1_Website_Analyzer_A.lnk (start MicroSys_A1_Website_Analyzer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MA4 set input=19MA4&if exist MicroSys_A1_Website_Download_A.lnk (start MicroSys_A1_Website_Download_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MA5 set input=19MA5&if exist MicroSys_A1_Website_Scraper_A.lnk (start MicroSys_A1_Website_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MA6 set input=19MA6&if exist MicroSys_A1_Website_Search_Engine_A.lnk (start MicroSys_A1_Website_Search_Engine_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MA7 set input=19MA7&if exist MicroSys_TechSEO360_A.lnk (start MicroSys_TechSEO360_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MAA set input=19MAA&if exist MicroSys_TimeSage_Timesheets_A.lnk (start MicroSys_TimeSage_Timesheets_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MAB set input=19MAB&if exist MicroSys_Automation_Batch_Tools_A.lnk (start MicroSys_Automation_Batch_Tools_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MAC set input=19MAC&if exist MicroSys_Ajour_A.lnk (start MicroSys_Ajour_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MAD set input=19MAD&if exist MicroSys_Corner_A.lnk (start MicroSys_Corner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MAE set input=19MAE&if exist MicroSys_Launcher_A.lnk (start MicroSys_Launcher_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MR1 set input=19MR1&if exist MicroSys_A1_Keyword_Research_R.lnk (start MicroSys_A1_Keyword_Research_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MR2 set input=19MR2&if exist MicroSys_A1_Sitemap_Generator_R.lnk (start MicroSys_A1_Sitemap_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MR3 set input=19MR3&if exist MicroSys_A1_Website_Analyzer_R.lnk (start MicroSys_A1_Website_Analyzer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MR4 set input=19MR4&if exist MicroSys_A1_Website_Download_R.lnk (start MicroSys_A1_Website_Download_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MR5 set input=19MR5&if exist MicroSys_A1_Website_Scraper_R.lnk (start MicroSys_A1_Website_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MR6 set input=19MR6&if exist MicroSys_A1_Website_Search_Engine_R.lnk (start MicroSys_A1_Website_Search_Engine_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MR7 set input=19MR7&if exist MicroSys_TechSEO360_R.lnk (start MicroSys_TechSEO360_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MRA set input=19MRA&if exist MicroSys_TimeSage_Timesheets_R.lnk (start MicroSys_TimeSage_Timesheets_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MRB set input=19MRB&if exist MicroSys_Automation_Batch_Tools_R.lnk (start MicroSys_Automation_Batch_Tools_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MRC set input=19MRC&if exist MicroSys_Ajour_R.lnk (start MicroSys_Ajour_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MRD set input=19MRD&if exist MicroSys_Corner_R.lnk (start MicroSys_Corner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MRE set input=19MRE&if exist MicroSys_Launcher_R.lnk (start MicroSys_Launcher_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MI1 set input=19MI1&if exist MicroSys_A1_Keyword_Research_I.exe (start MicroSys_A1_Keyword_Research_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MI2 set input=19MI2&if exist MicroSys_A1_Sitemap_Generator_I.exe (start MicroSys_A1_Sitemap_Generator_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MI3 set input=19MI3&if exist MicroSys_A1_Website_Analyzer_I.exe (start MicroSys_A1_Website_Analyzer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MI4 set input=19MI4&if exist MicroSys_A1_Website_Download_I.exe (start MicroSys_A1_Website_Download_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MI5 set input=19MI5&if exist MicroSys_A1_Website_Scraper_I.exe (start MicroSys_A1_Website_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MI6 set input=19MI6&if exist MicroSys_A1_Website_Search_Engine_I.exe (start MicroSys_A1_Website_Search_Engine_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MI7 set input=19MI7&if exist MicroSys_TechSEO360_I.exe (start MicroSys_TechSEO360_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MIA set input=19MIA&if exist MicroSys_TimeSage_Timesheets_I.exe (start MicroSys_TimeSage_Timesheets_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MIB set input=19MIB&if exist MicroSys_Automation_Batch_Tools_I.exe (start MicroSys_Automation_Batch_Tools_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MIC set input=19MIC&if exist MicroSys_Ajour_I.exe (start MicroSys_Ajour_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MID set input=19MID&if exist MicroSys_Corner_I.exe (start MicroSys_Corner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MIE set input=19MIE&if exist MicroSys_Launcher_I.exe (start MicroSys_Launcher_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MO1 set input=19MO1&if exist MicroSys_A1_Keyword_Research_O.lnk (start MicroSys_A1_Keyword_Research_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MO2 set input=19MO2&if exist MicroSys_A1_Sitemap_Generator_O.lnk (start MicroSys_A1_Sitemap_Generator_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MO3 set input=19MO3&if exist MicroSys_A1_Website_Analyzer_O.lnk (start MicroSys_A1_Website_Analyzer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MO4 set input=19MO4&if exist MicroSys_A1_Website_Download_O.lnk (start MicroSys_A1_Website_Download_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MO5 set input=19MO5&if exist MicroSys_A1_Website_Scraper_O.lnk (start MicroSys_A1_Website_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MO6 set input=19MO6&if exist MicroSys_A1_Website_Search_Engine_O.lnk (start MicroSys_A1_Website_Search_Engine_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MO7 set input=19MO7&if exist MicroSys_TechSEO360_O.lnk (start MicroSys_TechSEO360_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MOA set input=19MOA&if exist MicroSys_TimeSage_Timesheets_O.lnk (start MicroSys_TimeSage_Timesheets_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MOB set input=19MOB&if exist MicroSys_Automation_Batch_Tools_O.lnk (start MicroSys_Automation_Batch_Tools_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MOC set input=19MOC&if exist MicroSys_Ajour_O.lnk (start MicroSys_Ajour_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MOD set input=19MOD&if exist MicroSys_Corner_O.lnk (start MicroSys_Corner_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 19MOE set input=19MOE&if exist MicroSys_Launcher_O.lnk (start MicroSys_Launcher_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 ::# Main Menu Dialer Functions Start With 2
 :menuMainDialerStartWith2
@@ -116878,10 +119203,13 @@ if /I %input% EQU 57G cls&goto startSnagitPromptDialerMode
 if /I %input% EQU 57P cls&goto startPhotolinePromptDialerMode
 if /I %input% EQU 57D cls&goto startPureDataPromptDialerMode
 if /I %input% EQU 57V cls&goto startVLCpromptDialerMode
+if /I %input% EQU 57W cls&goto startWinampPromptDialerMode
+if /I %input% EQU 57F cls&goto startClownfishPromptDialerMode
 if /I %input% EQU 58B cls&goto startBlenderPromptDialerMode
 if /I %input% EQU 58C cls&goto startCascadeurPromptDialerMode
 if /I %input% EQU 58D cls&goto startDaVinciResolvePromptDialerMode
 if /I %input% EQU 58E cls&goto startRemocappStudioPromptDialerMode
+if /I %input% EQU 58F cls&goto startFaceswapPromptDialerMode
 if /I %input% EQU 58K cls&goto startRokokoStudioPromptDialerMode
 if /I %input% EQU 59C cls&goto startSymetrixComposerPromptDialerMode
 if /I %input% EQU 59S cls&goto startSymetrixSymVuePromptDialerMode
@@ -116974,10 +119302,18 @@ if /I %input% EQU 57VA set input=57VA&if exist VLC_Media_Player_A.lnk (start VLC
 if /I %input% EQU 57VR set input=57VR&if exist VLC_Media_Player_R.lnk (start VLC_Media_Player_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 57VI set input=57VI&if exist VLC_Media_Player_I.exe (start VLC_Media_Player_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 57VO set input=57VO&if exist VLC_Media_Player_O.lnk (start VLC_Media_Player_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57WA set input=57WA&if exist Winamp_A.lnk (start Winamp_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57WR set input=57WR&if exist Winamp_R.lnk (start Winamp_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57WI set input=57WI&if exist Winamp_I.exe (start Winamp_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57WO set input=57WO&if exist Winamp_O.lnk (start Winamp_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57FA cls&goto startClownfishRunAdminPromptDialerMode
+if /I %input% EQU 57FR cls&goto startClownfishRunPromptDialerMode
+if /I %input% EQU 57FI set input=57FI&if exist Clownfish_I.exe (start Clownfish_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57FO set input=57FO&if exist Clownfish_O.lnk (start Clownfish_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 58BA set input=58BA&if exist Blender_A.lnk (start Blender_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 58BR set input=58BR&if exist Blender_R.lnk (start Blender_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 58BI set input=58BI&if exist Blender_I.exe (start Blender_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 58BO cls&set input=58BO&goto startUninstallationInstructions
+if /I %input% EQU 58BI set input=58BI&if exist Blender_I.msi (start Blender_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 58BO set input=58BO&if exist Blender_I.msi (start Blender_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 58CA set input=58CA&if exist Cascadeur_A.lnk (start Cascadeur_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 58CR set input=58CR&if exist Cascadeur_R.lnk (start Cascadeur_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 58CI set input=58CI&if exist Cascadeur_I.exe (start Cascadeur_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -116990,6 +119326,10 @@ if /I %input% EQU 58EA set input=58EA&if exist Remocapp_Studio_A.lnk (start Remo
 if /I %input% EQU 58ER set input=58ER&if exist Remocapp_Studio_R.lnk (start Remocapp_Studio_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 58EI set input=58EI&if exist Remocapp_Studio_I.exe (start Remocapp_Studio_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 58EO set input=58EO&if exist Remocapp_Studio_O.lnk (start Remocapp_Studio_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 58FA set input=58FA&if exist Faceswap_A.lnk (start Faceswap_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 58FR set input=58FR&if exist Faceswap_R.lnk (start Faceswap_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 58FI set input=58FI&if exist Faceswap_I.exe (start Faceswap_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 58FO cls&set input=58FO&goto startUninstallationInstructions
 if /I %input% EQU 58KA set input=58KA&if exist Rokoko_Studio_A.lnk (start Rokoko_Studio_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 58KR set input=58KR&if exist Rokoko_Studio_R.lnk (start Rokoko_Studio_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 58KI set input=58KI&if exist Rokoko_Studio_I.exe (start Rokoko_Studio_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -117227,6 +119567,14 @@ if /I %input% EQU 54DIW set input=54DIW&if exist Adobe_Prelude_I.lnk (start Adob
 if /I %input% EQU 54DIX set input=54DIX&if exist Adobe_RoboHelp_I.lnk (start Adobe_RoboHelp_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 54DIY set input=54DIY&if exist Adobe_SpeedGrade_I.lnk (start Adobe_SpeedGrade_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 54DIZ set input=54DIZ&if exist Adobe_XD_Y.WWW (start Adobe_XD_Y.WWW&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57FAM set input=57FAM&if exist Clownfish_A.lnk (start Clownfish_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57FAP set input=57FAP&if exist Clownfish_Push2Talk_A.lnk (start Clownfish_Push2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57FAS set input=57FAS&if exist Clownfish_SoundBoard_A.lnk (start Clownfish_SoundBoard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57FAW set input=57FAW&if exist Clownfish_Win2Talk_A.lnk (start Clownfish_Win2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57FRM set input=57FRM&if exist Clownfish_R.lnk (start Clownfish_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57FRP set input=57FRP&if exist Clownfish_Push2Talk_R.lnk (start Clownfish_Push2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57FRS set input=57FRS&if exist Clownfish_SoundBoard_R.lnk (start Clownfish_SoundBoard_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 57FRW set input=57FRW&if exist Clownfish_Win2Talk_R.lnk (start Clownfish_Win2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 ::# Main Menu Dialer Functions Start With 6
 :menuMainDialerStartWith6
@@ -117432,7 +119780,7 @@ if /I %input% EQU 78I set input=78I&if exist JRiver_Media_Center_I.exe (start JR
 if /I %input% EQU 78O set input=78O&if exist JRiver_Media_Center_O.lnk (start JRiver_Media_Center_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 791 cls&goto startPowerISOpromptDialerMode
 if /I %input% EQU 792 cls&goto startUltraISOpromptDialerMode
-if /I %input% EQU 793 cls&goto startAdobeAcrobatPromptDialerMode
+if /I %input% EQU 793 cls&goto startAdobeAcrobatAndPrinterConfigPromptDialerMode
 if /I %input% EQU 794 cls&goto startEBookAndDRMmanagerPromptDialerMode
 if /I %input% EQU 795 cls&goto startDVDFabPromptDialerMode
 if /I %input% EQU 796 cls&goto startUniFabPromptDialerMode
@@ -117460,10 +119808,10 @@ if /I %input% EQU 792A set input=792A&if exist UltraISO_A.lnk (start UltraISO_A.
 if /I %input% EQU 792R set input=792R&if exist UltraISO_R.lnk (start UltraISO_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 792I set input=792I&if exist UltraISO_I.exe (start UltraISO_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 792O set input=792O&if exist UltraISO_O.lnk (start UltraISO_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 793A set input=793A&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 793R set input=793R&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 793I set input=793I&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU 793O cls&set input=793O&goto startUninstallationInstructions
+if /I %input% EQU 793C cls&goto startPaperCutPromptDialerMode
+if /I %input% EQU 793H cls&goto startPrintHarborPromptDialerMode
+if /I %input% EQU 793A cls&goto startAdobeAcrobatPromptDialerMode
+if /I %input% EQU 793D cls&goto startBullzipPDFprinterPromptDialerMode
 if /I %input% EQU 794C cls&goto startCalibrePromptDialerMode
 if /I %input% EQU 794A cls&goto startAlfaPromptDialerMode
 if /I %input% EQU 794N cls&goto startNoteBurnerPromptDialerMode
@@ -117501,6 +119849,23 @@ if /I %input% EQU 76AAE set input=76AAE&if exist Magnet_Examine_A.lnk (start Mag
 if /I %input% EQU 76AAP set input=76AAP&if exist Magnet_Process_A.lnk (start Magnet_Process_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 76ARE set input=76ARE&if exist Magnet_Examine_R.lnk (start Magnet_Examine_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 76ARP set input=76ARP&if exist Magnet_Process_R.lnk (start Magnet_Process_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793CA set input=793CA&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793CR set input=793CR&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793CI set input=793CI&if exist PaperCut_I.exe (start PaperCut_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793CO set input=793CO&if exist PaperCut_O.lnk (start PaperCut_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793HA set input=793HA&if exist PrintHarbor_A.lnk (start PrintHarbor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793HR set input=793HR&if exist PrintHarbor_R.lnk (start PrintHarbor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793HI set input=793HI&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793HO set input=793HO&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793AA set input=793AA&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793AR set input=793AR&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793AI set input=793AI&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793AO cls&set input=793AO&goto startUninstallationInstructions
+if /I %input% EQU 793DA set input=793DA&if exist Bullzip_PDF_Printer_A.lnk (start Bullzip_PDF_Printer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793DR set input=793DR&if exist Bullzip_PDF_Printer_R.lnk (start Bullzip_PDF_Printer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793DI set input=793DI&if exist Bullzip_PDF_Printer_I.exe (start Bullzip_PDF_Printer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793DO set input=793DO&if exist Bullzip_PDF_Printer_O.lnk (start Bullzip_PDF_Printer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 793DC set input=793DC&if exist Bullzip_PDF_Printer_C.lnk (start Bullzip_PDF_Printer_C.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 794CA set input=794CA&if exist Calibre_A.lnk (start Calibre_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 794CR set input=794CR&if exist Calibre_R.lnk (start Calibre_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 794CI set input=794CI&if exist Calibre_I.msi (start Calibre_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -119276,17 +121641,19 @@ if /I "%input:~0,1%"=="%%" goto exitBatchProgram
 goto :eof
 ::# Auxiliary Commands Start With Apostrophe
 :menuAuxiliaryPassApostrophe
+if /I "%input:~0,1%"=="'" cls&set input=0&if %status% EQU alpha (goto startMainAlphabetized1) else if %status% EQU beta (goto startMainAlphabetized2) else if %status% EQU gamma (goto startMainAlphabetized1) else goto startMain
 goto :eof
 ::# Auxiliary Commands Start With Grave Accent
 :menuAuxiliaryPassGraveAccent
-pause
+if /I "%input:~0,1%"=="`" set input=`&if exist TRUMP_LINK_1_R.lnk (start TRUMP_LINK_1_R.lnk&if %status% EQU alpha (goto startPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startPreExitAlphabetized3Prompt) else goto startPreExitPrompt) else if %status% EQU alpha (goto startFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFailedExitAlphabetized3Prompt) else goto startFailedExitPrompt
 goto :eof
 ::# Auxiliary Commands Start With Tilde
 :menuAuxiliaryPassTilde
-pause
+if /I "%input:~0,1%"=="~" set input=~&if exist TRUMP_LINK_2_R.lnk (start TRUMP_LINK_2_R.lnk&if %status% EQU alpha (goto startPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startPreExitAlphabetized3Prompt) else goto startPreExitPrompt) else if %status% EQU alpha (goto startFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFailedExitAlphabetized3Prompt) else goto startFailedExitPrompt
 goto :eof
 ::# Auxiliary Commands Start With Colon
 :menuAuxiliaryPassColon
+if /I "%input:~0,1%"==":" set input=:&if exist TRUMP_LINK_3_R.lnk (start TRUMP_LINK_3_R.lnk&if %status% EQU alpha (goto startPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startPreExitAlphabetized3Prompt) else goto startPreExitPrompt) else if %status% EQU alpha (goto startFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFailedExitAlphabetized3Prompt) else goto startFailedExitPrompt
 goto :eof
 ::# Auxiliary Commands Start With Period
 :menuAuxiliaryPassPeriod
@@ -119310,7 +121677,7 @@ if /I %input% EQU about cls&set input=About&goto startAbout
 if /I %input% EQU alert cls&set input=Alert&goto startAlert
 if /I %input% EQU alert- cls&set input=Alert&goto startAlert
 if /I %input% EQU alert-1 cls&goto startHitmanDuoPromptDialerMode
-if /I %input% EQU alert-2 cls&goto startESETonlineScannerPromptDialerMode
+if /I %input% EQU alert-2 cls&goto startESETonlineScannerAndSysInspectorPromptDialerMode
 if /I %input% EQU alert-3 cls&goto startMWBadwCleanerPromptDialerMode
 if /I %input% EQU alert-4 cls&goto startNortonPowerEraserPromptDialerMode
 if /I %input% EQU alert-5 cls&goto startStingerPromptDialerMode
@@ -119320,10 +121687,8 @@ if /I %input% EQU alert-8 cls&goto startRevoToolsPromptDialerMode
 if /I %input% EQU alert-9 cls&goto startAlertAlt
 if /I %input% EQU alert-1S cls&goto startHitmanProPromptDialerMode
 if /I %input% EQU alert-1A cls&goto startHitmanProAlertPromptDialerMode
-if /I %input% EQU alert-2A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-2R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-2I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-2O cls&set input=Alert-2O&goto startUninstallationInstructions
+if /I %input% EQU alert-2S cls&goto startESETonlineScannerPromptDialerMode
+if /I %input% EQU alert-2I cls&goto startESETsysInspectorPromptDialerMode
 if /I %input% EQU alert-3A set input=Alert-3A&if exist MWB_ADWcleaner_A.lnk (start MWB_ADWcleaner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-3R set input=Alert-3R&if exist MWB_ADWcleaner_R.lnk (start MWB_ADWcleaner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-4A set input=Alert-4A&if exist Norton_Power_Eraser_A.lnk (start Norton_Power_Eraser_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -119355,6 +121720,14 @@ if /I %input% EQU alert-1AA set input=Alert-1AA&if exist HitmanPro.Alert_A.lnk (
 if /I %input% EQU alert-1AR set input=Alert-1AR&if exist HitmanPro.Alert_R.lnk (start HitmanPro.Alert_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-1AI set input=Alert-1AI&if exist HitmanPro.Alert_I.exe (start HitmanPro.Alert_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-1AO cls&set input=Alert-1AO&goto startUninstallationInstructions
+if /I %input% EQU alert-2SA set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-2SR set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-2SI set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-2SO cls&set input=Alert-2SO&goto startUninstallationInstructions
+if /I %input% EQU alert-2IA set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-2IR set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-2II set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU alert-2IO cls&set input=Alert-2IO&goto startUninstallationInstructions
 if /I %input% EQU alert-6AA set input=Alert-6AA&if exist KART_A.lnk (start KART_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-6AR set input=Alert-6AR&if exist KART_R.lnk (start KART_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-6AI set input=Alert-6AI&if exist KART_I.exe (start KART_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -119378,7 +121751,7 @@ if /I %input% EQU alert-91O cls&set input=Alert-91O&goto startUninstallationInst
 if /I %input% EQU alert-92A set input=Alert-92A&if exist ESET_NOD32_A.lnk (start ESET_NOD32_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-92R set input=Alert-92R&if exist ESET_NOD32_R.lnk (start ESET_NOD32_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-92I set input=Alert-92I&if exist ESET_NOD32_I.exe (start ESET_NOD32_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alert-92O cls&set input=Alert-92O&goto startUninstallationInstructions
+if /I %input% EQU alert-92O set input=Alert-92O&if exist ESET_NOD32_O.exe (start ESET_NOD32_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-93A set input=Alert-93A&if exist Malwarebytes_A.lnk (start Malwarebytes_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-93R set input=Alert-93R&if exist Malwarebytes_R.lnk (start Malwarebytes_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-93I set input=Alert-93I&if exist Malwarebytes_I.exe (start Malwarebytes_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -119980,6 +122353,8 @@ if /I %input% EQU installer-2IA set input=Installer-2IA&if exist IExpress_A.lnk 
 if /I %input% EQU installer-2IR set input=Installer-2IR&if exist IExpress_R.lnk (start IExpress_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-2OA set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-2OR set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-2OI set input=Installer-2OI&if exist Orca_I.lnk (start Orca_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU installer-2OO cls&set input=Installer-2OO&goto startUninstallationInstructions
 if /I %input% EQU installer-3IA set input=Installer-3IA&if exist Inno_Setup_A.lnk (start Inno_Setup_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-3IR set input=Installer-3IR&if exist Inno_Setup_R.lnk (start Inno_Setup_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-3II set input=Installer-3II&if exist Inno_Setup_I.exe (start Inno_Setup_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -120551,6 +122926,7 @@ if /I %input% EQU PF-86 set input=PF-86&if exist Program_Files_x86_R.lnk (start 
 if /I %input% EQU pictures set input=Pictures&if exist Pictures_R.lnk (start Pictures_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU platform set input=Platform&if exist Platform_R.lnk (start Platform_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU plugins cls&set input=Plugins&goto startPlugins
+if /I %input% EQU print cls&set input=0&goto startPrint
 if /I %input% EQU profile set input=Profile&if exist Profile_R.lnk (start Profile_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU programdata set input=ProgramData&if exist ProgramData_R.lnk (start ProgramData_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU p-drive cls&set input=P-drive&CD /D P:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
@@ -120571,7 +122947,7 @@ goto :eof
 if /I %input% EQU sample set input=0&set status=sample&call :startSampleShortcutReplace
 if /I %input% EQU shortcut cls&set input=Shortcut&goto startShortcutChecker
 if /I %input% EQU sigma cls&set input=Sigma&goto startSigma
-if /I %input% EQU size cls&set input=Size&goto startSize
+if /I %input% EQU size cls&echo Processing.&set input=Size&goto startSize
 if /I %input% EQU stealth set input=nul&set status=stealth&call :startStealthShortcutReplace
 if /I %input% EQU system32 set input=System32&if exist System32_R.lnk (start System32_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU s-drive cls&set input=S-drive&CD /D S:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
@@ -120999,6 +123375,7 @@ if /I %input% EQU short cls&set input=Shortcut&goto startShortcutChecker
 if /I %input% EQU shor cls&set input=Shortcut&goto startShortcutChecker
 if /I %input% EQU sho cls&set input=Shortcut&goto startShortcutChecker
 if /I %input% EQU sigm cls&set input=Sigma&goto startSigma
+if /I %input% EQU siz cls&echo Processing.&set input=Size&goto startSize
 if /I %input% EQU stealt set input=nul&set status=stealth&call :startStealthShortcutReplace
 if /I %input% EQU steal set input=nul&set status=stealth&call :startStealthShortcutReplace
 if /I %input% EQU stea set input=nul&set status=stealth&call :startStealthShortcutReplace
@@ -121067,6 +123444,7 @@ if /I %input% EQU plat set input=Platform&if exist Platform_R.lnk (start Platfor
 if /I %input% EQU plugin cls&set input=Plugins&goto startPlugins
 if /I %input% EQU plugi cls&set input=Plugins&goto startPlugins
 if /I %input% EQU plug cls&set input=Plugins&goto startPlugins
+if /I %input% EQU prin cls&set input=0&goto startPrint
 if /I %input% EQU profil set input=Profile&if exist Profile_R.lnk (start Profile_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU profi set input=Profile&if exist Profile_R.lnk (start Profile_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU prof set input=Profile&if exist Profile_R.lnk (start Profile_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
@@ -121744,16 +124122,16 @@ if /I %input% EQU Acunetix-I set input=Network-7AI&if exist Acunetix_I.exe (star
 if /I %input% EQU Acunetix-O cls&set input=Network-7AO&goto startUninstallationInstructions
 if /I %input% EQU Adobe-A cls&goto startAdobeAcrobatPromptDialerMode
 if /I %input% EQU Adobe-A- cls&goto startAdobeAcrobatPromptDialerMode
-if /I %input% EQU Adobe-A-A set input=793A&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Adobe-A-R set input=793R&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Adobe-A-I set input=793I&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Adobe-A-O cls&set input=793O&goto startUninstallationInstructions
+if /I %input% EQU Adobe-A-A set input=793AA&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Adobe-A-R set input=793AR&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Adobe-A-I set input=793AI&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Adobe-A-O cls&set input=793AO&goto startUninstallationInstructions
 if /I %input% EQU Adobe-Acrobat cls&goto startAdobeAcrobatPromptDialerMode
 if /I %input% EQU Adobe-Acrobat- cls&goto startAdobeAcrobatPromptDialerMode
-if /I %input% EQU Adobe-Acrobat-A set input=793A&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Adobe-Acrobat-R set input=793R&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Adobe-Acrobat-I set input=793I&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Adobe-Acrobat-O cls&set input=793O&goto startUninstallationInstructions
+if /I %input% EQU Adobe-Acrobat-A set input=793AA&if exist Adobe_Acrobat_A.lnk (start Adobe_Acrobat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Adobe-Acrobat-R set input=793AR&if exist Adobe_Acrobat_R.lnk (start Adobe_Acrobat_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Adobe-Acrobat-I set input=793AI&if exist Adobe_Acrobat_I.lnk (start Adobe_Acrobat_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Adobe-Acrobat-O cls&set input=793AO&goto startUninstallationInstructions
 if /I %input% EQU Adobe-S cls&goto startAdobeStudioPromptDialerMode
 if /I %input% EQU Adobe-S- cls&goto startAdobeStudioPromptDialerMode
 if /I %input% EQU Adobe-S-A cls&goto startAdobeStudioRunAdminPromptDialerMode
@@ -122750,8 +125128,8 @@ if /I %input% EQU Blender cls&goto startBlenderPromptDialerMode
 if /I %input% EQU Blender- cls&goto startBlenderPromptDialerMode
 if /I %input% EQU Blender-A set input=58BA&if exist Blender_A.lnk (start Blender_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Blender-R set input=58BR&if exist Blender_R.lnk (start Blender_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Blender-I set input=58BI&if exist Blender_I.exe (start Blender_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU Blender-O cls&set input=58BO&goto startUninstallationInstructions
+if /I %input% EQU Blender-I set input=58BI&if exist Blender_I.msi (start Blender_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Blender-O set input=58BO&if exist Blender_I.msi (start Blender_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Blood cls&goto startBloodHoundPromptDialerMode
 if /I %input% EQU Blood- cls&goto startBloodHoundPromptDialerMode
 if /I %input% EQU Blood-A set input=Network-3BA&if exist BloodHound_A.lnk (start BloodHound_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -122820,6 +125198,34 @@ if /I %input% EQU Bria-Solo-A set input=Workspace-3BA&if exist Bria_Solo_A.lnk (
 if /I %input% EQU Bria-Solo-R set input=Workspace-3BR&if exist Bria_Solo_R.lnk (start Bria_Solo_R.lnk&goto startPreExitPrompt) else if exist X-Lite_R.lnk (start X-Lite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Bria-Solo-I set input=Workspace-3BI&if exist Bria_Solo_I.exe (start Bria_Solo_I.exe&goto startPreExitPrompt) else if exist X-Lite_I.exe (start X-Lite_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Bria-Solo-O cls&set input=Workspace-3BO&goto startUninstallationInstructions
+if /I %input% EQU Bull cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bull- cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bull-A set input=793DA&if exist Bullzip_PDF_Printer_A.lnk (start Bullzip_PDF_Printer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bull-R set input=793DR&if exist Bullzip_PDF_Printer_R.lnk (start Bullzip_PDF_Printer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bull-I set input=793DI&if exist Bullzip_PDF_Printer_I.exe (start Bullzip_PDF_Printer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bull-O set input=793DO&if exist Bullzip_PDF_Printer_O.lnk (start Bullzip_PDF_Printer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bull-C set input=793DC&if exist Bullzip_PDF_Printer_C.lnk (start Bullzip_PDF_Printer_C.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip- cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-A set input=793DA&if exist Bullzip_PDF_Printer_A.lnk (start Bullzip_PDF_Printer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-R set input=793DR&if exist Bullzip_PDF_Printer_R.lnk (start Bullzip_PDF_Printer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-I set input=793DI&if exist Bullzip_PDF_Printer_I.exe (start Bullzip_PDF_Printer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-O set input=793DO&if exist Bullzip_PDF_Printer_O.lnk (start Bullzip_PDF_Printer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-C set input=793DC&if exist Bullzip_PDF_Printer_C.lnk (start Bullzip_PDF_Printer_C.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-PDF cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-PDF- cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-PDF-A set input=793DA&if exist Bullzip_PDF_Printer_A.lnk (start Bullzip_PDF_Printer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-PDF-R set input=793DR&if exist Bullzip_PDF_Printer_R.lnk (start Bullzip_PDF_Printer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-PDF-I set input=793DI&if exist Bullzip_PDF_Printer_I.exe (start Bullzip_PDF_Printer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-PDF-O set input=793DO&if exist Bullzip_PDF_Printer_O.lnk (start Bullzip_PDF_Printer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-PDF-C set input=793DC&if exist Bullzip_PDF_Printer_C.lnk (start Bullzip_PDF_Printer_C.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-PDF-Printer cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-PDF-Printer- cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-PDF-Printer-A set input=793DA&if exist Bullzip_PDF_Printer_A.lnk (start Bullzip_PDF_Printer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-PDF-Printer-R set input=793DR&if exist Bullzip_PDF_Printer_R.lnk (start Bullzip_PDF_Printer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-PDF-Printer-I set input=793DI&if exist Bullzip_PDF_Printer_I.exe (start Bullzip_PDF_Printer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-PDF-Printer-O set input=793DO&if exist Bullzip_PDF_Printer_O.lnk (start Bullzip_PDF_Printer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Bullzip-PDF-Printer-C set input=793DC&if exist Bullzip_PDF_Printer_C.lnk (start Bullzip_PDF_Printer_C.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Burp cls&goto startBurpSuitePromptDialerMode
 if /I %input% EQU Burp- cls&goto startBurpSuitePromptDialerMode
 if /I %input% EQU Burp-J cls&goto startBurpSuitePortablePromptDialerMode
@@ -123214,6 +125620,34 @@ if /I %input% EQU Cloner-A set input=Omega-7SA&if exist Serial_Cloner_A.lnk (sta
 if /I %input% EQU Cloner-R set input=Omega-7SR&if exist Serial_Cloner_R.lnk (start Serial_Cloner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Cloner-I set input=Omega-7SI&if exist Serial_Cloner_I.exe (start Serial_Cloner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Cloner-O set input=Omega-7SO&if exist Serial_Cloner_O.lnk (start Serial_Cloner_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clown cls&goto startClownfishPromptDialerMode
+if /I %input% EQU Clown- cls&goto startClownfishPromptDialerMode
+if /I %input% EQU Clown-A cls&goto startClownfishRunAdminPromptDialerMode
+if /I %input% EQU Clown-R cls&goto startClownfishRunPromptDialerMode
+if /I %input% EQU Clown-I set input=57FI&if exist Clownfish_I.exe (start Clownfish_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clown-O set input=57FO&if exist Clownfish_O.lnk (start Clownfish_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clown-AM set input=57FAM&if exist Clownfish_A.lnk (start Clownfish_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clown-AP set input=57FAP&if exist Clownfish_Push2Talk_A.lnk (start Clownfish_Push2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clown-AS set input=57FAS&if exist Clownfish_SoundBoard_A.lnk (start Clownfish_SoundBoard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clown-AW set input=57FAW&if exist Clownfish_Win2Talk_A.lnk (start Clownfish_Win2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clown-RM set input=57FRM&if exist Clownfish_R.lnk (start Clownfish_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clown-RP set input=57FRP&if exist Clownfish_Push2Talk_R.lnk (start Clownfish_Push2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clown-RS set input=57FRS&if exist Clownfish_SoundBoard_R.lnk (start Clownfish_SoundBoard_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clown-RW set input=57FRW&if exist Clownfish_Win2Talk_R.lnk (start Clownfish_Win2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clownfish cls&goto startClownfishPromptDialerMode
+if /I %input% EQU Clownfish- cls&goto startClownfishPromptDialerMode
+if /I %input% EQU Clownfish-A cls&goto startClownfishRunAdminPromptDialerMode
+if /I %input% EQU Clownfish-R cls&goto startClownfishRunPromptDialerMode
+if /I %input% EQU Clownfish-I set input=57FI&if exist Clownfish_I.exe (start Clownfish_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clownfish-O set input=57FO&if exist Clownfish_O.lnk (start Clownfish_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clownfish-AM set input=57FAM&if exist Clownfish_A.lnk (start Clownfish_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clownfish-AP set input=57FAP&if exist Clownfish_Push2Talk_A.lnk (start Clownfish_Push2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clownfish-AS set input=57FAS&if exist Clownfish_SoundBoard_A.lnk (start Clownfish_SoundBoard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clownfish-AW set input=57FAW&if exist Clownfish_Win2Talk_A.lnk (start Clownfish_Win2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clownfish-RM set input=57FRM&if exist Clownfish_R.lnk (start Clownfish_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clownfish-RP set input=57FRP&if exist Clownfish_Push2Talk_R.lnk (start Clownfish_Push2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clownfish-RS set input=57FRS&if exist Clownfish_SoundBoard_R.lnk (start Clownfish_SoundBoard_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Clownfish-RW set input=57FRW&if exist Clownfish_Win2Talk_R.lnk (start Clownfish_Win2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CMake cls&goto startCMakePromptDialerMode
 if /I %input% EQU CMake- cls&goto startCMakePromptDialerMode
 if /I %input% EQU CMake-A cls&goto startCMakeRunAdminPromptDialerMode
@@ -123961,31 +126395,49 @@ if /I %input% EQU ESET-N cls&goto startESETNOD32AVpromptDialerMode
 if /I %input% EQU ESET-N-A set input=Alert-92A&if exist ESET_NOD32_A.lnk (start ESET_NOD32_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ESET-N-R set input=Alert-92R&if exist ESET_NOD32_R.lnk (start ESET_NOD32_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ESET-N-I set input=Alert-92I&if exist ESET_NOD32_I.exe (start ESET_NOD32_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ESET-N-O cls&set input=Alert-92O&goto startUninstallationInstructions
+if /I %input% EQU ESET-N-O set input=Alert-92O&if exist ESET_NOD32_O.exe (start ESET_NOD32_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ESET-NOD32 cls&goto startESETNOD32AVpromptDialerMode
 if /I %input% EQU ESET-NOD32- cls&goto startESETNOD32AVpromptDialerMode
 if /I %input% EQU ESET-NOD32-A set input=Alert-92A&if exist ESET_NOD32_A.lnk (start ESET_NOD32_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ESET-NOD32-R set input=Alert-92R&if exist ESET_NOD32_R.lnk (start ESET_NOD32_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ESET-NOD32-I set input=Alert-92I&if exist ESET_NOD32_I.exe (start ESET_NOD32_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ESET-NOD32-O cls&set input=Alert-92O&goto startUninstallationInstructions
+if /I %input% EQU ESET-NOD32-O set input=Alert-92O&if exist ESET_NOD32_O.exe (start ESET_NOD32_O.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ESET-O cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-O- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-O-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ESET-O-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ESET-O-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ESET-O-O cls&set input=Alert-2O&goto startUninstallationInstructions
+if /I %input% EQU ESET-O-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-O-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-O-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-O-O cls&set input=Alert-2SO&goto startUninstallationInstructions
 if /I %input% EQU ESET-Online cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Online- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-Online-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ESET-Online-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ESET-Online-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ESET-Online-O cls&set input=Alert-2O&goto startUninstallationInstructions
+if /I %input% EQU ESET-Online-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-Online-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-Online-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-Online-O cls&set input=Alert-2SO&goto startUninstallationInstructions
 if /I %input% EQU ESET-Online-Scanner cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Online-Scanner- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-Online-Scanner-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ESET-Online-Scanner-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ESET-Online-Scanner-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU ESET-Online-Scanner-O cls&set input=Alert-2O&goto startUninstallationInstructions
+if /I %input% EQU ESET-Online-Scanner-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-Online-Scanner-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-Online-Scanner-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-Online-Scanner-O cls&set input=Alert-2SO&goto startUninstallationInstructions
+if /I %input% EQU ESET-S cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-S- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-S-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-S-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-S-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-S-O cls&set input=Alert-2IO&goto startUninstallationInstructions
+if /I %input% EQU ESET-Sys cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sys- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sys-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-Sys-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-Sys-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-Sys-O cls&set input=Alert-2IO&goto startUninstallationInstructions
+if /I %input% EQU ESET-SysInspector cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspector- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspector-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-SysInspector-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-SysInspector-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ESET-SysInspector-O cls&set input=Alert-2IO&goto startUninstallationInstructions
 if /I %input% EQU Essential cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essential- cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essential-A set input=Network-6EA&if exist Essential_NetTools_A.lnk (start Essential_NetTools_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -124053,6 +126505,18 @@ if /I %input% EQU F2KO-BAT2EXE cls&goto startF2KO_BAT2EXEpromptDialerMode
 if /I %input% EQU F2KO-BAT2EXE- cls&goto startF2KO_BAT2EXEpromptDialerMode
 if /I %input% EQU F2KO-BAT2EXE-A set input=99791FA&if exist F2KO_BAT2EXE_A.lnk (start F2KO_BAT2EXE_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU F2KO-BAT2EXE-R set input=99791FR&if exist F2KO_BAT2EXE_R.lnk (start F2KO_BAT2EXE_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Face cls&goto startFaceswapPromptDialerMode
+if /I %input% EQU Face- cls&goto startFaceswapPromptDialerMode
+if /I %input% EQU Face-A set input=58FA&if exist Faceswap_A.lnk (start Faceswap_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Face-R set input=58FR&if exist Faceswap_R.lnk (start Faceswap_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Face-I set input=58FI&if exist Faceswap_I.exe (start Faceswap_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Face-O cls&set input=58FO&goto startUninstallationInstructions
+if /I %input% EQU Faceswap cls&goto startFaceswapPromptDialerMode
+if /I %input% EQU Faceswap- cls&goto startFaceswapPromptDialerMode
+if /I %input% EQU Faceswap-A set input=58FA&if exist Faceswap_A.lnk (start Faceswap_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Faceswap-R set input=58FR&if exist Faceswap_R.lnk (start Faceswap_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Faceswap-I set input=58FI&if exist Faceswap_I.exe (start Faceswap_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Faceswap-O cls&set input=58FO&goto startUninstallationInstructions
 if /I %input% EQU FadCrypt cls&goto startFadCryptPromptDialerMode
 if /I %input% EQU FadCrypt- cls&goto startFadCryptPromptDialerMode
 if /I %input% EQU FadCrypt-A cls&goto startFadCryptRunAdminPromptDialerMode
@@ -124183,6 +126647,20 @@ if /I %input% EQU Firefox-Nightly-Browser-RY set input=15NRY&if exist Firefox_Br
 if /I %input% EQU Firefox-Nightly-Browser-RN set input=15NRN&if exist Firefox_Browser_Nightly_R.lnk (start Firefox_Browser_Nightly_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Firefox-Nightly-Browser-I set input=15NI&if exist Firefox_Browser_Nightly_I.exe (start Firefox_Browser_Nightly_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Firefox-Nightly-Browser-O cls&set input=15NO&goto startUninstallationInstructions
+if /I %input% EQU Fish cls&goto startClownfishPromptDialerMode
+if /I %input% EQU Fish- cls&goto startClownfishPromptDialerMode
+if /I %input% EQU Fish-A cls&goto startClownfishRunAdminPromptDialerMode
+if /I %input% EQU Fish-R cls&goto startClownfishRunPromptDialerMode
+if /I %input% EQU Fish-I set input=57FI&if exist Clownfish_I.exe (start Clownfish_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Fish-O set input=57FO&if exist Clownfish_O.lnk (start Clownfish_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Fish-AM set input=57FAM&if exist Clownfish_A.lnk (start Clownfish_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Fish-AP set input=57FAP&if exist Clownfish_Push2Talk_A.lnk (start Clownfish_Push2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Fish-AS set input=57FAS&if exist Clownfish_SoundBoard_A.lnk (start Clownfish_SoundBoard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Fish-AW set input=57FAW&if exist Clownfish_Win2Talk_A.lnk (start Clownfish_Win2Talk_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Fish-RM set input=57FRM&if exist Clownfish_R.lnk (start Clownfish_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Fish-RP set input=57FRP&if exist Clownfish_Push2Talk_R.lnk (start Clownfish_Push2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Fish-RS set input=57FRS&if exist Clownfish_SoundBoard_R.lnk (start Clownfish_SoundBoard_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Fish-RW set input=57FRW&if exist Clownfish_Win2Talk_R.lnk (start Clownfish_Win2Talk_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU FL cls&goto startFLstudioPromptDialerMode
 if /I %input% EQU FL- cls&goto startFLstudioPromptDialerMode
 if /I %input% EQU FL-A set input=52FA&if exist FL_Studio_A.lnk (start FL_Studio_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -124297,6 +126775,12 @@ if /I %input% EQU Freegate cls&goto startFreegateIPspooferPromptDialerMode
 if /I %input% EQU Freegate- cls&goto startFreegateIPspooferPromptDialerMode
 if /I %input% EQU Freegate-A set input=Network-8FA&if exist Freegate_IP_Spoofer_A.lnk (start Freegate_IP_Spoofer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Freegate-R set input=Network-8FR&if exist Freegate_IP_Spoofer_R.lnk (start Freegate_IP_Spoofer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Frog cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Frog- cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Frog-A set input=19FA&if exist Screaming_Frog_SEO_Spider_A.lnk (start Screaming_Frog_SEO_Spider_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Frog-R set input=19FR&if exist Screaming_Frog_SEO_Spider_R.lnk (start Screaming_Frog_SEO_Spider_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Frog-I set input=19FI&if exist Screaming_Frog_SEO_Spider_I.exe (start Screaming_Frog_SEO_Spider_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Frog-O set input=19FO&if exist Screaming_Frog_SEO_Spider_O.lnk (start Screaming_Frog_SEO_Spider_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU FruityLoops cls&goto startFLstudioPromptDialerMode
 if /I %input% EQU FruityLoops- cls&goto startFLstudioPromptDialerMode
 if /I %input% EQU FruityLoops-A set input=52FA&if exist FL_Studio_A.lnk (start FL_Studio_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -125085,6 +127569,12 @@ if /I %input% EQU Gzip cls&goto startGzipPromptDialerMode
 goto :eof
 ::# Search Engine Start With H
 :menuSearchEngineStartWithH
+if /I %input% EQU Harbor cls&goto startPrintHarborPromptDialerMode
+if /I %input% EQU Harbor- cls&goto startPrintHarborPromptDialerMode
+if /I %input% EQU Harbor-A set input=793HA&if exist PrintHarbor_A.lnk (start PrintHarbor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Harbor-R set input=793HR&if exist PrintHarbor_R.lnk (start PrintHarbor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Harbor-I set input=793HI&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Harbor-O set input=793HO&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Hard cls&goto startHardDiskSentinelPromptDialerMode
 if /I %input% EQU Hard- cls&goto startHardDiskSentinelPromptDialerMode
 if /I %input% EQU Hard-A set input=Alert-99SA&if exist Hard_Disk_Sentinel_A.lnk (start Hard_Disk_Sentinel_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -125141,6 +127631,18 @@ if /I %input% EQU Hearts-A set input=692A&if exist Hearts_A.lnk (start Hearts_A.
 if /I %input% EQU Hearts-R set input=692R&if exist Hearts_R.lnk (start Hearts_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Hearts-I set input=692I&if exist Windows7GamesForWindows11_10_8_I.exe (start Windows7GamesForWindows11_10_8_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Hearts-O set input=692O&if exist Windows7GamesForWindows11_10_8_O.lnk (start Windows7GamesForWindows11_10_8_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Helium cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU Helium- cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU Helium-A set input=19EA&if exist Helium_Scraper_A.lnk (start Helium_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Helium-R set input=19ER&if exist Helium_Scraper_R.lnk (start Helium_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Helium-I set input=19EI&if exist Helium_Scraper_I.exe (start Helium_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Helium-O set input=19EO&if exist Helium_Scraper_O.lnk (start Helium_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Helium-Scraper cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU Helium-Scraper- cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU Helium-Scraper-A set input=19EA&if exist Helium_Scraper_A.lnk (start Helium_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Helium-Scraper-R set input=19ER&if exist Helium_Scraper_R.lnk (start Helium_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Helium-Scraper-I set input=19EI&if exist Helium_Scraper_I.exe (start Helium_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Helium-Scraper-O set input=19EO&if exist Helium_Scraper_O.lnk (start Helium_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU HelpWire cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWire- cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWire-A set input=Workspace-98HA&if exist HelpWire_A.lnk (start HelpWire_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -126173,6 +128675,60 @@ if /I %input% EQU Microsoft-Edge-Browser-Official-A set input=17OA&if exist Edge
 if /I %input% EQU Microsoft-Edge-Browser-Official-R set input=17OR&if exist Edge_Browser_R.lnk (start Edge_Browser_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Microsoft-Edge-Browser-Official-I set input=17OI&if exist Edge_Browser_I.exe (start Edge_Browser_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Microsoft-Edge-Browser-Official-O cls&set input=17OO&goto startUninstallationInstructions
+if /I %input% EQU MicroSys cls&goto startMicroSysPromptDialerMode
+if /I %input% EQU MicroSys- cls&goto startMicroSysPromptDialerMode
+if /I %input% EQU MicroSys-A cls&goto startMicroSysRunAdminPromptDialerMode
+if /I %input% EQU MicroSys-R cls&goto startMicroSysRunPromptDialerMode
+if /I %input% EQU MicroSys-I cls&goto startMicroSysInstallPromptDialerMode
+if /I %input% EQU MicroSys-O cls&goto startMicroSysUninstallPromptDialerMode
+if /I %input% EQU MicroSys-A1 set input=19MA1&if exist MicroSys_A1_Keyword_Research_A.lnk (start MicroSys_A1_Keyword_Research_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-A2 set input=19MA2&if exist MicroSys_A1_Sitemap_Generator_A.lnk (start MicroSys_A1_Sitemap_Generator_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-A3 set input=19MA3&if exist MicroSys_A1_Website_Analyzer_A.lnk (start MicroSys_A1_Website_Analyzer_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-A4 set input=19MA4&if exist MicroSys_A1_Website_Download_A.lnk (start MicroSys_A1_Website_Download_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-A5 set input=19MA5&if exist MicroSys_A1_Website_Scraper_A.lnk (start MicroSys_A1_Website_Scraper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-A6 set input=19MA6&if exist MicroSys_A1_Website_Search_Engine_A.lnk (start MicroSys_A1_Website_Search_Engine_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-A7 set input=19MA7&if exist MicroSys_TechSEO360_A.lnk (start MicroSys_TechSEO360_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-AA set input=19MAA&if exist MicroSys_TimeSage_Timesheets_A.lnk (start MicroSys_TimeSage_Timesheets_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-AB set input=19MAB&if exist MicroSys_Automation_Batch_Tools_A.lnk (start MicroSys_Automation_Batch_Tools_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-AC set input=19MAC&if exist MicroSys_Ajour_A.lnk (start MicroSys_Ajour_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-AD set input=19MAD&if exist MicroSys_Corner_A.lnk (start MicroSys_Corner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-AE set input=19MAE&if exist MicroSys_Launcher_A.lnk (start MicroSys_Launcher_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-R1 set input=19MR1&if exist MicroSys_A1_Keyword_Research_R.lnk (start MicroSys_A1_Keyword_Research_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-R2 set input=19MR2&if exist MicroSys_A1_Sitemap_Generator_R.lnk (start MicroSys_A1_Sitemap_Generator_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-R3 set input=19MR3&if exist MicroSys_A1_Website_Analyzer_R.lnk (start MicroSys_A1_Website_Analyzer_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-R4 set input=19MR4&if exist MicroSys_A1_Website_Download_R.lnk (start MicroSys_A1_Website_Download_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-R5 set input=19MR5&if exist MicroSys_A1_Website_Scraper_R.lnk (start MicroSys_A1_Website_Scraper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-R6 set input=19MR6&if exist MicroSys_A1_Website_Search_Engine_R.lnk (start MicroSys_A1_Website_Search_Engine_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-R7 set input=19MR7&if exist MicroSys_TechSEO360_R.lnk (start MicroSys_TechSEO360_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-RA set input=19MRA&if exist MicroSys_TimeSage_Timesheets_R.lnk (start MicroSys_TimeSage_Timesheets_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-RB set input=19MRB&if exist MicroSys_Automation_Batch_Tools_R.lnk (start MicroSys_Automation_Batch_Tools_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-RC set input=19MRC&if exist MicroSys_Ajour_R.lnk (start MicroSys_Ajour_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-RD set input=19MRD&if exist MicroSys_Corner_R.lnk (start MicroSys_Corner_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-RE set input=19MRE&if exist MicroSys_Launcher_R.lnk (start MicroSys_Launcher_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-I1 set input=19MI1&if exist MicroSys_A1_Keyword_Research_I.exe (start MicroSys_A1_Keyword_Research_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-I2 set input=19MI2&if exist MicroSys_A1_Sitemap_Generator_I.exe (start MicroSys_A1_Sitemap_Generator_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-I3 set input=19MI3&if exist MicroSys_A1_Website_Analyzer_I.exe (start MicroSys_A1_Website_Analyzer_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-I4 set input=19MI4&if exist MicroSys_A1_Website_Download_I.exe (start MicroSys_A1_Website_Download_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-I5 set input=19MI5&if exist MicroSys_A1_Website_Scraper_I.exe (start MicroSys_A1_Website_Scraper_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-I6 set input=19MI6&if exist MicroSys_A1_Website_Search_Engine_I.exe (start MicroSys_A1_Website_Search_Engine_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-I7 set input=19MI7&if exist MicroSys_TechSEO360_I.exe (start MicroSys_TechSEO360_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-IA set input=19MIA&if exist MicroSys_TimeSage_Timesheets_I.exe (start MicroSys_TimeSage_Timesheets_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-IB set input=19MIB&if exist MicroSys_Automation_Batch_Tools_I.exe (start MicroSys_Automation_Batch_Tools_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-IC set input=19MIC&if exist MicroSys_Ajour_I.exe (start MicroSys_Ajour_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-ID set input=19MID&if exist MicroSys_Corner_I.exe (start MicroSys_Corner_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-IE set input=19MIE&if exist MicroSys_Launcher_I.exe (start MicroSys_Launcher_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-O1 set input=19MO1&if exist MicroSys_A1_Keyword_Research_O.lnk (start MicroSys_A1_Keyword_Research_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-O2 set input=19MO2&if exist MicroSys_A1_Sitemap_Generator_O.lnk (start MicroSys_A1_Sitemap_Generator_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-O3 set input=19MO3&if exist MicroSys_A1_Website_Analyzer_O.lnk (start MicroSys_A1_Website_Analyzer_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-O4 set input=19MO4&if exist MicroSys_A1_Website_Download_O.lnk (start MicroSys_A1_Website_Download_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-O5 set input=19MO5&if exist MicroSys_A1_Website_Scraper_O.lnk (start MicroSys_A1_Website_Scraper_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-O6 set input=19MO6&if exist MicroSys_A1_Website_Search_Engine_O.lnk (start MicroSys_A1_Website_Search_Engine_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-O7 set input=19MO7&if exist MicroSys_TechSEO360_O.lnk (start MicroSys_TechSEO360_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-OA set input=19MOA&if exist MicroSys_TimeSage_Timesheets_O.lnk (start MicroSys_TimeSage_Timesheets_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-OB set input=19MOB&if exist MicroSys_Automation_Batch_Tools_O.lnk (start MicroSys_Automation_Batch_Tools_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-OC set input=19MOC&if exist MicroSys_Ajour_O.lnk (start MicroSys_Ajour_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-OD set input=19MOD&if exist MicroSys_Corner_O.lnk (start MicroSys_Corner_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU MicroSys-OE set input=19MOE&if exist MicroSys_Launcher_O.lnk (start MicroSys_Launcher_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Mimikatz cls&goto startMimikatzPromptDialerMode
 if /I %input% EQU Mimikatz- cls&goto startMimikatzPromptDialerMode
 if /I %input% EQU Mimikatz-A set input=CLI-93MA&if exist Mimikatz_A.lnk (start Mimikatz_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -126984,6 +129540,8 @@ if /I %input% EQU Orca cls&goto startOrcaPromptDialerMode
 if /I %input% EQU Orca- cls&goto startOrcaPromptDialerMode
 if /I %input% EQU Orca-A set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Orca-R set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Orca-I set input=Installer-2OI&if exist Orca_I.lnk (start Orca_I.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Orca-O cls&set input=Installer-2OO&goto startUninstallationInstructions
 if /I %input% EQU Outlook cls&goto startOutlookPromptDialerMode
 if /I %input% EQU Outlook- cls&goto startOutlookPromptDialerMode
 if /I %input% EQU Outlook-A set input=29OA&if exist Outlook_A.lnk (start Outlook_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -127121,6 +129679,18 @@ if /I %input% EQU Palworld-Save-Pal-A set input=9878PA&if exist PalworldSavePal_
 if /I %input% EQU Palworld-Save-Pal-R set input=9878PR&if exist PalworldSavePal_R.lnk (start PalworldSavePal_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Palworld-Save-Pal-I set input=9878PI&if exist PalworldSavePal_I.msi (start PalworldSavePal_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Palworld-Save-Pal-O set input=9878PO&if exist PalworldSavePal_I.msi (start PalworldSavePal_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Paper cls&goto startPaperCutPromptDialerMode
+if /I %input% EQU Paper- cls&goto startPaperCutPromptDialerMode
+if /I %input% EQU Paper-A set input=793CA&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Paper-R set input=793CR&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Paper-I set input=793CI&if exist PaperCut_I.exe (start PaperCut_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Paper-O set input=793CO&if exist PaperCut_O.lnk (start PaperCut_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PaperCut cls&goto startPaperCutPromptDialerMode
+if /I %input% EQU PaperCut- cls&goto startPaperCutPromptDialerMode
+if /I %input% EQU PaperCut-A set input=793CA&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PaperCut-R set input=793CR&if exist PaperCut_R.lnk (start PaperCut_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PaperCut-I set input=793CI&if exist PaperCut_I.exe (start PaperCut_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PaperCut-O set input=793CO&if exist PaperCut_O.lnk (start PaperCut_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Parsec cls&goto startParsecPromptDialerMode
 if /I %input% EQU Parsec- cls&goto startParsecPromptDialerMode
 if /I %input% EQU Parsec-A set input=Workspace-93A&if exist Parsec_A.lnk (start Parsec_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -127404,6 +129974,12 @@ if /I %input% EQU PPEE cls&goto startPPEEpromptDialerMode
 if /I %input% EQU PPEE- cls&goto startPPEEpromptDialerMode
 if /I %input% EQU PPEE-A set input=9976PA&if exist PPEE_A.lnk (start PPEE_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU PPEE-R set input=9976PR&if exist PPEE_R.lnk (start PPEE_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PrintHarbor cls&goto startPrintHarborPromptDialerMode
+if /I %input% EQU PrintHarbor- cls&goto startPrintHarborPromptDialerMode
+if /I %input% EQU PrintHarbor-A set input=793HA&if exist PrintHarbor_A.lnk (start PrintHarbor_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PrintHarbor-R set input=793HR&if exist PrintHarbor_R.lnk (start PrintHarbor_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PrintHarbor-I set input=793HI&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU PrintHarbor-O set input=793HO&if exist PrintHarbor_I.msi (start PrintHarbor_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Proc cls&goto startProcessHackerPromptDialerMode
 if /I %input% EQU Proc- cls&goto startProcessHackerPromptDialerMode
 if /I %input% EQU Proc-A set input=9875PA&if exist Process_Hacker_A.lnk (start Process_Hacker_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -128558,6 +131134,30 @@ if /I %input% EQU SciTE-RC set input=99796ARC&if exist Aut2exe_R.lnk (start Aut2
 if /I %input% EQU SciTE-RD set input=99796ARD&if exist SciTE_R.lnk (start SciTE_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU SciTE-RE set input=99796ARE&if exist SciTE_Lite_R.lnk (start SciTE_Lite_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU SciTE-RF set input=99796ARF&if exist AutoItHelp_R.lnk (start AutoItHelp_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming- cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-A set input=19FA&if exist Screaming_Frog_SEO_Spider_A.lnk (start Screaming_Frog_SEO_Spider_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-R set input=19FR&if exist Screaming_Frog_SEO_Spider_R.lnk (start Screaming_Frog_SEO_Spider_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-I set input=19FI&if exist Screaming_Frog_SEO_Spider_I.exe (start Screaming_Frog_SEO_Spider_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-O set input=19FO&if exist Screaming_Frog_SEO_Spider_O.lnk (start Screaming_Frog_SEO_Spider_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog- cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog-A set input=19FA&if exist Screaming_Frog_SEO_Spider_A.lnk (start Screaming_Frog_SEO_Spider_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog-R set input=19FR&if exist Screaming_Frog_SEO_Spider_R.lnk (start Screaming_Frog_SEO_Spider_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog-I set input=19FI&if exist Screaming_Frog_SEO_Spider_I.exe (start Screaming_Frog_SEO_Spider_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog-O set input=19FO&if exist Screaming_Frog_SEO_Spider_O.lnk (start Screaming_Frog_SEO_Spider_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog-SEO cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog-SEO- cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog-SEO-A set input=19FA&if exist Screaming_Frog_SEO_Spider_A.lnk (start Screaming_Frog_SEO_Spider_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog-SEO-R set input=19FR&if exist Screaming_Frog_SEO_Spider_R.lnk (start Screaming_Frog_SEO_Spider_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog-SEO-I set input=19FI&if exist Screaming_Frog_SEO_Spider_I.exe (start Screaming_Frog_SEO_Spider_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog-SEO-O set input=19FO&if exist Screaming_Frog_SEO_Spider_O.lnk (start Screaming_Frog_SEO_Spider_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog-SEO-Spider cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog-SEO-Spider- cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog-SEO-Spider-A set input=19FA&if exist Screaming_Frog_SEO_Spider_A.lnk (start Screaming_Frog_SEO_Spider_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog-SEO-Spider-R set input=19FR&if exist Screaming_Frog_SEO_Spider_R.lnk (start Screaming_Frog_SEO_Spider_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog-SEO-Spider-I set input=19FI&if exist Screaming_Frog_SEO_Spider_I.exe (start Screaming_Frog_SEO_Spider_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Screaming-Frog-SEO-Spider-O set input=19FO&if exist Screaming_Frog_SEO_Spider_O.lnk (start Screaming_Frog_SEO_Spider_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Screen cls&goto startScreenConnectPromptDialerMode
 if /I %input% EQU Screen- cls&goto startScreenConnectPromptDialerMode
 if /I %input% EQU Screen-A cls&goto startScreenConnectRunAdminPromptDialerMode
@@ -128622,6 +131222,18 @@ if /I %input% EQU SentinelOne-A set input=Alert-96SA&if exist SentinelOne_A.lnk 
 if /I %input% EQU SentinelOne-R set input=Alert-96SR&if exist SentinelOne_R.lnk (start SentinelOne_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU SentinelOne-I set input=Alert-96SI&if exist SentinelOne_I.exe (start SentinelOne_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU SentinelOne-O cls&set input=Alert-96SO&goto startUninstallationInstructions
+if /I %input% EQU SEO cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU SEO- cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU SEO-A set input=19FA&if exist Screaming_Frog_SEO_Spider_A.lnk (start Screaming_Frog_SEO_Spider_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SEO-R set input=19FR&if exist Screaming_Frog_SEO_Spider_R.lnk (start Screaming_Frog_SEO_Spider_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SEO-I set input=19FI&if exist Screaming_Frog_SEO_Spider_I.exe (start Screaming_Frog_SEO_Spider_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SEO-O set input=19FO&if exist Screaming_Frog_SEO_Spider_O.lnk (start Screaming_Frog_SEO_Spider_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SEO-Spider cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU SEO-Spider- cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU SEO-Spider-A set input=19FA&if exist Screaming_Frog_SEO_Spider_A.lnk (start Screaming_Frog_SEO_Spider_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SEO-Spider-R set input=19FR&if exist Screaming_Frog_SEO_Spider_R.lnk (start Screaming_Frog_SEO_Spider_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SEO-Spider-I set input=19FI&if exist Screaming_Frog_SEO_Spider_I.exe (start Screaming_Frog_SEO_Spider_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU SEO-Spider-O set input=19FO&if exist Screaming_Frog_SEO_Spider_O.lnk (start Screaming_Frog_SEO_Spider_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Seraph cls&goto startSeraphSecurePromptDialerMode
 if /I %input% EQU Seraph- cls&goto startSeraphSecurePromptDialerMode
 if /I %input% EQU Seraph-A set input=Workspace-4A&if exist Seraph_Secure_A.lnk (start Seraph_Secure_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -130115,6 +132727,12 @@ if /I %input% EQU WinAce-A set input=87A&if exist WinAce_A.lnk (start WinAce_A.l
 if /I %input% EQU WinAce-R set input=87R&if exist WinAce_R.lnk (start WinAce_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU WinAce-I set input=87I&if exist WinAce_I.exe (start WinAce_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU WinAce-O cls&set input=87O&goto startUninstallationInstructions
+if /I %input% EQU Winamp cls&goto startWinampPromptDialerMode
+if /I %input% EQU Winamp- cls&goto startWinampPromptDialerMode
+if /I %input% EQU Winamp-A set input=57WA&if exist Winamp_A.lnk (start Winamp_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Winamp-R set input=57WR&if exist Winamp_R.lnk (start Winamp_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Winamp-I set input=57WI&if exist Winamp_I.exe (start Winamp_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Winamp-O set input=57WO&if exist Winamp_O.lnk (start Winamp_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU WinBoard cls&goto startWinBoardPromptDialerMode
 if /I %input% EQU WinBoard- cls&goto startWinBoardPromptDialerMode
 if /I %input% EQU WinBoard-A set input=65BA&if exist WinBoard_A.lnk (start WinBoard_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -130664,7 +133282,8 @@ if /I %input% EQU Wifade-C cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifad cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifa cls&goto startWifadePromptDialerMode
 if /I %input% EQU WinAc cls&goto startWinAcePromptDialerMode
-if /I %input% EQU WinA cls&goto startWinAcePromptDialerMode
+if /I %input% EQU Winam cls&goto startWinampPromptDialerMode
+if /I %input% EQU WinA cls&goto startSpecificationPrompt
 if /I %input% EQU WinBoar cls&goto startWinBoardPromptDialerMode
 if /I %input% EQU WinBoa cls&goto startWinBoardPromptDialerMode
 if /I %input% EQU WinBo cls&goto startWinBoardPromptDialerMode
@@ -131181,6 +133800,20 @@ if /I %input% EQU Schrod cls&goto startSchrodingerPromptDialerMode
 if /I %input% EQU Schro cls&goto startSchrodingerPromptDialerMode
 if /I %input% EQU Schr cls&goto startSchrodingerPromptDialerMode
 if /I %input% EQU SciT cls&goto startAutoItPromptDialerMode
+if /I %input% EQU Screaming-Frog-SEO-Spide cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog-SEO-Spid cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog-SEO-Spi cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog-SEO-Sp cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog-SEO-S cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog-SE cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Frog-S cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Fro cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-Fr cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screaming-F cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screamin cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screami cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Scream cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU Screa cls&goto startScreamingFrogSEOspiderPromptDialerMode
 if /I %input% EQU ScreenConnec cls&goto startScreenConnectPromptDialerMode
 if /I %input% EQU ScreenConne cls&goto startScreenConnectPromptDialerMode
 if /I %input% EQU ScreenConn cls&goto startScreenConnectPromptDialerMode
@@ -131199,6 +133832,11 @@ if /I %input% EQU Sentine cls&goto startSentinelOnePromptDialerMode
 if /I %input% EQU Sentin cls&goto startSentinelOnePromptDialerMode
 if /I %input% EQU Senti cls&goto startSentinelOnePromptDialerMode
 if /I %input% EQU Sent cls&goto startSentinelOnePromptDialerMode
+if /I %input% EQU SEO-Spide cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU SEO-Spid cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU SEO-Spi cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU SEO-Sp cls&goto startScreamingFrogSEOspiderPromptDialerMode
+if /I %input% EQU SEO-S cls&goto startScreamingFrogSEOspiderPromptDialerMode
 if /I %input% EQU Seraph-Secur cls&goto startSeraphSecurePromptDialerMode
 if /I %input% EQU Seraph-Secu cls&goto startSeraphSecurePromptDialerMode
 if /I %input% EQU Seraph-Sec cls&goto startSeraphSecurePromptDialerMode
@@ -131728,6 +134366,9 @@ if /I %input% EQU Palwor cls&goto startPalworldSavePalPromptDialerMode
 if /I %input% EQU Palwo cls&goto startPalworldSavePalPromptDialerMode
 if /I %input% EQU Palw cls&goto startPalworldSavePalPromptDialerMode
 if /I %input% EQU Pal cls&goto startPalworldSavePalPromptDialerMode
+if /I %input% EQU PaperCu cls&goto startPaperCutPromptDialerMode
+if /I %input% EQU PaperC cls&goto startPaperCutPromptDialerMode
+if /I %input% EQU Pape cls&goto startPaperCutPromptDialerMode
 if /I %input% EQU ParseHu cls&goto startParseHubPromptDialerMode
 if /I %input% EQU ParseH cls&goto startParseHubPromptDialerMode
 if /I %input% EQU Parse cls&goto startParseHubPromptDialerMode
@@ -131826,6 +134467,11 @@ if /I %input% EQU PowerS-V cls&goto startPowerShellVersionPromptDialerMode
 if /I %input% EQU PowerToy cls&goto startPowerToysPromptDialerMode
 if /I %input% EQU PowerTo cls&goto startPowerToysPromptDialerMode
 if /I %input% EQU Power cls&goto startSpecificationPrompt
+if /I %input% EQU PrintHarbo cls&goto startPrintHarborPromptDialerMode
+if /I %input% EQU PrintHarb cls&goto startPrintHarborPromptDialerMode
+if /I %input% EQU PrintHar cls&goto startPrintHarborPromptDialerMode
+if /I %input% EQU PrintHa cls&goto startPrintHarborPromptDialerMode
+if /I %input% EQU PrintH cls&goto startPrintHarborPromptDialerMode
 if /I %input% EQU ProcDO cls&goto startProcDOTpromptDialerMode
 if /I %input% EQU ProcD cls&goto startProcDOTpromptDialerMode
 if /I %input% EQU Process-Hacke cls&goto startProcessHackerPromptDialerMode
@@ -132277,6 +134923,7 @@ if /I %input% EQU Microsoft- cls&goto startSpecificationPrompt
 if /I %input% EQU Microsoft cls&goto startSpecificationPrompt
 if /I %input% EQU Microsof cls&goto startSpecificationPrompt
 if /I %input% EQU Microso cls&goto startSpecificationPrompt
+if /I %input% EQU MicroSy cls&goto startMicroSysPromptDialerMode
 if /I %input% EQU Micros cls&goto startSpecificationPrompt
 if /I %input% EQU Micro cls&goto startSpecificationPrompt
 if /I %input% EQU Micr cls&goto startSpecificationPrompt
@@ -132694,6 +135341,8 @@ if /I %input% EQU IZAr cls&goto startIZArcPromptDialerMode
 goto :eof
 ::# Search Engine Fragments Start With H
 :menuSearchEngineFragmentsStartWithH
+if /I %input% EQU Harbo cls&goto startPrintHarborPromptDialerMode
+if /I %input% EQU Harb cls&goto startPrintHarborPromptDialerMode
 if /I %input% EQU Hard-Disk-Sentine cls&goto startHardDiskSentinelPromptDialerMode
 if /I %input% EQU Hard-Disk-Sentin cls&goto startHardDiskSentinelPromptDialerMode
 if /I %input% EQU Hard-Disk-Senti cls&goto startHardDiskSentinelPromptDialerMode
@@ -132716,6 +135365,14 @@ if /I %input% EQU HD-Tun cls&goto startHDtunePromptDialerMode
 if /I %input% EQU HD-Tu cls&goto startHDtunePromptDialerMode
 if /I %input% EQU Heart cls&goto startHeartsPromptDialerMode
 if /I %input% EQU Hear cls&goto startHeartsPromptDialerMode
+if /I %input% EQU Helium-Scrape cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU Helium-Scrap cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU Helium-Scra cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU Helium-Scr cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU Helium-Sc cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU Helium-S cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU Heliu cls&goto startHeliumScraperPromptDialerMode
+if /I %input% EQU Heli cls&goto startHeliumScraperPromptDialerMode
 if /I %input% EQU HelpWir cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpWi cls&goto startHelpWirePromptDialerMode
 if /I %input% EQU HelpW cls&goto startHelpWirePromptDialerMode
@@ -132956,6 +135613,9 @@ if /I %input% EQU F2KO-BAT2 cls&goto startF2KO_BAT2EXEpromptDialerMode
 if /I %input% EQU F2KO-BAT cls&goto startF2KO_BAT2EXEpromptDialerMode
 if /I %input% EQU F2KO-BA cls&goto startF2KO_BAT2EXEpromptDialerMode
 if /I %input% EQU F2KO-B cls&goto startF2KO_BAT2EXEpromptDialerMode
+if /I %input% EQU Faceswa cls&goto startFaceswapPromptDialerMode
+if /I %input% EQU Facesw cls&goto startFaceswapPromptDialerMode
+if /I %input% EQU Faces cls&goto startFaceswapPromptDialerMode
 if /I %input% EQU FadCryp cls&goto startFadCryptPromptDialerMode
 if /I %input% EQU FadCry cls&goto startFadCryptPromptDialerMode
 if /I %input% EQU FadCr cls&goto startFadCryptPromptDialerMode
@@ -133210,6 +135870,15 @@ if /I %input% EQU ESET-Onlin cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Onli cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Onl cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-On cls&goto startESETonlineScannerPromptDialerMode
+if /I %input% EQU ESET-SysInspecto cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspect cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspec cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspe cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInsp cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysIns cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysIn cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysI cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sy cls&goto startESETsysInspectorPromptDialerMode
 if /I %input% EQU ESET- cls&goto startSpecificationPrompt
 if /I %input% EQU ESET cls&goto startSpecificationPrompt
 if /I %input% EQU Essential-NetTool cls&goto startEssentialNetToolsPromptDialerMode
@@ -133604,6 +136273,10 @@ if /I %input% EQU Clip-St cls&goto startClipStudioPaintPromptDialerMode
 if /I %input% EQU Clip-S cls&goto startClipStudioPaintPromptDialerMode
 if /I %input% EQU Clone cls&goto startSerialClonerPromptDialerMode
 if /I %input% EQU Clon cls&goto startSerialClonerPromptDialerMode
+if /I %input% EQU Clownfis cls&goto startClownfishPromptDialerMode
+if /I %input% EQU Clownfi cls&goto startClownfishPromptDialerMode
+if /I %input% EQU Clownf cls&goto startClownfishPromptDialerMode
+if /I %input% EQU Clow cls&goto startClownfishPromptDialerMode
 if /I %input% EQU CMake-Versio cls&goto startCMakeVersionPromptDialerMode
 if /I %input% EQU CMake-Versi cls&goto startCMakeVersionPromptDialerMode
 if /I %input% EQU CMake-Vers cls&goto startCMakeVersionPromptDialerMode
@@ -133796,6 +136469,16 @@ if /I %input% EQU Brav cls&goto startBravePromptDialerMode
 if /I %input% EQU Bria-Sol cls&goto startBriaSoloPromptDialerMode
 if /I %input% EQU Bria-So cls&goto startBriaSoloPromptDialerMode
 if /I %input% EQU Bria-S cls&goto startBriaSoloPromptDialerMode
+if /I %input% EQU Bullzip-PDF-Printe cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-PDF-Print cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-PDF-Prin cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-PDF-Pri cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-PDF-Pr cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-PDF-P cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-PD cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzip-P cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullzi cls&goto startBullzipPDFprinterPromptDialerMode
+if /I %input% EQU Bullz cls&goto startBullzipPDFprinterPromptDialerMode
 if /I %input% EQU Burp-Suit cls&goto startBurpSuitePromptDialerMode
 if /I %input% EQU Burp-Sui cls&goto startBurpSuitePromptDialerMode
 if /I %input% EQU Burp-Su cls&goto startBurpSuitePromptDialerMode
@@ -135049,22 +137732,40 @@ if /I %input% EQU ESET-NOD32-I set input=Alert-92I&if exist ESET_NOD32_I.exe (st
 if /I %input% EQU ESET-NOD32-O cls&set input=Alert-92O&goto startUninstallationAlphabetized1Instructions
 if /I %input% EQU ESET-O cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-O- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-O-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU ESET-O-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU ESET-O-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU ESET-O-O cls&set input=Alert-2O&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU ESET-O-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-O-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-O-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-O-O cls&set input=Alert-2SO&goto startUninstallationAlphabetized1Instructions
 if /I %input% EQU ESET-Online cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Online- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-Online-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU ESET-Online-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU ESET-Online-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU ESET-Online-O cls&set input=Alert-2O&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU ESET-Online-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-Online-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-Online-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-Online-O cls&set input=Alert-2SO&goto startUninstallationAlphabetized1Instructions
 if /I %input% EQU ESET-Online-Scanner cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Online-Scanner- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-Online-Scanner-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU ESET-Online-Scanner-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU ESET-Online-Scanner-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU ESET-Online-Scanner-O cls&set input=Alert-2O&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU ESET-Online-Scanner-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-Online-Scanner-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-Online-Scanner-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-Online-Scanner-O cls&set input=Alert-2SO&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU ESET-S cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-S- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-S-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-S-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-S-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-S-O cls&set input=Alert-2IO&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU ESET-Sys cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sys- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sys-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-Sys-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-Sys-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-Sys-O cls&set input=Alert-2IO&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU ESET-SysInspector cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspector- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspector-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-SysInspector-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-SysInspector-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ESET-SysInspector-O cls&set input=Alert-2IO&goto startUninstallationAlphabetized1Instructions
 if /I %input% EQU Essential cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essential- cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essential-A set input=Network-6EA&if exist Essential_NetTools_A.lnk (start Essential_NetTools_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -136127,6 +138828,8 @@ if /I %input% EQU Orca cls&goto startOrcaPromptDialerMode
 if /I %input% EQU Orca- cls&goto startOrcaPromptDialerMode
 if /I %input% EQU Orca-A set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Orca-R set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Orca-I set input=Installer-2OI&if exist Orca_I.lnk (start Orca_I.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Orca-O cls&set input=Installer-2OO&goto startUninstallationAlphabetized1Instructions
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With P
 :menuSearchEngineAlphabetized1StartWithP
@@ -138606,6 +141309,15 @@ if /I %input% EQU ESET-Onlin cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Onli cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Onl cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-On cls&goto startESETonlineScannerPromptDialerMode
+if /I %input% EQU ESET-SysInspecto cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspect cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspec cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspe cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInsp cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysIns cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysIn cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysI cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sy cls&goto startESETsysInspectorPromptDialerMode
 if /I %input% EQU ESET- cls&goto startSpecificationAlphabetized1Prompt
 if /I %input% EQU ESET cls&goto startSpecificationAlphabetized1Prompt
 if /I %input% EQU Essential-NetTool cls&goto startEssentialNetToolsPromptDialerMode
@@ -139934,22 +142646,40 @@ if /I %input% EQU ESET-NOD32-I set input=Alert-92I&if exist ESET_NOD32_I.exe (st
 if /I %input% EQU ESET-NOD32-O cls&set input=Alert-92O&goto startUninstallationAlphabetized2Instructions
 if /I %input% EQU ESET-O cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-O- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-O-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU ESET-O-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU ESET-O-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU ESET-O-O cls&set input=Alert-2O&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU ESET-O-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-O-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-O-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-O-O cls&set input=Alert-2SO&goto startUninstallationAlphabetized2Instructions
 if /I %input% EQU ESET-Online cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Online- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-Online-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU ESET-Online-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU ESET-Online-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU ESET-Online-O cls&set input=Alert-2O&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU ESET-Online-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-Online-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-Online-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-Online-O cls&set input=Alert-2SO&goto startUninstallationAlphabetized2Instructions
 if /I %input% EQU ESET-Online-Scanner cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Online-Scanner- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-Online-Scanner-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU ESET-Online-Scanner-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU ESET-Online-Scanner-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
-if /I %input% EQU ESET-Online-Scanner-O cls&set input=Alert-2O&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU ESET-Online-Scanner-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-Online-Scanner-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-Online-Scanner-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-Online-Scanner-O cls&set input=Alert-2SO&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU ESET-S cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-S- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-S-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-S-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-S-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-S-O cls&set input=Alert-2IO&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU ESET-Sys cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sys- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sys-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-Sys-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-Sys-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-Sys-O cls&set input=Alert-2IO&goto startUninstallationAlphabetized2Instructions
+if /I %input% EQU ESET-SysInspector cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspector- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspector-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-SysInspector-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-SysInspector-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ESET-SysInspector-O cls&set input=Alert-2IO&goto startUninstallationAlphabetized2Instructions
 if /I %input% EQU Essential cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essential- cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essential-A set input=Network-6EA&if exist Essential_NetTools_A.lnk (start Essential_NetTools_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -141012,6 +143742,8 @@ if /I %input% EQU Orca cls&goto startOrcaPromptDialerMode
 if /I %input% EQU Orca- cls&goto startOrcaPromptDialerMode
 if /I %input% EQU Orca-A set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Orca-R set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Orca-I set input=Installer-2OI&if exist Orca_I.lnk (start Orca_I.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Orca-O cls&set input=Installer-2OO&goto startUninstallationAlphabetized2Instructions
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With P
 :menuSearchEngineAlphabetized2StartWithP
@@ -143491,6 +146223,15 @@ if /I %input% EQU ESET-Onlin cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Onli cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Onl cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-On cls&goto startESETonlineScannerPromptDialerMode
+if /I %input% EQU ESET-SysInspecto cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspect cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspec cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspe cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInsp cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysIns cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysIn cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysI cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sy cls&goto startESETsysInspectorPromptDialerMode
 if /I %input% EQU ESET- cls&goto startSpecificationAlphabetized2Prompt
 if /I %input% EQU ESET cls&goto startSpecificationAlphabetized2Prompt
 if /I %input% EQU Essential-NetTool cls&goto startEssentialNetToolsPromptDialerMode
@@ -144819,22 +147560,40 @@ if /I %input% EQU ESET-NOD32-I set input=Alert-92I&if exist ESET_NOD32_I.exe (st
 if /I %input% EQU ESET-NOD32-O cls&set input=Alert-92O&goto startUninstallationAlphabetized3Instructions
 if /I %input% EQU ESET-O cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-O- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-O-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU ESET-O-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU ESET-O-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU ESET-O-O cls&set input=Alert-2O&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU ESET-O-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-O-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-O-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-O-O cls&set input=Alert-2SO&goto startUninstallationAlphabetized3Instructions
 if /I %input% EQU ESET-Online cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Online- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-Online-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU ESET-Online-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU ESET-Online-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU ESET-Online-O cls&set input=Alert-2O&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU ESET-Online-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-Online-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-Online-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-Online-O cls&set input=Alert-2SO&goto startUninstallationAlphabetized3Instructions
 if /I %input% EQU ESET-Online-Scanner cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Online-Scanner- cls&goto startESETonlineScannerPromptDialerMode
-if /I %input% EQU ESET-Online-Scanner-A set input=Alert-2A&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU ESET-Online-Scanner-R set input=Alert-2R&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU ESET-Online-Scanner-I set input=Alert-2I&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
-if /I %input% EQU ESET-Online-Scanner-O cls&set input=Alert-2O&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU ESET-Online-Scanner-A set input=Alert-2SA&if exist ESET_Online_Scanner_A.lnk (start ESET_Online_Scanner_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-Online-Scanner-R set input=Alert-2SR&if exist ESET_Online_Scanner_R.lnk (start ESET_Online_Scanner_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-Online-Scanner-I set input=Alert-2SI&if exist ESET_Online_Scanner_I.exe (start ESET_Online_Scanner_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-Online-Scanner-O cls&set input=Alert-2SO&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU ESET-S cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-S- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-S-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-S-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-S-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-S-O cls&set input=Alert-2IO&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU ESET-Sys cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sys- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sys-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-Sys-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-Sys-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-Sys-O cls&set input=Alert-2IO&goto startUninstallationAlphabetized3Instructions
+if /I %input% EQU ESET-SysInspector cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspector- cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspector-A set input=Alert-2IA&if exist ESET_SysInspector_A.lnk (start ESET_SysInspector_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-SysInspector-R set input=Alert-2IR&if exist ESET_SysInspector_R.lnk (start ESET_SysInspector_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-SysInspector-I set input=Alert-2II&if exist ESET_SysInspector_I.exe (start ESET_SysInspector_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ESET-SysInspector-O cls&set input=Alert-2IO&goto startUninstallationAlphabetized3Instructions
 if /I %input% EQU Essential cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essential- cls&goto startEssentialNetToolsPromptDialerMode
 if /I %input% EQU Essential-A set input=Network-6EA&if exist Essential_NetTools_A.lnk (start Essential_NetTools_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -145897,6 +148656,8 @@ if /I %input% EQU Orca cls&goto startOrcaPromptDialerMode
 if /I %input% EQU Orca- cls&goto startOrcaPromptDialerMode
 if /I %input% EQU Orca-A set input=Installer-2OA&if exist Orca_A.lnk (start Orca_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Orca-R set input=Installer-2OR&if exist Orca_R.lnk (start Orca_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Orca-I set input=Installer-2OI&if exist Orca_I.lnk (start Orca_I.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Orca-O cls&set input=Installer-2OO&goto startUninstallationAlphabetized3Instructions
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With P
 :menuSearchEngineAlphabetized3StartWithP
@@ -148376,6 +151137,15 @@ if /I %input% EQU ESET-Onlin cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Onli cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-Onl cls&goto startESETonlineScannerPromptDialerMode
 if /I %input% EQU ESET-On cls&goto startESETonlineScannerPromptDialerMode
+if /I %input% EQU ESET-SysInspecto cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspect cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspec cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInspe cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysInsp cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysIns cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysIn cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-SysI cls&goto startESETsysInspectorPromptDialerMode
+if /I %input% EQU ESET-Sy cls&goto startESETsysInspectorPromptDialerMode
 if /I %input% EQU ESET- cls&goto startSpecificationAlphabetized3Prompt
 if /I %input% EQU ESET cls&goto startSpecificationAlphabetized3Prompt
 if /I %input% EQU Essential-NetTool cls&goto startEssentialNetToolsPromptDialerMode
@@ -153313,13 +156083,14 @@ if /I %input% EQU PF-86 set input=PF-86&if exist Program_Files_x86_R.lnk (start 
 if /I %input% EQU pictures set input=Pictures&if exist Pictures_R.lnk (start Pictures_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU platform set input=Platform&if exist Platform_R.lnk (start Platform_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU plugins cls&set input=Plugins&goto startPluginsInstream
+if /I %input% EQU print cls&set input=0&goto startPrintInstream
 if /I %input% EQU profile set input=Profile&if exist Profile_R.lnk (start Profile_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU programdata set input=ProgramData&if exist ProgramData_R.lnk (start ProgramData_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU recycle-bin set input=Recycle-Bin&if exist Recycle_Bin_R.lnk (start Recycle_Bin_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU registry-editor set input=Registry-Editor&if exist Registry_Editor_R.lnk (start Registry_Editor_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU root set input=Root&if exist Root_Directory_R.lnk (start Root_Directory_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU sigma cls&set input=Sigma&goto startSigmaInstream
-if /I %input% EQU size cls&set input=Size&goto startSizeInstream
+if /I %input% EQU size cls&echo Processing.&set input=Size&goto startSizeInstream
 if /I %input% EQU system32 set input=System32&if exist System32_R.lnk (start System32_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU task-manager set input=Task-Manager&if exist Task_Manager_R.lnk (start Task_Manager_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU tree cls&set input=Tree&goto startTreeInstream
@@ -153432,6 +156203,7 @@ if /I %input% EQU plat set input=Platform&if exist Platform_R.lnk (start Platfor
 if /I %input% EQU plugin cls&set input=Plugins&goto startPlugins
 if /I %input% EQU plugi cls&set input=Plugins&goto startPlugins
 if /I %input% EQU plug cls&set input=Plugins&goto startPlugins
+if /I %input% EQU prin cls&set input=0&goto startPrintInstream
 if /I %input% EQU profil set input=Profile&if exist Profile_R.lnk (start Profile_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU profi set input=Profile&if exist Profile_R.lnk (start Profile_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU prof set input=Profile&if exist Profile_R.lnk (start Profile_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
@@ -153463,6 +156235,7 @@ if /I %input% EQU regi set input=Registry-Editor&if exist Registry_Editor_R.lnk 
 if /I %input% EQU reg set input=Registry-Editor&if exist Registry_Editor_R.lnk (start Registry_Editor_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU roo set input=Root&if exist Root_Directory_R.lnk (start Root_Directory_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU sigm cls&set input=Sigma&goto startSigmaInstream
+if /I %input% EQU siz cls&echo Processing.&set input=Size&goto startSizeInstream
 if /I %input% EQU system3 set input=System32&if exist System32_R.lnk (start System32_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU task-manage set input=Task-Manager&if exist Task_Manager_R.lnk (start Task_Manager_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU task-manag set input=Task-Manager&if exist Task_Manager_R.lnk (start Task_Manager_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
@@ -153572,8 +156345,8 @@ echo           Website: https://github.com/DavyJones324/DavyJonesOS; Custom Dire
 echo  Founded/Released: 04/18/2025
 echo         Publicity: Public
 echo            Status: Inactive
-echo    Current Update: 1.9.0.4
-echo        Patch Date: 09/07/2026
+echo    Current Update: 1.9.0.5
+echo        Patch Date: 09/21/2026
 echo  Target Filenames: Applications.bat
 echo   Additional Info: Compatible with Windows 10 ^& 11. No administrator privilages required.
 echo                 +: Art Design taken from https://patorjk.com. Dot Art does not show for Windows 10.
@@ -153596,6 +156369,10 @@ echo               Antiviruses:"https://en.wikipedia.org/wiki/Comparison_of_anti
 echo  Astronomy Rsrch. ^& Educ.:"https://en.wikipedia.org/wiki/List_of_software_for_astronomy_research_and_education"
 echo   Bioinformatics Software:"https://en.wikipedia.org/wiki/List_of_open-source_bioinformatics_software"
 echo    Biomedical Cybernetics:"https://en.wikipedia.org/wiki/List_of_biomedical_cybernetics_software"
+echo        BitTorrent Clients:"https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients"
+echo          BitTorrent Sites:"https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_sites"
+echo       BitTorrent Trackers:"https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_tracker_software"
+echo           Browser Engines:"https://en.wikipedia.org/wiki/Comparison_of_browser_engines"
 echo              CAD Software:"https://en.wikipedia.org/wiki/Comparison_of_computer-aided_design_software"
 echo Clsed-Src. Bioinformatics:"https://en.wikipedia.org/wiki/List_of_proprietary_bioinformatics_software"
 echo                 Compilers:"https://en.wikipedia.org/wiki/List_of_compilers"
@@ -153610,9 +156387,13 @@ echo           Disk Encryption:"https://en.wikipedia.org/wiki/Comparison_of_disk
 echo              Disk Cloning:"https://en.wikipedia.org/wiki/Comparison_of_disk_cloning_software"
 echo                Disk Image:"https://en.wikipedia.org/wiki/Comparison_of_disc_image_software"
 echo         Download Managers:"https://en.wikipedia.org/wiki/Comparison_of_download_managers"
+echo   E-mail Archive Software:"https://en.wikipedia.org/wiki/List_of_email_archive_software"
+echo            E-mail Clients:"https://en.wikipedia.org/wiki/Comparison_of_email_clients"
 echo            E-book Formats:"https://en.wikipedia.org/wiki/Comparison_of_e-book_formats"
+echo          Feed Aggregators:"https://en.wikipedia.org/wiki/Comparison_of_feed_aggregators"
 echo            File Archivers:"https://en.wikipedia.org/wiki/Comparison_of_file_archivers"
 echo             File Managers:"https://en.wikipedia.org/wiki/Comparison_of_file_managers"
+echo File Sharing Applications:"https://en.wikipedia.org/wiki/Comparison_of_file-sharing_applications"
 echo           File Signatures:"https://en.wikipedia.org/wiki/List_of_file_signatures"
 echo            Finite Element:"https://en.wikipedia.org/wiki/List_of_finite_element_software_packages"
 echo  Freeware Health Software:"https://en.wikipedia.org/wiki/List_of_freeware_health_software"
@@ -153623,10 +156404,13 @@ echo              Game Engines:"https://en.wikipedia.org/wiki/List_of_game_engin
 echo       Genetic Engineering:"https://en.wikipedia.org/wiki/List_of_genetic_engineering_software"
 echo                Healthcare:"https://en.wikipedia.org/wiki/List_of_open-source_health_software"
 echo               Hex Editors:"https://en.wikipedia.org/wiki/Comparison_of_hex_editors"
+echo              HTML Parsers:"https://en.wikipedia.org/wiki/Comparison_of_HTML_parsers"
 echo              IDE Software:"https://en.wikipedia.org/wiki/Comparison_of_integrated_development_environments"
 echo             Image Viewers:"https://en.wikipedia.org/wiki/Comparison_of_image_viewers"
 echo     Installation Software:"https://en.wikipedia.org/wiki/List_of_installation_software"
 echo   IP Protocol Number List:"https://en.wikipedia.org/wiki/List_of_IP_protocol_numbers"
+echo              Mail Servers:"https://en.wikipedia.org/wiki/Comparison_of_mail_servers"
+echo      Mail Server Software:"https://en.wikipedia.org/wiki/List_of_mail_server_software"
 echo     Mathematical Software:"https://en.wikipedia.org/wiki/Mathematical_software"
 echo   Mobile App Distribution:"https://en.wikipedia.org/wiki/List_of_mobile_app_distribution_platforms"
 echo        Molecular Graphics:"https://en.wikipedia.org/wiki/List_of_molecular_graphics_systems"
@@ -153654,6 +156438,7 @@ echo Raster to Vector Software:"https://en.wikipedia.org/wiki/Comparison_of_rast
 echo               RDP Clients:"https://en.wikipedia.org/wiki/List_of_Remote_Desktop_Protocol_clients"
 echo           Remote Desktops:"https://en.wikipedia.org/wiki/Comparison_of_remote_desktop_software"
 echo             Screencasting:"https://en.wikipedia.org/wiki/Comparison_of_screencasting_software"
+echo            Search Engines:"https://en.wikipedia.org/wiki/Comparison_of_search_engines"
 echo        Sequence Alignment:"https://en.wikipedia.org/wiki/List_of_sequence_alignment_software"
 echo               Soundboards:"https://en.wikipedia.org/wiki/Soundboard_(computer_program)"
 echo               SSH Clients:"https://en.wikipedia.org/wiki/Comparison_of_SSH_clients"
@@ -153670,7 +156455,9 @@ echo  Video Game Distributions:"https://en.wikipedia.org/wiki/Digital_distributi
 echo  Video Telecomms Services:"https://en.wikipedia.org/wiki/List_of_video_telecommunication_services_and_product_brands"
 echo              VPN Services:"https://en.wikipedia.org/wiki/VPN_service"
 echo              Web Browsers:"https://en.wikipedia.org/wiki/Comparison_of_web_browsers"
+echo (Lightweight)Web Browsers:"https://en.wikipedia.org/wiki/Comparison_of_lightweight_web_browsers"
 echo           Webcam Software:"https://en.wikipedia.org/wiki/Comparison_of_webcam_software"
+echo         Webmail Providers:"https://en.wikipedia.org/wiki/Comparison_of_webmail_providers"
 echo.
 echo.
 echo.
@@ -153772,7 +156559,7 @@ echo                    Shodan:"https://www.shodan.io/"
 echo.
 echo.
 echo.
-echo  Hacker's Search Engine: (under development)
+echo Hacker's Search Engine: (under development)
 echo.
 echo                      Nyxt:"https://nyxt.atlas.engineer/"
 echo.
@@ -163099,6 +165886,10 @@ goto :eof
 :Help
 echo [38;2;255;191;0m   * - from Omnitool                                                                                   # - from Instream[0m
 echo.
+echo [38;2;0;255;0m   "'" (Apostrophe) - Returns to the origin menu from any other selection menu.*[0m
+echo.
+echo [38;2;255;255;0m   "`" / "~" / ":" - Executes the TRUMP CARDS ("1/2/3").[0m
+echo.
 echo [38;2;0;128;0m   "+" / "-" - Scrolls through the list of other menu options available by one step (Does not work from root menu).[0m
 echo.
 echo [38;2;0;191;0m   "++" / "--" - Scrolls through the list of other menu options available by two steps.[0m
@@ -163187,6 +165978,8 @@ echo [38;2;255;255;255m   platform - Opens the file location where critical Win
 echo.
 echo [38;2;255;255;255m   plugins - Lists plugins from various places in known compatible programs.[0m
 echo.
+echo [38;2;255;255;255m   print - Prints its own source code of the Batch Script Launcher into its working directory.[0m
+echo.
 echo [38;2;255;255;255m   profile - Opens the User Profile file location.[0m
 echo.
 echo [38;2;255;255;255m   programdata - Opens the ProgramData file location.[0m
@@ -163247,6 +166040,11 @@ if exist ESET_Online_Scanner_I.exe (
     echo "ESET_Online_Scanner_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "ESET_Online_Scanner_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist ESET_SysInspector_I.exe (
+    echo "ESET_SysInspector_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "ESET_SysInspector_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist KART_I.exe (
     echo "KART_I.exe" [38;2;0;255;0mcurrently exists[0m.
@@ -163653,6 +166451,11 @@ echo.
 echo InvokeInstaller Package Section
 echo.
 echo.
+if exist Orca_I.lnk (
+    echo "Orca_I.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Orca_I.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Inno_Setup_I.exe (
     echo "Inno_Setup_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -164425,6 +167228,76 @@ if exist Octo_Browser_I.exe (
     echo "Octo_Browser_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Octo_Browser_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Keyword_Research_I.exe (
+    echo "MicroSys_A1_Keyword_Research_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Keyword_Research_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Sitemap_Generator_I.exe (
+    echo "MicroSys_A1_Sitemap_Generator_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Sitemap_Generator_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Analyzer_I.exe (
+    echo "MicroSys_A1_Website_Analyzer_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Analyzer_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Download_I.exe (
+    echo "MicroSys_A1_Website_Download_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Download_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Scraper_I.exe (
+    echo "MicroSys_A1_Website_Scraper_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Scraper_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Search_Engine_I.exe (
+    echo "MicroSys_A1_Website_Search_Engine_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Search_Engine_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_TechSEO360_I.exe (
+    echo "MicroSys_TechSEO360_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_TechSEO360_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_TimeSage_Timesheets_I.exe (
+    echo "MicroSys_TimeSage_Timesheets_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_TimeSage_Timesheets_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Automation_Batch_Tools_I.exe (
+    echo "MicroSys_Automation_Batch_Tools_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Automation_Batch_Tools_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Ajour_I.exe (
+    echo "MicroSys_Ajour_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Ajour_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Corner_I.exe (
+    echo "MicroSys_Corner_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Corner_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Launcher_I.exe (
+    echo "MicroSys_Launcher_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Launcher_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Helium_Scraper_I.exe (
+    echo "Helium_Scraper_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Helium_Scraper_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Screaming_Frog_SEO_Spider_I.exe (
+    echo "Screaming_Frog_SEO_Spider_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Screaming_Frog_SEO_Spider_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
 echo.
 echo.
@@ -165538,6 +168411,16 @@ if exist VLC_Media_Player_I.exe (
 ) else (
     echo "VLC_Media_Player_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist Winamp_I.exe (
+    echo "Winamp_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Winamp_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Clownfish_I.exe (
+    echo "Clownfish_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Clownfish_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Blender_I.msi (
     echo "Blender_I.msi" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -165562,6 +168445,11 @@ if exist Remocapp_Studio_I.exe (
     echo "Remocapp_Studio_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Remocapp_Studio_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Faceswap_I.exe (
+    echo "Faceswap_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Faceswap_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist Rokoko_Studio_I.exe (
     echo "Rokoko_Studio_I.exe" [38;2;0;255;0mcurrently exists[0m.
@@ -165787,10 +168675,25 @@ if exist UltraISO_I.exe (
 ) else (
     echo "UltraISO_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist PaperCut_I.exe (
+    echo "PaperCut_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "PaperCut_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist PrintHarbor_I.msi (
+    echo "PrintHarbor_I.msi" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "PrintHarbor_I.msi" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Adobe_Acrobat_I.lnk (
     echo "Adobe_Acrobat_I.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Adobe_Acrobat_I.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Bullzip_PDF_Printer_I.exe (
+    echo "Bullzip_PDF_Printer_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Bullzip_PDF_Printer_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist DVDFab_I.exe (
     echo "DVDFab_I.exe" [38;2;0;255;0mcurrently exists[0m.
@@ -167042,6 +169945,7 @@ echo [38;2;0;0;255mMetasploit[0m
 echo [38;2;0;0;255mNetSetMan[0m
 echo [38;2;0;0;255mNetSpot[0m
 echo [38;2;0;0;255mOneDrive[0m
+echo [38;2;0;0;255mPaperCut[0m
 echo [38;2;0;0;255mPiriform[0m
 echo [38;2;0;0;255mPowerBI[0m
 echo [38;2;0;0;255mProton-VPN[0m
@@ -167050,6 +169954,7 @@ echo [38;2;0;0;255mProxifier[0m
 echo [38;2;0;0;255mPyMOL[0m
 echo [38;2;0;0;255mRecuva[0m
 echo [38;2;0;0;255mRokoko-Studio[0m
+echo [38;2;0;0;255mScreaming-Frog-SEO-Spider[0m
 echo [38;2;0;0;255mSeraph-Secure[0m
 echo [38;2;0;0;255mSlack[0m
 echo [38;2;0;0;255mSpeccy[0m
@@ -167132,6 +170037,7 @@ echo [38;2;0;255;0mChromium-Browser[0m
 echo [38;2;0;255;0mCLI-Directory[0m
 echo [38;2;0;255;0mCLI-Octave[0m
 echo [38;2;0;255;0mClamAV[0m
+echo [38;2;0;255;0mClownfish[0m
 echo [38;2;0;255;0mCMake[0m
 echo [38;2;0;255;0mCmder[0m
 echo [38;2;0;255;0mCommand-Prompt[0m
@@ -167177,10 +170083,12 @@ echo [38;2;0;255;0mEpubor-EPUB-2-PDF-Converter[0m
 echo [38;2;0;255;0mEpubor-PDF-Merger-and-Splitter[0m
 echo [38;2;0;255;0mEpubor-PDF-Password-Remover[0m
 echo [38;2;0;255;0mESET-Online-Scanner[0m
+echo [38;2;0;255;0mESET-SysInspector[0m
 echo [38;2;0;255;0mEssential-NetTools[0m
 echo [38;2;0;255;0mEverything[0m
 echo [38;2;0;255;0mExplorerPatcher[0m
 echo [38;2;0;255;0mF2KO-BAT2EXE[0m
+echo [38;2;0;255;0mFaceswap[0m
 echo [38;2;0;255;0mFadCrypt[0m
 echo [38;2;0;255;0mffuf[0m
 echo [38;2;0;255;0mFirefox-Browser-Classic[0m
@@ -167449,6 +170357,7 @@ echo [38;2;255;255;0mAnyDesk[0m
 echo [38;2;255;255;0mAnyViewer[0m
 echo [38;2;255;255;0mAutodesk-Fusion-36O[0m
 echo [38;2;255;255;0mBattle-Net-Launcher[0m
+echo [38;2;255;255;0mBullzip-PDF-Printer[0m
 echo [38;2;255;255;0mChimeraX[0m
 echo [38;2;255;255;0mCLion[0m
 echo [38;2;255;255;0mDataSpell[0m
@@ -167457,6 +170366,7 @@ echo [38;2;255;255;0mElectronic-Arts-Launcher[0m
 echo [38;2;255;255;0mEpic-Games-Launcher[0m
 echo [38;2;255;255;0mGood-Old-Games[0m
 echo [38;2;255;255;0mIntelliJ-IDEA[0m
+echo [38;2;255;255;0mMicroSys (Ajour and Corner only)[0m
 echo [38;2;255;255;0mParsec[0m
 echo [38;2;255;255;0mRegCool[0m
 echo [38;2;255;255;0mRider[0m
@@ -167470,6 +170380,7 @@ echo [38;2;255;255;0mUbisoft-Connect[0m
 echo [38;2;255;255;0mUnity-Hub[0m
 echo [38;2;255;255;0mVMware-Workstation[0m
 echo [38;2;255;255;0mWebStorm[0m
+echo [38;2;255;255;0mWinamp[0m
 echo.
 echo.
 echo.
@@ -167567,6 +170478,7 @@ echo [38;2;255;128;0mGilisoft-Utilities[0m
 echo [38;2;255;128;0mGitHub-Fork[0m
 echo [38;2;255;128;0mGoLand[0m
 echo [38;2;255;128;0mHard-Disk-Sentinel[0m
+echo [38;2;255;128;0mHelium-Scraper[0m
 echo [38;2;255;128;0minstall4j[0m
 echo [38;2;255;128;0mInstallAware[0m
 echo [38;2;255;128;0mInstallShield[0m
@@ -167574,6 +170486,7 @@ echo [38;2;255;128;0mInternet-Download-Manager[0m
 echo [38;2;255;128;0mJProfiler[0m
 echo [38;2;255;128;0mJRiver-Media-Center[0m
 echo [38;2;255;128;0mMicrosoft365[0m
+echo [38;2;255;128;0mMicroSys[0m
 echo [38;2;255;128;0mMinitab[0m
 echo [38;2;255;128;0mMSI-to-EXE-Creator[0m
 echo [38;2;255;128;0mNessus[0m
@@ -167689,6 +170602,7 @@ echo [38;2;255;0;0mMATLAB[0m
 echo [38;2;255;0;0mMicrosoft-Defender-Endpoint-Security[0m
 echo [38;2;255;0;0mMullvad-VPN[0m
 echo [38;2;255;0;0mOcto-Browser[0m
+echo [38;2;255;0;0mPrintHarbor[0m
 echo [38;2;255;0;0mSARDU (others)[0m
 echo [38;2;255;0;0mSchrodinger-Suite[0m
 echo [38;2;255;0;0mSentinelOne[0m
@@ -167770,9 +170684,23 @@ echo Opera Add-ons: "https://addons.opera.com/en/extensions"
 echo.
 echo.
 echo.
-echo More will follow....
+echo More will follow.....
 echo.
 powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
+goto :eof
+:: Printer Section
+:Print
+echo Are you sure that you want to print the source code? Input the letter "Y" to confirm, or any other input to cancel.
+echo.
+set /P input=%BS%
+if /I %input% EQU Y cls&goto confirmPrint
+cls&set input=0&echo Operation canceled.
+echo.
+goto :eof
+:confirmPrint
+findstr "^" "%~f0" > Applications.bat.temp
+echo Operation successful. Output can be found in the "Remote_Manifold" folder as "Applications.bat.temp".
+echo.
 goto :eof
 :: Shortcut Checker Section
 :ShortcutChecker
@@ -167901,6 +170829,16 @@ if exist ESET_Online_Scanner_R.lnk (
 ) else (
     echo "ESET_Online_Scanner_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist ESET_SysInspector_A.lnk (
+    echo "ESET_SysInspector_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "ESET_SysInspector_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist ESET_SysInspector_R.lnk (
+    echo "ESET_SysInspector_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "ESET_SysInspector_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist MWB_ADWcleaner_A.lnk (
     echo "MWB_ADWcleaner_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -168017,6 +170955,11 @@ if exist ESET_NOD32_R.lnk (
     echo "ESET_NOD32_R.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "ESET_NOD32_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist ESET_NOD32_O.exe (
+    echo "ESET_NOD32_O.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "ESET_NOD32_O.exe" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist Malwarebytes_A.lnk (
     echo "Malwarebytes_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -171644,6 +174587,216 @@ if exist Octo_Browser_R.lnk (
 ) else (
     echo "Octo_Browser_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist MicroSys_A1_Keyword_Research_A.lnk (
+    echo "MicroSys_A1_Keyword_Research_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Keyword_Research_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Keyword_Research_R.lnk (
+    echo "MicroSys_A1_Keyword_Research_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Keyword_Research_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Keyword_Research_O.lnk (
+    echo "MicroSys_A1_Keyword_Research_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Keyword_Research_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Sitemap_Generator_A.lnk (
+    echo "MicroSys_A1_Sitemap_Generator_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Sitemap_Generator_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Sitemap_Generator_R.lnk (
+    echo "MicroSys_A1_Sitemap_Generator_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Sitemap_Generator_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Sitemap_Generator_O.lnk (
+    echo "MicroSys_A1_Sitemap_Generator_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Sitemap_Generator_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Analyzer_A.lnk (
+    echo "MicroSys_A1_Website_Analyzer_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Analyzer_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Analyzer_R.lnk (
+    echo "MicroSys_A1_Website_Analyzer_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Analyzer_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Analyzer_O.lnk (
+    echo "MicroSys_A1_Website_Analyzer_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Analyzer_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Download_A.lnk (
+    echo "MicroSys_A1_Website_Download_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Download_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Download_R.lnk (
+    echo "MicroSys_A1_Website_Download_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Download_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Download_O.lnk (
+    echo "MicroSys_A1_Website_Download_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Download_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Scraper_A.lnk (
+    echo "MicroSys_A1_Website_Scraper_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Scraper_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Scraper_R.lnk (
+    echo "MicroSys_A1_Website_Scraper_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Scraper_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Scraper_O.lnk (
+    echo "MicroSys_A1_Website_Scraper_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Scraper_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Search_Engine_A.lnk (
+    echo "MicroSys_A1_Website_Search_Engine_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Search_Engine_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Search_Engine_R.lnk (
+    echo "MicroSys_A1_Website_Search_Engine_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Search_Engine_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_A1_Website_Search_Engine_O.lnk (
+    echo "MicroSys_A1_Website_Search_Engine_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_A1_Website_Search_Engine_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_TechSEO360_A.lnk (
+    echo "MicroSys_TechSEO360_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_TechSEO360_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_TechSEO360_R.lnk (
+    echo "MicroSys_TechSEO360_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_TechSEO360_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_TechSEO360_O.lnk (
+    echo "MicroSys_TechSEO360_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_TechSEO360_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_TimeSage_Timesheets_A.lnk (
+    echo "MicroSys_TimeSage_Timesheets_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_TimeSage_Timesheets_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_TimeSage_Timesheets_R.lnk (
+    echo "MicroSys_TimeSage_Timesheets_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_TimeSage_Timesheets_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_TimeSage_Timesheets_O.lnk (
+    echo "MicroSys_TimeSage_Timesheets_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_TimeSage_Timesheets_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Automation_Batch_Tools_A.lnk (
+    echo "MicroSys_Automation_Batch_Tools_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Automation_Batch_Tools_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Automation_Batch_Tools_R.lnk (
+    echo "MicroSys_Automation_Batch_Tools_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Automation_Batch_Tools_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Automation_Batch_Tools_O.lnk (
+    echo "MicroSys_Automation_Batch_Tools_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Automation_Batch_Tools_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Ajour_A.lnk (
+    echo "MicroSys_Ajour_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Ajour_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Ajour_R.lnk (
+    echo "MicroSys_Ajour_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Ajour_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Ajour_O.lnk (
+    echo "MicroSys_Ajour_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Ajour_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Corner_A.lnk (
+    echo "MicroSys_Corner_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Corner_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Corner_R.lnk (
+    echo "MicroSys_Corner_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Corner_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Corner_O.lnk (
+    echo "MicroSys_Corner_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Corner_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Launcher_A.lnk (
+    echo "MicroSys_Launcher_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Launcher_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Launcher_R.lnk (
+    echo "MicroSys_Launcher_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Launcher_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist MicroSys_Launcher_O.lnk (
+    echo "MicroSys_Launcher_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "MicroSys_Launcher_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Helium_Scraper_A.lnk (
+    echo "Helium_Scraper_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Helium_Scraper_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Helium_Scraper_R.lnk (
+    echo "Helium_Scraper_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Helium_Scraper_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Helium_Scraper_O.lnk (
+    echo "Helium_Scraper_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Helium_Scraper_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Screaming_Frog_SEO_Spider_A.lnk (
+    echo "Screaming_Frog_SEO_Spider_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Screaming_Frog_SEO_Spider_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Screaming_Frog_SEO_Spider_R.lnk (
+    echo "Screaming_Frog_SEO_Spider_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Screaming_Frog_SEO_Spider_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Screaming_Frog_SEO_Spider_O.lnk (
+    echo "Screaming_Frog_SEO_Spider_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Screaming_Frog_SEO_Spider_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 echo.
 echo.
 echo.
@@ -174146,6 +177299,66 @@ if exist VLC_Media_Player_O.lnk (
 ) else (
     echo "VLC_Media_Player_O.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist Winamp_A.lnk (
+    echo "Winamp_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Winamp_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Winamp_R.lnk (
+    echo "Winamp_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Winamp_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Winamp_O.lnk (
+    echo "Winamp_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Winamp_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Clownfish_A.lnk (
+    echo "Clownfish_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Clownfish_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Clownfish_R.lnk (
+    echo "Clownfish_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Clownfish_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Clownfish_Push2Talk_A.lnk (
+    echo "Clownfish_Push2Talk_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Clownfish_Push2Talk_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Clownfish_Push2Talk_R.lnk (
+    echo "Clownfish_Push2Talk_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Clownfish_Push2Talk_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Clownfish_SoundBoard_A.lnk (
+    echo "Clownfish_SoundBoard_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Clownfish_SoundBoard_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Clownfish_SoundBoard_R.lnk (
+    echo "Clownfish_SoundBoard_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Clownfish_SoundBoard_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Clownfish_Win2Talk_A.lnk (
+    echo "Clownfish_Win2Talk_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Clownfish_Win2Talk_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Clownfish_Win2Talk_R.lnk (
+    echo "Clownfish_Win2Talk_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Clownfish_Win2Talk_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Clownfish_O.lnk (
+    echo "Clownfish_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Clownfish_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Blender_A.lnk (
     echo "Blender_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -174195,6 +177408,21 @@ if exist Remocapp_Studio_O.lnk (
     echo "Remocapp_Studio_O.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Remocapp_Studio_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Faceswap_A.lnk (
+    echo "Faceswap_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Faceswap_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Faceswap_R.lnk (
+    echo "Faceswap_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Faceswap_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Faceswap_O.lnk (
+    echo "Faceswap_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Faceswap_O.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist Rokoko_Studio_A.lnk (
     echo "Rokoko_Studio_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -174910,6 +178138,26 @@ if exist UltraISO_O.lnk (
 ) else (
     echo "UltraISO_O.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist PaperCut_R.lnk (
+    echo "PaperCut_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "PaperCut_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist PaperCut_O.lnk (
+    echo "PaperCut_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "PaperCut_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist PrintHarbor_A.lnk (
+    echo "PrintHarbor_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "PrintHarbor_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist PrintHarbor_R.lnk (
+    echo "PrintHarbor_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "PrintHarbor_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Adobe_Acrobat_A.lnk (
     echo "Adobe_Acrobat_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -174919,6 +178167,26 @@ if exist Adobe_Acrobat_R.lnk (
     echo "Adobe_Acrobat_R.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "Adobe_Acrobat_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Bullzip_PDF_Printer_A.lnk (
+    echo "Bullzip_PDF_Printer_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Bullzip_PDF_Printer_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Bullzip_PDF_Printer_R.lnk (
+    echo "Bullzip_PDF_Printer_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Bullzip_PDF_Printer_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Bullzip_PDF_Printer_O.lnk (
+    echo "Bullzip_PDF_Printer_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Bullzip_PDF_Printer_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Bullzip_PDF_Printer_C.lnk (
+    echo "Bullzip_PDF_Printer_C.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Bullzip_PDF_Printer_C.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist DVDFab_A.lnk (
     echo "DVDFab_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -179092,12 +182360,30 @@ echo.
 goto :eof
 :: Size Section
 :Size
+cls
+echo Processing..
+set drive=%~d0
+set scriptPath=%~f0
+set sizeBytes=%~z0
+set /a sizeKiB=sizeBytes/1024
+set /a sizeMiB=sizeBytes/1048576
+set /a remainderSizeMiB=sizeBytes%%1048576
+set /a sizeMiBFrac=(remainderSizeMiB*10)/1048576
+for /f %%C in ('findstr /N "^" "%scriptPath%" ^| find /C ":"') do (set lineCount=%%C)
+cls
+echo Processing...
+for /f "tokens=1" %%A in ('powershell -c "(Get-Volume -DriveLetter %drive%).AllocationUnitsize"') do set "cluster=%%A"
+set /a diskBytes=((sizeBytes - 1) / cluster + 1) * cluster
+set /a diskKiB=diskBytes/1024
+set /a diskMiB=diskBytes/1048576
+set /a remainderDiskMiB=sizeBytes%%1048576
+set /a diskMiBFrac=(remainderDiskMiB*10)/1048576
+cls
+echo Lines used: !lineCount:~0,3!,!lineCount:~3,3!
 echo.
-echo Lines used: 181,526
+echo Size on file: ~%sizeMiB%.%sizeMiBfrac% MiB (~!sizeKiB:~0,2!,!sizeKiB:~2,3! KiB, or !sizeBytes:~0,2!,!sizeBytes:~2,3!,!sizeBytes:~5,3! bytes)
 echo.
-echo Size on file: ~11.9 MiB (~12,210 KiB, or 12,503,804 bytes)
-echo.
-echo Size on Disk: ~11.9 MiB (~12,212 KiB, or 12,505,088 bytes)
+echo Size on disk: ~%diskMiB%.%diskMiBfrac% MiB (~!diskKiB:~0,2!,!diskKiB:~2,3! KiB, or !diskBytes:~0,2!,!diskBytes:~2,3!,!diskBytes:~5,3! bytes)
 echo.
 goto :eof
 :: Tree Section
@@ -179540,6 +182826,11 @@ echo [38;2;255;255;0mBrave-Browser-Nightly-I[0m
 echo [38;2;0;0;255mBria-Solo-A[0m
 echo [38;2;0;255;0mBria-Solo-R[0m
 echo [38;2;255;255;0mBria-Solo-I[0m
+echo [38;2;0;0;255mBullzip-PDF-Printer-A[0m
+echo [38;2;0;255;0mBullzip-PDF-Printer-R[0m
+echo [38;2;255;255;0mBullzip-PDF-Printer-I[0m
+echo [38;2;255;0;0mBullzip-PDF-Printer-O[0m
+echo [38;2;0;255;255mBullzip-PDF-Printer-C[0m
 echo [38;2;0;0;255mBurp-Suite-A[0m
 echo [38;2;0;255;0mBurp-Suite-R[0m
 echo [38;2;255;255;0mBurp-Suite-I[0m
@@ -179633,6 +182924,10 @@ echo [38;2;255;0;0mCLion-O[0m
 echo [38;2;0;0;255mClip-Studio-Paint-A[0m
 echo [38;2;0;255;0mClip-Studio-Paint-R[0m
 echo [38;2;255;255;0mClip-Studio-Paint-I[0m
+echo [38;2;0;0;255mClownfish-A[0m
+echo [38;2;0;255;0mClownfish-R[0m
+echo [38;2;255;255;0mClownfish-I[0m
+echo [38;2;255;0;0mClownfish-O[0m
 echo [38;2;0;0;255mCMake-A[0m
 echo [38;2;0;255;0mCMake-R[0m
 echo [38;2;255;255;0mCMake-I[0m
@@ -179925,9 +183220,13 @@ echo [38;2;255;0;0mEpubor-Zinio-Unlimited-Mate-O[0m
 echo [38;2;0;0;255mESET-NOD32-A[0m
 echo [38;2;0;255;0mESET-NOD32-R[0m
 echo [38;2;255;255;0mESET-NOD32-I[0m
+echo [38;2;255;0;0mESET-NOD32-O[0m
 echo [38;2;0;0;255mESET-Online-Scanner-A[0m
 echo [38;2;0;255;0mESET-Online-Scanner-R[0m
 echo [38;2;255;255;0mESET-Online-Scanner-I[0m
+echo [38;2;0;0;255mESET-SysInspector-A[0m
+echo [38;2;0;255;0mESET-SysInspector-R[0m
+echo [38;2;255;255;0mESET-SysInspector-I[0m
 echo [38;2;0;0;255mEssential-NetTools-A[0m
 echo [38;2;0;255;0mEssential-NetTools-R[0m
 echo [38;2;255;255;0mEssential-NetTools-I[0m
@@ -179950,6 +183249,10 @@ echo [38;2;255;255;0mExplorerPatcher-I[0m
 echo [38;2;255;0;0mExplorerPatcher-O[0m
 echo [38;2;0;0;255mF2KO-BAT2EXE-A[0m
 echo [38;2;0;255;0mF2KO-BAT2EXE-R[0m
+echo [38;2;0;0;255mFaceswap-A[0m
+echo [38;2;0;255;0mFaceswap-R[0m
+echo [38;2;255;255;0mFaceswap-I[0m
+echo [38;2;255;0;0mFaceswap-O[0m
 echo [38;2;0;0;255mFadCrypt-A[0m
 echo [38;2;0;255;0mFadCrypt-R[0m
 echo [38;2;255;255;0mFadCrypt-I[0m
@@ -180119,6 +183422,10 @@ echo [38;2;255;255;0mHD-Tune-I[0m
 echo [38;2;255;0;0mHD-Tune-O[0m
 echo [38;2;0;0;255mHearts-A[0m
 echo [38;2;0;255;0mHearts-R[0m
+echo [38;2;0;0;255mHelium-Scraper-A[0m
+echo [38;2;0;255;0mHelium-Scraper-R[0m
+echo [38;2;255;255;0mHelium-Scraper-I[0m
+echo [38;2;255;0;0mHelium-Scraper-O[0m
 echo [38;2;0;0;255mHelpWire-A[0m
 echo [38;2;0;255;0mHelpWire-R[0m
 echo [38;2;255;255;0mHelpWire-I[0m
@@ -180360,6 +183667,10 @@ echo [38;2;255;255;0mMicrosoft-Edge-Browser-Developer-I[0m
 echo [38;2;0;0;255mMicrosoft-Edge-Browser-Canary-A[0m
 echo [38;2;0;255;0mMicrosoft-Edge-Browser-Canary-R[0m
 echo [38;2;255;255;0mMicrosoft-Edge-Browser-Canary-I[0m
+echo [38;2;0;0;255mMicroSys-A[0m
+echo [38;2;0;255;0mMicroSys-R[0m
+echo [38;2;255;255;0mMicroSys-I[0m
+echo [38;2;255;0;0mMicroSys-O[0m
 echo [38;2;0;0;255mMimikatz-A[0m
 echo [38;2;0;255;0mMimikatz-R[0m
 echo [38;2;0;0;255mMinesweeper-A[0m
@@ -180573,6 +183884,7 @@ echo [38;2;0;255;0mOracle-Virtualbox-R[0m
 echo [38;2;255;255;0mOracle-Virtualbox-I[0m
 echo [38;2;0;0;255mOrca-A[0m
 echo [38;2;0;255;0mOrca-R[0m
+echo [38;2;255;255;0mOrca-I[0m
 echo [38;2;0;0;255mOutlook-A[0m
 echo [38;2;0;255;0mOutlook-R[0m
 echo [38;2;0;0;255mPACE-Suite-A[0m
@@ -180588,6 +183900,9 @@ echo [38;2;255;255;0mPaint-NET-I[0m
 echo [38;2;0;0;255mPalworldSavePal-A[0m
 echo [38;2;0;255;0mPalworldSavePal-R[0m
 echo [38;2;255;255;0mPalworldSavePal-I[0m
+echo [38;2;0;255;0mPaperCut-R[0m
+echo [38;2;255;255;0mPaperCut-I[0m
+echo [38;2;255;0;0mPaperCut-O[0m
 echo [38;2;0;0;255mParsec-A[0m
 echo [38;2;0;255;0mParsec-R[0m
 echo [38;2;255;255;0mParsec-I[0m
@@ -180664,6 +183979,9 @@ echo [38;2;0;255;0mPowerToys-R[0m
 echo [38;2;255;255;0mPowerToys-I[0m
 echo [38;2;0;0;255mPPEE-A[0m
 echo [38;2;0;255;0mPPEE-R[0m
+echo [38;2;0;0;255mPrintHarbor-A[0m
+echo [38;2;0;255;0mPrintHarbor-R[0m
+echo [38;2;255;255;0mPrintHarbor-I[0m
 echo [38;2;0;0;255mProcDOT-A[0m
 echo [38;2;0;255;0mProcDOT-R[0m
 echo [38;2;0;0;255mProcess-Hacker-A[0m
@@ -180882,6 +184200,10 @@ echo [38;2;255;255;0mSchrodinger_Suite-I[0m
 echo [38;2;255;0;0mSchrodinger_Suite-O[0m
 echo [38;2;0;0;255mSciTE-A[0m
 echo [38;2;0;255;0mSciTE-R[0m
+echo [38;2;0;0;255mScreaming-Frog-SEO-Spider-A[0m
+echo [38;2;0;255;0mScreaming-Frog-SEO-Spider-R[0m
+echo [38;2;255;255;0mScreaming-Frog-SEO-Spider-I[0m
+echo [38;2;255;0;0mScreaming-Frog-SEO-Spider-O[0m
 echo [38;2;0;0;255mScreenConnect-A[0m
 echo [38;2;0;255;0mScreenConnect-R[0m
 echo [38;2;255;255;0mScreenConnect-I[0m
@@ -181289,6 +184611,10 @@ echo [38;2;255;255;0mWhatsUp-Gold-I[0m
 echo [38;2;0;0;255mWinAce-A[0m
 echo [38;2;0;255;0mWinAce-R[0m
 echo [38;2;255;255;0mWinAce-I[0m
+echo [38;2;0;0;255mWinamp-A[0m
+echo [38;2;0;255;0mWinamp-R[0m
+echo [38;2;255;255;0mWinamp-I[0m
+echo [38;2;255;0;0mWinamp-O[0m
 echo [38;2;0;0;255mWinBoard-A[0m
 echo [38;2;0;255;0mWinBoard-R[0m
 echo [38;2;255;255;0mWinBoard-I[0m
