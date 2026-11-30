@@ -1,3 +1,47 @@
+Patch 2.0.0.0
+
+* Added Surfshark Antivirus to the AlertAlt menu alongside Aura Antivirus.
+* Added Microsoft Edge Redirect to Menu 1 alongside the actual Microsoft Edge Browser components.
+* Added Google Drive to Menu 1 alongside the other Google components.
+* Added VSCodium to Menu 2 alongside Visual Studio and Visual Studio Code along with the SDK and the WDK.
+* Added ArtCraft to Menu 5 alongside the AffinityON1 section.
+* Added den4b components to Menu 9a alongside Treesize.
+* Added DigitalVolcano software to Menu 9b alongside yED and Qalculate.
+* Added Mail/Calendar and Authenticator to the Proton suite.
+* Added a CopyTab feature for copying multiple instances of the Davy Jones OS onto tabs.
+* Added references to React, Material UI, Angular, Vue.js, and Flask for Web Developers.
+* Added the "hide" command for minimizing the prompt window and added new checks to ensure the program retains its old value.
+* Additionally, I have added a huge number of programs for sections A-I with the intent of attaining complimentary functionality with
+  Chris Titus Tech's WinUtil and have made the following placememts:
+    Section A: Floorp, Vivaldi, Waterfox, and Zen Browsers, Betterbird, Chatterino, Thunderbird, Dorion, QTox, Element, Vesktop, and Viber
+    Section B: Bruno, Postman, Codex and Claude AI, Fast Node Manager, Heroku CLI, Clojure, Scala, Amazon Corretto, Lazygit, Lua, PNPM,
+	       UV, Oh My Posh, Starship, Vagrant, Yarn, and Zed (not Zed Attack Proxy)
+    Section C: Foxit PDF Editor, Sumatra PDF Reader, Joplin, LibreOffice, ONLYOFFICE, NAPS2 Scanner, Obsidian, PDF24 Creator, PDFgear,
+	       PDFsam, PDF-XChange Editor, QOwnNotes, Xournal++, Zotero, DISMTools, and NuGet
+    Section D: Cemu, Prism Launcher, EmulationStation, GeForce NOW, Heroic Games Launcher, Itch.io, Modrinth, Overwolf, Playnite, Roblox
+	       Player & Studio, and Virtual Desktop Streamer
+    Section E: AIMP, GIMP, Audacity, foobar2000, nomacs, HandBrake, ImageGlass, IrfanView, K-Lite Codec, MPC-HC, MPC-QT, MPV, and ShareX
+    Section F: Angry IP Scanner, Cinebench, CPU-Z, HWMonitor, GPU-Z, HWiNFO, gsudo, Display Driver Uninstaller, Ventoy, and WinSCP
+    Section G: Cloudflare WARP, Jellyfin, Kodi Media Center, LocalSend, Moonlight, NetBird, Nextcloud, Plex Client/Plex Server/Plexamp,
+	       and Sunshine
+    Section H: Bitwarden, Blur Auto Clicker, OP Auto Clicker, CrystalDiskInfo, E Start & Page Assistant, Deskflow, Dropbox, Ente Auth,
+	       F.lux, Policy Plus, GlazeWM, Hugo, Tailscale, MiniTool Partition Wizard, and Rufus Imager
+    Section I: JPEGView, Nilesoft Shell, NVCleanstall, Oh Frick Go Back, StartAllBack, OpenRGB, SignalRGB, ProcessLasso, TranslucentTB,
+	       UniGetUI, and WiseCleaner Suite
+* Added a save state command function for the user to save the current shortcut for either the main, alpha, beta, gamma, or instream menu
+  and removed the automatic shortcut replacement when entering these commands.
+* In the far future, all prior commits, including this log, that the DavyJonesOS is hosted on will be purged from the database. The main
+  software will be unaffected, but I highly discourage using the downgraded versions because they contain incomplete functionality.
+* Any future fixes/modifications, including redundancies, will be recorded and removed, if any, prior to the purge.
+
+Patch 1.9.0.6
+
+* Added HashCheck to the Background menu alongside the other advanced file managers.
+* Added a third option for WinUtil implementation to try pre-release versions (must be connected to the internet).
+* Added Ungoogled Chromium to Menu 1 alongside Googled Chromium.
+* Added Helium Web Browser to Menu 1 alongside Helium Web Scraper, which lies in the Web Crawlers and Scrapers category.
+* Optimized auxiliary command mapping and execution by the shortest syllable fragments possible.
+
 Patch 1.9.0.5
 
 * Added ESET SysInspector to the Alert menu alongside ESET Online Scanner.
@@ -492,8 +536,7 @@ Patch 1.1.0
 * Added ChemDraw and ChemOffice to menu 9c, including some shortcuts, alongside the other paint programs. The 64-bit shortcuts will be
   enabled by default. However, both 32-bit and 64-bit shortcut backups will be included here.
 * Removed a useless Google Earth Pro uninstall shortcut from the Remote Manifold folder.
-* This is the last patch before I become inactive for a very long time.
-* An easter egg along with some final bug fixes have been implemented for that matter.
+* An easter egg along with some bug fixes have been implemented for that matter.
 
 Patch 1.0.9
 
