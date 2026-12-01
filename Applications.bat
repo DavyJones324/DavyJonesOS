@@ -49,6 +49,7 @@ call :banner
 call :menuMainScreen
 set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
 if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU nul cls&goto startMain
 if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
 if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
 if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
@@ -118294,6 +118295,7 @@ call :banner
 call :menuMainAlphabetized1Screen
 set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
 if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU nul cls&goto startMainAlphabetized1
 if /I %input% EQU - set status=nul&cls&goto startMain
 if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
 if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
@@ -130819,6 +130821,7 @@ call :banner
 call :menuMainAlphabetized2Screen
 set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
 if /I %input% EQU 0 cls&goto startMainAlphabetized2
+if /I %input% EQU nul cls&goto startMainAlphabetized2
 if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
 if /I %input% EQU -- set status=nul&cls&goto startMain
 if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
@@ -131286,6 +131289,7 @@ call :banner
 call :menuMainAlphabetized3Screen
 set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
 if /I %input% EQU 0 cls&goto startMainAlphabetized3
+if /I %input% EQU nul cls&goto startMainAlphabetized3
 if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
 if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
 if /I %input% EQU --- set status=nul&cls&goto startMain
@@ -132319,8 +132323,8 @@ if /I %input% EQU display cls&set input=0&goto startDisplayStealth
 if /I %input% EQU exit goto exitBatchProgram
 if /I %input% EQU help cls&goto startHelpStealth
 if /I %input% EQU hide powershell -windowstyle maximized -windowstyle minimized -command "exit"&set input=%prevInput%&goto startPreExitPromptStealth
-if /I %input% EQU instream set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU instreamXXXX set input=0&set status=instream&call :startInstreamShortcutReplace
+if /I %input% EQU instream set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instreamXXXX set input=0&set prevInput=nul&set status=instream&call :startInstreamShortcutReplace
 if /I %input% EQU sigma cls&goto startSigmaStealth
 if /I %input% EQU unstealth set input=nul&set status=sample&call :startSampleShortcutReplace
 if /I %input% EQU unstealthXXXX set input=nul&set status=nul&call :startUnstealthShortcutReplace
@@ -132362,11 +132366,11 @@ if /I %input% EQU dis cls&set input=0&goto startDisplayStealth
 if /I %input% EQU exi goto exitBatchProgram
 if /I %input% EQU hel cls&goto startHelpStealth
 if /I %input% EQU hid powershell -windowstyle maximized -windowstyle minimized -command "exit"&set input=%prevInput%&goto startPreExitPromptStealth
-if /I %input% EQU instrea set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU instre set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU instr set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU inst set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU ins set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instrea set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instre set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instr set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU inst set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU ins set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
 if /I %input% EQU sigm cls&goto startSigmaStealth
 if /I %input% EQU unstealt set input=nul&set status=sample&call :startSampleShortcutReplace
 if /I %input% EQU unsteal set input=nul&set status=sample&call :startSampleShortcutReplace
@@ -132796,15 +132800,15 @@ if /I %input% EQU exit goto exitBatchProgram
 if /I %input% EQU guide cls&set input=Guide&goto startGuideSample
 if /I %input% EQU help cls&set input=Help&goto startHelpSample
 if /I %input% EQU hide powershell -windowstyle maximized -windowstyle minimized -command "exit"&set input=%prevInput%
-if /I %input% EQU instream set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU instreamXXXX set input=0&set status=instream&call :startInstreamShortcutReplace
+if /I %input% EQU instream set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instreamXXXX set input=0&set prevInput=nul&set status=instream&call :startInstreamShortcutReplace
 if /I %input% EQU print cls&set input=0&goto startPrintSample
 if /I %input% EQU sigma cls&set input=Sigma&goto startSigmaSample
 if /I %input% EQU size cls&echo Processing.&set input=Size&goto startSizeSample
 if /I %input% EQU stealth set input=nul&set status=stealth&call :startStealthShortcutReplace
 if /I %input% EQU tree cls&set input=Tree&goto startTreeSample
 if /I %input% EQU VM cls&set input=VM&goto startVirtualMachineListSample
-if /I %input% EQU unstealthXXXX set input=0&set status=nul&call :startUnstealthShortcutReplace
+if /I %input% EQU unstealthXXXX set input=0&set prevInput=nul&set status=nul&call :startUnstealthShortcutReplace
 if /I %input% EQU a-drive cls&set input=A-drive&CD /D A:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfigSample||goto startDriveDirectoryConfigSampleFailed
 if /I %input% EQU b-drive cls&set input=B-drive&CD /D B:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfigSample||goto startDriveDirectoryConfigSampleFailed
 if /I %input% EQU c-drive cls&set input=C-drive&CD /D C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfigSample||goto startDriveDirectoryConfigSampleFailed
@@ -132852,11 +132856,11 @@ if /I %input% EQU guid cls&set input=Guide&goto startGuideSample
 if /I %input% EQU gui cls&set input=Guide&goto startGuideSample
 if /I %input% EQU hel cls&set input=Help&goto startHelpSample
 if /I %input% EQU hid powershell -windowstyle maximized -windowstyle minimized -command "exit"&set input=%prevInput%
-if /I %input% EQU instrea set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU instre set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU instr set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU inst set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU ins set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instrea set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instre set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instr set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU inst set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU ins set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
 if /I %input% EQU prin cls&set input=0&goto startPrintSample
 if /I %input% EQU sigm cls&set input=Sigma&goto startSigmaSample
 if /I %input% EQU siz cls&echo Processing.&set input=Size&goto startSizeSample
@@ -133190,8 +133194,8 @@ if /I %input% EQU exit goto exitBatchProgram
 if /I %input% EQU guide cls&set input=Guide&goto startGuideInstreamSample
 if /I %input% EQU help cls&set input=Help&goto startHelpInstreamSample
 if /I %input% EQU hide powershell -windowstyle maximized -windowstyle minimized -command "exit"&set input=%prevInput%
-if /I %input% EQU instreamXXXX set input=0&set status=instream&call :startInstreamShortcutReplace
-if /I %input% EQU manager set input=0&set status=sample&call :startSampleShortcutReplace
+if /I %input% EQU instreamXXXX set input=0&set prevInput=nul&set status=instream&call :startInstreamShortcutReplace
+if /I %input% EQU manager set input=0&set prevInput=nul&set status=sample&call :startSampleShortcutReplace
 if /I %input% EQU print cls&set input=0&goto startPrintInstreamSample
 if /I %input% EQU sigma cls&set input=Sigma&goto startSigmaInstreamSample
 if /I %input% EQU size cls&echo Processing.&set input=Size&goto startSizeInstreamSample
@@ -133245,10 +133249,10 @@ if /I %input% EQU gui cls&set input=Guide&goto startGuideInstreamSample
 if /I %input% EQU hel cls&set input=Help&goto startHelpInstreamSample
 if /I %input% EQU hid powershell -windowstyle maximized -windowstyle minimized -command "exit"&set input=%prevInput%
 if /I %input% EQU tre cls&set input=Tree&goto startTreeInstreamSample
-if /I %input% EQU manage set input=0&set status=sample&call :startSampleShortcutReplace
-if /I %input% EQU manag set input=0&set status=sample&call :startSampleShortcutReplace
-if /I %input% EQU mana set input=0&set status=sample&call :startSampleShortcutReplace
-if /I %input% EQU man set input=0&set status=sample&call :startSampleShortcutReplace
+if /I %input% EQU manage set input=0&set prevInput=nul&set status=sample&call :startSampleShortcutReplace
+if /I %input% EQU manag set input=0&set prevInput=nul&set status=sample&call :startSampleShortcutReplace
+if /I %input% EQU mana set input=0&set prevInput=nul&set status=sample&call :startSampleShortcutReplace
+if /I %input% EQU man set input=0&set prevInput=nul&set status=sample&call :startSampleShortcutReplace
 if /I %input% EQU prin cls&set input=0&goto startPrintInstreamSample
 if /I %input% EQU sigm cls&set input=Sigma&goto startSigmaInstreamSample
 if /I %input% EQU siz cls&echo Processing.&set input=Size&goto startSizeInstreamSample
@@ -138927,7 +138931,7 @@ if /I %input% EQU alert-97RIA set input=Alert-97RIA&if exist Recuva_I.exe (start
 if /I %input% EQU alert-97RIB set input=Alert-97RIB&if exist Piriform_I.exe (start Piriform_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-97SIA set input=Alert-97SIA&if exist Speccy_I.exe (start Speccy_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU alert-97SIB set input=Alert-97SIB&if exist Piriform_I.exe (start Piriform_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU alpha set input=0&set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU alpha set input=0&set prevInput=nul&set status=alpha&cls&goto startMainAlphabetized1
 if /I %input% EQU appdata set input=AppData&if exist AppData_R.lnk (start AppData_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU a-drive cls&set input=A-drive&CD /D A:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 goto :eof
@@ -139085,7 +139089,7 @@ if /I %input% EQU background-5CR1 set input=Background-5CR1&if exist Total_Comma
 if /I %input% EQU background-5CR2 set input=Background-5CR2&if exist Total_Commander_x64_R.lnk (start Total_Commander_x64_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-5CO1 set input=Background-5CO1&if exist Total_Commander_x32_O.lnk (start Total_Commander_x32_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-5CO2 set input=Background-5CO2&if exist Total_Commander_x64_O.lnk (start Total_Commander_x64_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU beta set input=0&set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU beta set input=0&set prevInput=nul&set status=beta&cls&goto startMainAlphabetized2
 if /I %input% EQU blitz cls&set input=Blitz&if %status% EQU alpha (goto startPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startPreExitAlphabetized3Prompt) else goto startPreExitPrompt
 if /I %input% EQU b-drive cls&set input=B-drive&CD /D B:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 goto :eof
@@ -139373,7 +139377,7 @@ if /I %input% EQU f-drive cls&set input=F-drive&CD /D F:\CLI_Tools\Davy_Jones_OS
 goto :eof
 ::# Auxiliary Commands Start With G
 :menuAuxiliaryPassG
-if /I %input% EQU gamma set input=0&set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU gamma set input=0&set prevInput=nul&set status=gamma&cls&goto startMainAlphabetized3
 if /I %input% EQU guide cls&set input=Guide&goto startGuide
 if /I %input% EQU g-drive cls&set input=G-drive&CD /D G:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 goto :eof
@@ -139538,7 +139542,7 @@ if /I %input% EQU installer-9PRP set input=Installer-9PRP&if exist Package_Gener
 if /I %input% EQU installer-9PRQ set input=Installer-9PRQ&if exist Quality_Approver_R.lnk (start Quality_Approver_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-9PRL set input=Installer-9PRL&if exist Local_Setup_Capture_R.lnk (start Local_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU installer-9PRR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
-if /I %input% EQU instream set input=0&set status=instream&cls&goto startMainInstream
+if /I %input% EQU instream set input=0&set prevInput=nul&set status=instream&cls&goto startMainInstream
 if /I %input% EQU i-drive cls&set input=I-drive&CD /D I:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 goto :eof
 ::# Auxiliary Commands Start With J
@@ -139555,7 +139559,7 @@ if /I %input% EQU l-drive cls&set input=L-drive&CD /D L:\CLI_Tools\Davy_Jones_OS
 goto :eof
 ::# Auxiliary Commands Start With M
 :menuAuxiliaryPassM
-if /I %input% EQU menu set input=0&set status=nul&cls&goto startMain
+if /I %input% EQU menu set input=0&set prevInput=nul&set status=nul&cls&goto startMain
 if /I %input% EQU music set input=Music&if exist Music_R.lnk (start Music_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU m-drive cls&set input=M-drive&CD /D M:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 goto :eof
@@ -140020,7 +140024,7 @@ if /I %input% EQU r-drive cls&set input=R-drive&CD /D R:\CLI_Tools\Davy_Jones_OS
 goto :eof
 ::# Auxiliary Commands Start With S
 :menuAuxiliaryPassS
-if /I %input% EQU sample set input=0&set status=sample&call :startSampleShortcutReplace
+if /I %input% EQU sample set input=0&set prevInput=nul&set status=sample&call :startSampleShortcutReplace
 if /I %input% EQU save cls&echo Saving...&goto :SaveState
 if /I %input% EQU shortcut cls&set input=Shortcut&goto startShortcutChecker
 if /I %input% EQU sigma cls&set input=Sigma&goto startSigma
@@ -141239,7 +141243,7 @@ if /I %input% EQU n-dr cls&set input=N-drive&CD /D N:\CLI_Tools\Davy_Jones_OS\Re
 goto :eof
 ::# Auxiliary Commands Fragments Start With M
 :menuAuxiliaryFragmentsPassM
-if /I %input% EQU men set input=0&set status=nul&cls&goto startMain
+if /I %input% EQU men set input=0&set prevInput=nul&set status=nul&cls&goto startMain
 if /I %input% EQU musi set input=Music&if exist Music_R.lnk (start Music_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU mus set input=Music&if exist Music_R.lnk (start Music_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU m-driv cls&set input=M-drive&CD /D M:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
@@ -141420,11 +141424,11 @@ if /I %input% EQU insta-9PRL set input=Installer-9PRL&if exist Local_Setup_Captu
 if /I %input% EQU insta-9PRR set input=Installer-9PRR&if exist Remote_Setup_Capture_R.lnk (start Remote_Setup_Capture_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU insta- cls&set input=Installer&goto startInstaller
 if /I %input% EQU insta cls&set input=Installer&goto startInstaller
-if /I %input% EQU instrea set input=0&set status=instream&cls&goto startMainInstream
-if /I %input% EQU instre set input=0&set status=instream&cls&goto startMainInstream
-if /I %input% EQU instr set input=0&set status=instream&cls&goto startMainInstream
-if /I %input% EQU inst set input=0&set status=instream&cls&goto startMainInstream
-if /I %input% EQU ins set input=0&set status=instream&cls&goto startMainInstream
+if /I %input% EQU instrea set input=0&set prevInput=nul&set status=instream&cls&goto startMainInstream
+if /I %input% EQU instre set input=0&set prevInput=nul&set status=instream&cls&goto startMainInstream
+if /I %input% EQU instr set input=0&set prevInput=nul&set status=instream&cls&goto startMainInstream
+if /I %input% EQU inst set input=0&set prevInput=nul&set status=instream&cls&goto startMainInstream
+if /I %input% EQU ins set input=0&set prevInput=nul&set status=instream&cls&goto startMainInstream
 if /I %input% EQU i-driv cls&set input=I-drive&CD /D I:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 if /I %input% EQU i-dri cls&set input=I-drive&CD /D I:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 if /I %input% EQU i-dr cls&set input=I-drive&CD /D I:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
@@ -141443,8 +141447,8 @@ if /I %input% EQU h-dr cls&set input=H-drive&CD /D H:\CLI_Tools\Davy_Jones_OS\Re
 goto :eof
 ::# Auxiliary Commands Fragments Start With G
 :menuAuxiliaryFragmentsPassG
-if /I %input% EQU gamm set input=0&set status=gamma&cls&goto startMainAlphabetized3
-if /I %input% EQU gam set input=0&set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU gamm set input=0&set prevInput=nul&set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU gam set input=0&set prevInput=nul&set status=gamma&cls&goto startMainAlphabetized3
 if /I %input% EQU guid cls&set input=Guide&goto startGuide
 if /I %input% EQU gui cls&set input=Guide&goto startGuide
 if /I %input% EQU g-driv cls&set input=G-drive&CD /D G:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
@@ -141668,7 +141672,7 @@ if /I %input% EQU back-5CO2 set input=Background-5CO2&if exist Total_Commander_x
 if /I %input% EQU back- cls&set input=Background&goto startBackground
 if /I %input% EQU back cls&set input=Background&goto startBackground
 if /I %input% EQU bac cls&set input=Background&goto startBackground
-if /I %input% EQU bet set input=0&set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU bet set input=0&set prevInput=nul&set status=beta&cls&goto startMainAlphabetized2
 if /I %input% EQU blit cls&set input=Blitz&if %status% EQU alpha (goto startPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startPreExitAlphabetized3Prompt) else goto startPreExitPrompt
 if /I %input% EQU b-driv cls&set input=B-drive&CD /D B:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 if /I %input% EQU b-dri cls&set input=B-drive&CD /D B:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
@@ -141872,8 +141876,8 @@ if /I %input% EQU ale-97SIA set input=Alert-97SIA&if exist Speccy_I.exe (start S
 if /I %input% EQU ale-97SIB set input=Alert-97SIB&if exist Piriform_I.exe (start Piriform_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ale- cls&set input=Alert&goto startAlert
 if /I %input% EQU ale cls&set input=Alert&goto startAlert
-if /I %input% EQU alph set input=0&set status=alpha&cls&goto startMainAlphabetized1
-if /I %input% EQU alp set input=0&set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU alph set input=0&set prevInput=nul&set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU alp set input=0&set prevInput=nul&set status=alpha&cls&goto startMainAlphabetized1
 if /I %input% EQU appdat set input=AppData&if exist AppData_R.lnk (start AppData_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU appda set input=AppData&if exist AppData_R.lnk (start AppData_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU appd set input=AppData&if exist AppData_R.lnk (start AppData_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
@@ -171997,6 +172001,7 @@ goto :eof
 :: Main Menu Instream Functions
 :menuMainInstream
 if /I %input% EQU 0 cls&goto startMainInstream
+if /I %input% EQU nul cls&goto startMainInstream
 if /I "%input:~0,1%"=="O" (
     call :menuMainInstreamStartWithO&goto :eof
 ) else if /I "%input:~0,1%"=="1" (
@@ -176502,8 +176507,8 @@ if /I %input% EQU guide cls&set input=Guide&goto startGuideInstream
 if /I %input% EQU help cls&set input=Help&goto startHelpInstream
 if /I %input% EQU hide powershell -windowstyle maximized -windowstyle minimized -command "exit"&set input=%prevInput%&goto startPreExitPromptInstream
 if /I %input% EQU home set input=Home&if exist Home_R.lnk (start Home_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
-if /I %input% EQU instreamsample set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU manager set input=0&set status=nul&call :startUnstealthShortcutReplace
+if /I %input% EQU instreamsample set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU manager cls&set input=0&set prevInput=nul&set status=nul&goto startMain
 if /I %input% EQU music set input=Music&if exist Music_R.lnk (start Music_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU open set input=Open&if exist Davy_Jones_OS_R.lnk (start Davy_Jones_OS_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU package cls&set input=Package&goto startPackageChecker
@@ -176600,15 +176605,15 @@ if /I %input% EQU gui cls&set input=Guide&goto startGuideInstream
 if /I %input% EQU hel cls&set input=Help&goto startHelpInstream
 if /I %input% EQU hid powershell -windowstyle maximized -windowstyle minimized -command "exit"&set input=%prevInput%&goto startPreExitPromptInstream
 if /I %input% EQU hom set input=Home&if exist Home_R.lnk (start Home_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
-if /I %input% EQU instreamsampl set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU instreamsamp set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU instreamsam set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU instreamsa set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU instreams set input=0&set status=instreamsample&call :startInstreamSampleShortcutReplace
-if /I %input% EQU manage set input=0&set status=nul&call :startUnstealthShortcutReplace
-if /I %input% EQU manag set input=0&set status=nul&call :startUnstealthShortcutReplace
-if /I %input% EQU mana set input=0&set status=nul&call :startUnstealthShortcutReplace
-if /I %input% EQU man set input=0&set status=nul&call :startUnstealthShortcutReplace
+if /I %input% EQU instreamsampl set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instreamsamp set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instreamsam set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instreamsa set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU instreams set input=0&set prevInput=nul&set status=instreamsample&call :startInstreamSampleShortcutReplace
+if /I %input% EQU manage cls&set input=0&set prevInput=nul&set status=nul&goto startMain
+if /I %input% EQU manag cls&set input=0&set prevInput=nul&set status=nul&goto startMain
+if /I %input% EQU mana cls&set input=0&set prevInput=nul&set status=nul&goto startMain
+if /I %input% EQU man cls&set input=0&set prevInput=nul&set status=nul&goto startMain
 if /I %input% EQU musi set input=Music&if exist Music_R.lnk (start Music_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU mus set input=Music&if exist Music_R.lnk (start Music_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU ope set input=Open&if exist Davy_Jones_OS_R.lnk (start Davy_Jones_OS_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
