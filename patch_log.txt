@@ -1,3 +1,9 @@
+Patch 2.0.0.1
+
+* Rearranged the code blocks to optimize speed and added a "delay" command as well as a "delayed system" for managing in-between commands.
+* Added the "savedelay" command for the option to save the shortcut in a delayed state.
+* Removed the outdated "blitz" command to compensate.
+
 Patch 2.0.0.0
 
 * Added Surfshark Antivirus to the AlertAlt menu alongside Aura Antivirus.

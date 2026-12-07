@@ -6,10 +6,20 @@ CHCP 65001>nul
 SetLocal EnableDelayedExpansion
 Set input=0
 Set prevInput=nul
-:: Start of Batch Script
+:: Shortcut Redirect Manager
 :startShortcutRedirectManager
 if "%1"=="stealth" (
     set status=stealth&goto startMainStealth
+) else if "%1"=="*" (
+    set status=nul&set input=Delay&goto startMainDelayed
+) else if "%1"=="*-alpha" (
+    set status=nul&set input=Delay&goto startMainDelayedAlphabetized1
+) else if "%1"=="*-beta" (
+    set status=nul&set input=Delay&goto startMainDelayedAlphabetized2
+) else if "%1"=="*-gamma" (
+    set status=nul&set input=Delay&goto startMainDelayedAlphabetized3
+) else if "%1"=="*-instream" (
+    set status=instream&set input=Delay&goto startMainDelayedInstream
 ) else if "%1"=="instream" (
     set status=instream&goto startMainInstream
 ) else if "%1"=="instreamsample" (
@@ -25,6 +35,7 @@ if "%1"=="stealth" (
 ) else (
     set status=nul&goto startMain
 )
+:: Status Redirect Manager
 :startStatusRedirectManager
 if %status% EQU stealth (
     goto startMainStealth
@@ -43,10 +54,23 @@ if %status% EQU stealth (
 ) else (
     goto startMain
 )
-:: Main Menu
-:startMain
+:: Delayed Status Redirect Manager
+:startDelayedStatusRedirectManager
+if %status% EQU instream (
+    goto startMainDelayedInstream
+) else if %status% EQU alpha (
+    goto startMainDelayedAlphabetized1
+) else if %status% EQU beta (
+    goto startMainDelayedAlphabetized2
+) else if %status% EQU gamma (
+    goto startMainDelayedAlphabetized3
+) else (
+    goto startMainDelayed
+)
+:: Main Menu Delayed
+:startMainDelayed
 call :banner
-call :menuMainScreen
+call :menuMainDelayedScreen
 set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
 if /I %input% EQU 0 cls&goto startMain
 if /I %input% EQU nul cls&goto startMain
@@ -63,7 +87,7 @@ call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
 cls&goto startMain
-:menuMainScreen
+:menuMainDelayedScreen
 for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
 echo.
 echo        [38;2;255;255;255m╔═0) Refresh            (^^!) (00) ()    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇                 ((()     Additional Options: (═╗[0m
@@ -86,6 +110,170 @@ echo        [38;2;153;255;153m╠═════════8) InvokeLegacyArch
 echo        [38;2;179;255;179m║                                                                                                        ║[0m
 echo        [38;2;204;255;204m╚╦═════════9) InvokeOther           (011) (((() ((() ((() (((() (For more info, enter "Help".)^<══════════╝[0m
 echo        [38;2;230;255;230m ║[0m
+goto :eof
+:: Main Menu Delayed Alphabetized Part 1
+:startMainDelayedAlphabetized1
+call :banner
+call :menuMainDelayedAlphabetized1Screen
+set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU nul cls&goto startMainAlphabetized1
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
+call :menuMainAlphabetized1
+call :menuAuxiliaryCommands
+call :menuMainAlphabetized1Dialer
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startMainAlphabetized1
+:menuMainDelayedAlphabetized1Screen
+for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
+echo.
+echo        [38;2;255;255;255m╔═A) InvokeSectionA         ((() ()    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇                 ((()     Additional Options: (═╗[0m
+echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟                                               ║[0m
+echo        [38;2;204;255;204m╠══B) InvokeSectionB         ((() ()   ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀          ((()             InvokeAlert (══╣[0m
+echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹                                          ║[0m
+echo        [38;2;153;255;153m╠═══C) InvokeSectionC         ((() ()  ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟       ((()        InvokeBackground (═══╣[0m
+echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁                                        ║[0m
+echo        [38;2;102;255;102m╠════D) InvokeSectionD         ((() () ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇      ((()               InvokeCLI (════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠                                       ║[0m
+echo        [38;2;51;255;51m╠═════E) InvokeSectionE         ((() ()⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿    ((()         InvokeInstaller (═════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧                                       ║[0m
+echo        [38;2;0;255;0m╠══════F) InvokeSectionF         ((() (()⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿   ((()           InvokeNetwork (══════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇                                       ║[0m
+echo        [38;2;51;255;51m╠═══════G) InvokeSectionG         ((() ((()⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉   ((()             InvokeOmega (═══════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉                                              ║[0m
+echo        [38;2;102;255;102m╠════════H) InvokeSectionH         ((() ((() () -- ___ __ --- ((() ((()         InvokeWorkspace (════════╣[0m
+echo        [38;2;128;255;128m║                                                                                                        ║[0m
+echo        [38;2;153;255;153m╠═════════I) InvokeSectionI        (((() (((() (((() (((() (((() ((() Templates+Search Engines (═════════╣[0m
+echo        [38;2;179;255;179m║                                                                                                        ║[0m
+echo        [38;2;204;255;204m╚╦═════════+) Go to Page 2          (((() (((() ((() ((() (((() (For more info, enter "Help".)^<══════════╝[0m
+echo        [38;2;230;255;230m ║[0m
+goto :eof
+:: Main Menu Delayed Alphabetized Part 2
+:startMainDelayedAlphabetized2
+call :banner
+call :menuMainDelayedAlphabetized2Screen
+set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
+if /I %input% EQU 0 cls&goto startMainAlphabetized2
+if /I %input% EQU nul cls&goto startMainAlphabetized2
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
+call :menuMainAlphabetized2
+call :menuAuxiliaryCommands
+call :menuMainAlphabetized2Dialer
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized2
+call :menuSearchEngineAlphabetized2Fragments
+cls&goto startMainAlphabetized2
+:menuMainDelayedAlphabetized2Screen
+for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
+echo.
+echo        [38;2;255;255;255m╔═-) Go to Page 1           ((() ()    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇                 ((()     Additional Options: (═╗[0m
+echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟                                               ║[0m
+echo        [38;2;204;255;204m╠══J) InvokeSectionJ         ((() ()   ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀          ((()             InvokeAlert (══╣[0m
+echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹                                          ║[0m
+echo        [38;2;153;255;153m╠═══K) InvokeSectionK         ((() ()  ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟       ((()        InvokeBackground (═══╣[0m
+echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁                                        ║[0m
+echo        [38;2;102;255;102m╠════L) InvokeSectionL         ((() () ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇      ((()               InvokeCLI (════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠                                       ║[0m
+echo        [38;2;51;255;51m╠═════M) InvokeSectionM         ((() ()⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿    ((()         InvokeInstaller (═════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧                                       ║[0m
+echo        [38;2;0;255;0m╠══════N) InvokeSectionN         ((() (()⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿   ((()           InvokeNetwork (══════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇                                       ║[0m
+echo        [38;2;51;255;51m╠═══════O) InvokeSectionO         ((() ((()⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉   ((()             InvokeOmega (═══════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉                                              ║[0m
+echo        [38;2;102;255;102m╠════════P) InvokeSectionP         ((() ((() () -- ___ __ --- ((() ((()         InvokeWorkspace (════════╣[0m
+echo        [38;2;128;255;128m║                                                                                                        ║[0m
+echo        [38;2;153;255;153m╠═════════Q) InvokeSectionQ        (((() (((() (((() (((() (((() ((() Templates+Search Engines (═════════╣[0m
+echo        [38;2;179;255;179m║                                                                                                        ║[0m
+echo        [38;2;204;255;204m╚╦═════════+) Go to Page 3          (((() (((() ((() ((() (((() (For more info, enter "Help".)^<══════════╝[0m
+echo        [38;2;230;255;230m ║[0m
+goto :eof
+:: Main Menu Delayed Alphabetized Part 3
+:startMainDelayedAlphabetized3
+call :banner
+call :menuMainDelayedAlphabetized3Screen
+set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
+if /I %input% EQU 0 cls&goto startMainAlphabetized3
+if /I %input% EQU nul cls&goto startMainAlphabetized3
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
+call :menuMainAlphabetized3
+call :menuAuxiliaryCommands
+call :menuMainAlphabetized3Dialer
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized3
+call :menuSearchEngineAlphabetized3Fragments
+cls&goto startMainAlphabetized3
+:menuMainDelayedAlphabetized3Screen
+for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
+echo.
+echo        [38;2;255;255;255m╔═-) Go to Page 2           ((() ()    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇                 ((()     Additional Options: (═╗[0m
+echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟                                               ║[0m
+echo        [38;2;204;255;204m╠══R) InvokeSectionR         ((() ()   ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀          ((()             InvokeAlert (══╣[0m
+echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹                                          ║[0m
+echo        [38;2;153;255;153m╠═══S) InvokeSectionS         ((() ()  ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟       ((()        InvokeBackground (═══╣[0m
+echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁                                        ║[0m
+echo        [38;2;102;255;102m╠════T) InvokeSectionT         ((() () ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇      ((()               InvokeCLI (════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠                                       ║[0m
+echo        [38;2;51;255;51m╠═════U) InvokeSectionU         ((() ()⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿    ((()         InvokeInstaller (═════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧                                       ║[0m
+echo        [38;2;0;255;0m╠══════V) InvokeSectionV         ((() (()⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿   ((()           InvokeNetwork (══════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇                                       ║[0m
+echo        [38;2;51;255;51m╠═══════W) InvokeSectionW         ((() ((()⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉   ((()             InvokeOmega (═══════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉                                              ║[0m
+echo        [38;2;102;255;102m╠════════X) InvokeSectionX         ((() ((() () -- ___ __ --- ((() ((()         InvokeWorkspace (════════╣[0m
+echo        [38;2;128;255;128m║                                                                                                        ║[0m
+echo        [38;2;153;255;153m╠═════════Y) InvokeSectionY        (((() (((() (((() (((() (((() ((() Templates+Search Engines (═════════╣[0m
+echo        [38;2;179;255;179m║                                                                                                        ║[0m
+echo        [38;2;204;255;204m╚╦═════════Z) InvokeSectionZ        (((() (((() ((() ((() (((() (For more info, enter "Help".)^<══════════╝[0m
+echo        [38;2;230;255;230m ║[0m
+goto :eof
+:: Main Menu Delayed Instream
+:startMainDelayedInstream
+call :banner
+call :menuMainDelayedInstreamScreen
+set /P input=.%BS%       [38;2;255;255;255m╚════════════^>[0m
+call :menuAuxiliaryCommandsInstream
+call :menuMainInstream
+cls&goto startMainInstream
+:menuMainDelayedInstreamScreen
+for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
+echo.
+echo        [38;2;255;255;255m╔══) STORED URL [any stored # ("O"-FFF)]⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇[0m
+echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟[0m
+echo        [38;2;204;255;204m║                                      ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀[0m
+echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹[0m
+echo        [38;2;153;255;153m║                                      ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
+echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁[0m
+echo        [38;2;102;255;102m║                                      ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠[0m
+echo        [38;2;51;255;51m║                                      ⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧[0m
+echo        [38;2;0;255;0m║                                      ⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇[0m
+echo        [38;2;51;255;51m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉[0m
+echo        [38;2;102;255;102m║ Current Used Directory: "C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold"[0m
+echo        [38;2;128;255;128m║ Requires an internet connection to use Instream Downloader.[0m
+echo        [38;2;153;255;153m║ Davy Jones OS Instream Downloader assumes that you have read the terms ^& conditions of the sites you visit.[0m
+echo        [38;2;179;255;179m║ Some programs are not available to download due to various local ^& regional restrictions.[0m
+echo        [38;2;204;255;204m║ Please plan accordingly. Instream Downloader Awaiting Commands...[0m
+echo        [38;2;230;255;230m║[0m
 goto :eof
 :: Alert Section
 :startAlert
@@ -118289,50 +118477,6 @@ set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 goto :eof
-:: Main Menu Alphabetized Part 1
-:startMainAlphabetized1
-call :banner
-call :menuMainAlphabetized1Screen
-set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
-if /I %input% EQU 0 cls&goto startMainAlphabetized1
-if /I %input% EQU nul cls&goto startMainAlphabetized1
-if /I %input% EQU - set status=nul&cls&goto startMain
-if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
-if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
-if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
-if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
-if /I %input% EQU +++ set status=nul&cls&goto startMain
-call :menuMainAlphabetized1
-call :menuAuxiliaryCommands
-call :menuMainAlphabetized1Dialer
-call :menuAuxiliaryFragments
-call :menuSearchEngineAlphabetized1
-call :menuSearchEngineAlphabetized1Fragments
-cls&goto startMainAlphabetized1
-:menuMainAlphabetized1Screen
-for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
-echo.
-echo        [38;2;255;255;255m╔═A) InvokeSectionA         ((() ()    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇                 ((()     Additional Options: (═╗[0m
-echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟                                               ║[0m
-echo        [38;2;204;255;204m╠══B) InvokeSectionB         ((() ()   ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀          ((()             InvokeAlert (══╣[0m
-echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹                                          ║[0m
-echo        [38;2;153;255;153m╠═══C) InvokeSectionC         ((() ()  ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟       ((()        InvokeBackground (═══╣[0m
-echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁                                        ║[0m
-echo        [38;2;102;255;102m╠════D) InvokeSectionD         ((() () ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇      ((()               InvokeCLI (════╣[0m
-echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠                                       ║[0m
-echo        [38;2;51;255;51m╠═════E) InvokeSectionE         ((() ()⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿    ((()         InvokeInstaller (═════╣[0m
-echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧                                       ║[0m
-echo        [38;2;0;255;0m╠══════F) InvokeSectionF         ((() (()⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿   ((()           InvokeNetwork (══════╣[0m
-echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇                                       ║[0m
-echo        [38;2;51;255;51m╠═══════G) InvokeSectionG         ((() ((()⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉   ((()             InvokeOmega (═══════╣[0m
-echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉                                              ║[0m
-echo        [38;2;102;255;102m╠════════H) InvokeSectionH         ((() ((() () -- ___ __ --- ((() ((()         InvokeWorkspace (════════╣[0m
-echo        [38;2;128;255;128m║                                                                                                        ║[0m
-echo        [38;2;153;255;153m╠═════════I) InvokeSectionI        (((() (((() (((() (((() (((() ((() Templates+Search Engines (═════════╣[0m
-echo        [38;2;179;255;179m║                                                                                                        ║[0m
-echo        [38;2;204;255;204m╚╦═════════+) Go to Page 2          (((() (((() ((() ((() (((() (For more info, enter "Help".)^<══════════╝[0m
-echo        [38;2;230;255;230m ║[0m
-goto :eof
 :: Section A; Part 1
 :startSectionA
 call :banner
@@ -130815,50 +130959,6 @@ if /I %input% EQU X set input=I9OX&if exist Wise_Video_Converter_O.lnk (start Wi
 if /I %input% EQU Y set input=I9OY&if exist Wise_Video_Player_O.lnk (start Wise_Video_Player_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Z set input=I9OZ&if exist Wise_WiFi_Password_Viewer_O.lnk (start Wise_WiFi_Password_Viewer_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
-:: Main Menu Alphabetized Part 2
-:startMainAlphabetized2
-call :banner
-call :menuMainAlphabetized2Screen
-set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
-if /I %input% EQU 0 cls&goto startMainAlphabetized2
-if /I %input% EQU nul cls&goto startMainAlphabetized2
-if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
-if /I %input% EQU -- set status=nul&cls&goto startMain
-if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
-if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
-if /I %input% EQU ++ set status=nul&cls&goto startMain
-if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
-call :menuMainAlphabetized2
-call :menuAuxiliaryCommands
-call :menuMainAlphabetized2Dialer
-call :menuAuxiliaryFragments
-call :menuSearchEngineAlphabetized2
-call :menuSearchEngineAlphabetized2Fragments
-cls&goto startMainAlphabetized2
-:menuMainAlphabetized2Screen
-for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
-echo.
-echo        [38;2;255;255;255m╔═-) Go to Page 1           ((() ()    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇                 ((()     Additional Options: (═╗[0m
-echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟                                               ║[0m
-echo        [38;2;204;255;204m╠══J) InvokeSectionJ         ((() ()   ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀          ((()             InvokeAlert (══╣[0m
-echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹                                          ║[0m
-echo        [38;2;153;255;153m╠═══K) InvokeSectionK         ((() ()  ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟       ((()        InvokeBackground (═══╣[0m
-echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁                                        ║[0m
-echo        [38;2;102;255;102m╠════L) InvokeSectionL         ((() () ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇      ((()               InvokeCLI (════╣[0m
-echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠                                       ║[0m
-echo        [38;2;51;255;51m╠═════M) InvokeSectionM         ((() ()⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿    ((()         InvokeInstaller (═════╣[0m
-echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧                                       ║[0m
-echo        [38;2;0;255;0m╠══════N) InvokeSectionN         ((() (()⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿   ((()           InvokeNetwork (══════╣[0m
-echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇                                       ║[0m
-echo        [38;2;51;255;51m╠═══════O) InvokeSectionO         ((() ((()⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉   ((()             InvokeOmega (═══════╣[0m
-echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉                                              ║[0m
-echo        [38;2;102;255;102m╠════════P) InvokeSectionP         ((() ((() () -- ___ __ --- ((() ((()         InvokeWorkspace (════════╣[0m
-echo        [38;2;128;255;128m║                                                                                                        ║[0m
-echo        [38;2;153;255;153m╠═════════Q) InvokeSectionQ        (((() (((() (((() (((() (((() ((() Templates+Search Engines (═════════╣[0m
-echo        [38;2;179;255;179m║                                                                                                        ║[0m
-echo        [38;2;204;255;204m╚╦═════════+) Go to Page 3          (((() (((() ((() ((() (((() (For more info, enter "Help".)^<══════════╝[0m
-echo        [38;2;230;255;230m ║[0m
-goto :eof
 :: Section J; Part 2
 :startSectionJ
 call :banner
@@ -131282,50 +131382,6 @@ if /I %input% EQU 6 cls&set input=Q6&goto startEmptySlotAlphabetized2Prompt
 if /I %input% EQU 7 cls&set input=Q7&goto startEmptySlotAlphabetized2Prompt
 if /I %input% EQU 8 cls&set input=Q8&goto startEmptySlotAlphabetized2Prompt
 if /I %input% EQU 9 cls&set input=Q9&goto startEmptySlotAlphabetized2Prompt
-goto :eof
-:: Main Menu Alphabetized Part 3
-:startMainAlphabetized3
-call :banner
-call :menuMainAlphabetized3Screen
-set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
-if /I %input% EQU 0 cls&goto startMainAlphabetized3
-if /I %input% EQU nul cls&goto startMainAlphabetized3
-if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
-if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
-if /I %input% EQU --- set status=nul&cls&goto startMain
-if /I %input% EQU + set status=nul&cls&goto startMain
-if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
-if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
-call :menuMainAlphabetized3
-call :menuAuxiliaryCommands
-call :menuMainAlphabetized3Dialer
-call :menuAuxiliaryFragments
-call :menuSearchEngineAlphabetized3
-call :menuSearchEngineAlphabetized3Fragments
-cls&goto startMainAlphabetized3
-:menuMainAlphabetized3Screen
-for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
-echo.
-echo        [38;2;255;255;255m╔═-) Go to Page 2           ((() ()    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇                 ((()     Additional Options: (═╗[0m
-echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟                                               ║[0m
-echo        [38;2;204;255;204m╠══R) InvokeSectionR         ((() ()   ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀          ((()             InvokeAlert (══╣[0m
-echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹                                          ║[0m
-echo        [38;2;153;255;153m╠═══S) InvokeSectionS         ((() ()  ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟       ((()        InvokeBackground (═══╣[0m
-echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁                                        ║[0m
-echo        [38;2;102;255;102m╠════T) InvokeSectionT         ((() () ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇      ((()               InvokeCLI (════╣[0m
-echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠                                       ║[0m
-echo        [38;2;51;255;51m╠═════U) InvokeSectionU         ((() ()⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿    ((()         InvokeInstaller (═════╣[0m
-echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧                                       ║[0m
-echo        [38;2;0;255;0m╠══════V) InvokeSectionV         ((() (()⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿   ((()           InvokeNetwork (══════╣[0m
-echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇                                       ║[0m
-echo        [38;2;51;255;51m╠═══════W) InvokeSectionW         ((() ((()⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉   ((()             InvokeOmega (═══════╣[0m
-echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉                                              ║[0m
-echo        [38;2;102;255;102m╠════════X) InvokeSectionX         ((() ((() () -- ___ __ --- ((() ((()         InvokeWorkspace (════════╣[0m
-echo        [38;2;128;255;128m║                                                                                                        ║[0m
-echo        [38;2;153;255;153m╠═════════Y) InvokeSectionY        (((() (((() (((() (((() (((() ((() Templates+Search Engines (═════════╣[0m
-echo        [38;2;179;255;179m║                                                                                                        ║[0m
-echo        [38;2;204;255;204m╚╦═════════Z) InvokeSectionZ        (((() (((() ((() ((() (((() (For more info, enter "Help".)^<══════════╝[0m
-echo        [38;2;230;255;230m ║[0m
 goto :eof
 :: Section R; Part 3
 :startSectionR
@@ -131953,6 +132009,7 @@ call :banner
 call :menuDisplayScreen
 set /P input=%BS%
 if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU nul cls&goto startStatusRedirectManager
 call :menuDisplay
 cls&goto startDisplay
 :startDriveDirectoryConfig
@@ -132015,38 +132072,6 @@ cls&goto startStatusRedirectManager
 call :Wordsort
 pause
 cls&goto startStatusRedirectManager
-:: Main Menu Instream
-:startMainInstream
-call :banner
-call :menuMainInstreamScreen
-set /P input=.%BS%       [38;2;255;255;255m╚════════════^>[0m
-call :menuAuxiliaryCommandsInstream
-call :menuMainInstream
-cls&goto startMainInstream
-:menuMainInstreamScreen
-for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
-echo.
-echo        [38;2;255;255;255m╔══) STORED URL [any stored # ("O"-FFF)]⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇[0m
-echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟[0m
-echo        [38;2;204;255;204m║                                      ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀[0m
-echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹[0m
-echo        [38;2;153;255;153m║                                      ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
-echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁[0m
-echo        [38;2;102;255;102m║                                      ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇[0m
-echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠[0m
-echo        [38;2;51;255;51m║                                      ⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿[0m
-echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧[0m
-echo        [38;2;0;255;0m║                                      ⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿[0m
-echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇[0m
-echo        [38;2;51;255;51m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉[0m
-echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉[0m
-echo        [38;2;102;255;102m║ Current Used Directory: "C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold"[0m
-echo        [38;2;128;255;128m║ Requires an internet connection to use Instream Downloader.[0m
-echo        [38;2;153;255;153m║ Davy Jones OS Instream Downloader assumes that you have read the terms ^& conditions of the sites you visit.[0m
-echo        [38;2;179;255;179m║ Some programs are not available to download due to various local ^& regional restrictions.[0m
-echo        [38;2;204;255;204m║ Please plan accordingly. Instream Downloader Awaiting Commands...[0m
-echo        [38;2;230;255;230m║[0m
-goto :eof
 :: From Auxiliary Commands Instream
 :startAboutInstream
 call :banner
@@ -134486,6 +134511,214 @@ echo.
 echo Current Input: [%input%]
 echo.
 set prevInput=%input%
+goto :eof
+:: Main Menu
+:startMain
+call :banner
+call :menuMainScreen
+set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
+if /I %input% EQU 0 cls&goto startMain
+if /I %input% EQU nul cls&goto startMain
+if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU + set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU ++ set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU +++ set status=gamma&cls&goto startMainAlphabetized3
+call :menuMain
+call :menuAuxiliaryCommands
+call :menuMainDialer
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startMain
+:menuMainScreen
+for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
+echo.
+echo        [38;2;255;255;255m╔═0) Refresh            (^^!) (00) ()    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇                 ((()     Additional Options: (═╗[0m
+echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟                                               ║[0m
+echo        [38;2;204;255;204m╠══1) InvokeInternetTools    (01) ()   ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀          ((()             InvokeAlert (══╣[0m
+echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹                                          ║[0m
+echo        [38;2;153;255;153m╠═══2) InvokeMicrosoft        (02) ()  ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟       ((()        InvokeBackground (═══╣[0m
+echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁                                        ║[0m
+echo        [38;2;102;255;102m╠════3) InvokeCoding           (03) () ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇      ((()               InvokeCLI (════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠                                       ║[0m
+echo        [38;2;51;255;51m╠═════4) InvokeSandbox          (04) ()⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿    ((()         InvokeInstaller (═════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧                                       ║[0m
+echo        [38;2;0;255;0m╠══════5) InvokeStudio           (05) (()⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿   ((()           InvokeNetwork (══════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇                                       ║[0m
+echo        [38;2;51;255;51m╠═══════6) InvokeGames            (06) ((()⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉   ((()             InvokeOmega (═══════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉                                              ║[0m
+echo        [38;2;102;255;102m╠════════7) InvokeStandardArchiver (07) ((() () -- ___ __ --- ((() ((()         InvokeWorkspace (════════╣[0m
+echo        [38;2;128;255;128m║                                                                                                        ║[0m
+echo        [38;2;153;255;153m╠═════════8) InvokeLegacyArchiver  (010) (((() (((() (((() (((() ((() Templates+Search Engines (═════════╣[0m
+echo        [38;2;179;255;179m║                                                                                                        ║[0m
+echo        [38;2;204;255;204m╚╦═════════9) InvokeOther           (011) (((() ((() ((() (((() (For more info, enter "Help".)^<══════════╝[0m
+echo        [38;2;230;255;230m ║[0m
+goto :eof
+:: Main Menu Alphabetized Part 1
+:startMainAlphabetized1
+call :banner
+call :menuMainAlphabetized1Screen
+set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU nul cls&goto startMainAlphabetized1
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
+call :menuMainAlphabetized1
+call :menuAuxiliaryCommands
+call :menuMainAlphabetized1Dialer
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startMainAlphabetized1
+:menuMainAlphabetized1Screen
+for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
+echo.
+echo        [38;2;255;255;255m╔═A) InvokeSectionA         ((() ()    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇                 ((()     Additional Options: (═╗[0m
+echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟                                               ║[0m
+echo        [38;2;204;255;204m╠══B) InvokeSectionB         ((() ()   ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀          ((()             InvokeAlert (══╣[0m
+echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹                                          ║[0m
+echo        [38;2;153;255;153m╠═══C) InvokeSectionC         ((() ()  ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟       ((()        InvokeBackground (═══╣[0m
+echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁                                        ║[0m
+echo        [38;2;102;255;102m╠════D) InvokeSectionD         ((() () ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇      ((()               InvokeCLI (════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠                                       ║[0m
+echo        [38;2;51;255;51m╠═════E) InvokeSectionE         ((() ()⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿    ((()         InvokeInstaller (═════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧                                       ║[0m
+echo        [38;2;0;255;0m╠══════F) InvokeSectionF         ((() (()⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿   ((()           InvokeNetwork (══════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇                                       ║[0m
+echo        [38;2;51;255;51m╠═══════G) InvokeSectionG         ((() ((()⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉   ((()             InvokeOmega (═══════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉                                              ║[0m
+echo        [38;2;102;255;102m╠════════H) InvokeSectionH         ((() ((() () -- ___ __ --- ((() ((()         InvokeWorkspace (════════╣[0m
+echo        [38;2;128;255;128m║                                                                                                        ║[0m
+echo        [38;2;153;255;153m╠═════════I) InvokeSectionI        (((() (((() (((() (((() (((() ((() Templates+Search Engines (═════════╣[0m
+echo        [38;2;179;255;179m║                                                                                                        ║[0m
+echo        [38;2;204;255;204m╚╦═════════+) Go to Page 2          (((() (((() ((() ((() (((() (For more info, enter "Help".)^<══════════╝[0m
+echo        [38;2;230;255;230m ║[0m
+goto :eof
+:: Main Menu Alphabetized Part 2
+:startMainAlphabetized2
+call :banner
+call :menuMainAlphabetized2Screen
+set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
+if /I %input% EQU 0 cls&goto startMainAlphabetized2
+if /I %input% EQU nul cls&goto startMainAlphabetized2
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
+call :menuMainAlphabetized2
+call :menuAuxiliaryCommands
+call :menuMainAlphabetized2Dialer
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized2
+call :menuSearchEngineAlphabetized2Fragments
+cls&goto startMainAlphabetized2
+:menuMainAlphabetized2Screen
+for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
+echo.
+echo        [38;2;255;255;255m╔═-) Go to Page 1           ((() ()    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇                 ((()     Additional Options: (═╗[0m
+echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟                                               ║[0m
+echo        [38;2;204;255;204m╠══J) InvokeSectionJ         ((() ()   ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀          ((()             InvokeAlert (══╣[0m
+echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹                                          ║[0m
+echo        [38;2;153;255;153m╠═══K) InvokeSectionK         ((() ()  ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟       ((()        InvokeBackground (═══╣[0m
+echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁                                        ║[0m
+echo        [38;2;102;255;102m╠════L) InvokeSectionL         ((() () ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇      ((()               InvokeCLI (════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠                                       ║[0m
+echo        [38;2;51;255;51m╠═════M) InvokeSectionM         ((() ()⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿    ((()         InvokeInstaller (═════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧                                       ║[0m
+echo        [38;2;0;255;0m╠══════N) InvokeSectionN         ((() (()⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿   ((()           InvokeNetwork (══════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇                                       ║[0m
+echo        [38;2;51;255;51m╠═══════O) InvokeSectionO         ((() ((()⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉   ((()             InvokeOmega (═══════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉                                              ║[0m
+echo        [38;2;102;255;102m╠════════P) InvokeSectionP         ((() ((() () -- ___ __ --- ((() ((()         InvokeWorkspace (════════╣[0m
+echo        [38;2;128;255;128m║                                                                                                        ║[0m
+echo        [38;2;153;255;153m╠═════════Q) InvokeSectionQ        (((() (((() (((() (((() (((() ((() Templates+Search Engines (═════════╣[0m
+echo        [38;2;179;255;179m║                                                                                                        ║[0m
+echo        [38;2;204;255;204m╚╦═════════+) Go to Page 3          (((() (((() ((() ((() (((() (For more info, enter "Help".)^<══════════╝[0m
+echo        [38;2;230;255;230m ║[0m
+goto :eof
+:: Main Menu Alphabetized Part 3
+:startMainAlphabetized3
+call :banner
+call :menuMainAlphabetized3Screen
+set /P input=.%BS%       [38;2;255;255;255m ╚═══════════^>[0m
+if /I %input% EQU 0 cls&goto startMainAlphabetized3
+if /I %input% EQU nul cls&goto startMainAlphabetized3
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
+call :menuMainAlphabetized3
+call :menuAuxiliaryCommands
+call :menuMainAlphabetized3Dialer
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized3
+call :menuSearchEngineAlphabetized3Fragments
+cls&goto startMainAlphabetized3
+:menuMainAlphabetized3Screen
+for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
+echo.
+echo        [38;2;255;255;255m╔═-) Go to Page 2           ((() ()    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇                 ((()     Additional Options: (═╗[0m
+echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟                                               ║[0m
+echo        [38;2;204;255;204m╠══R) InvokeSectionR         ((() ()   ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀          ((()             InvokeAlert (══╣[0m
+echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹                                          ║[0m
+echo        [38;2;153;255;153m╠═══S) InvokeSectionS         ((() ()  ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟       ((()        InvokeBackground (═══╣[0m
+echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁                                        ║[0m
+echo        [38;2;102;255;102m╠════T) InvokeSectionT         ((() () ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇      ((()               InvokeCLI (════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠                                       ║[0m
+echo        [38;2;51;255;51m╠═════U) InvokeSectionU         ((() ()⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿    ((()         InvokeInstaller (═════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧                                       ║[0m
+echo        [38;2;0;255;0m╠══════V) InvokeSectionV         ((() (()⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿   ((()           InvokeNetwork (══════╣[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇                                       ║[0m
+echo        [38;2;51;255;51m╠═══════W) InvokeSectionW         ((() ((()⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉   ((()             InvokeOmega (═══════╣[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉                                              ║[0m
+echo        [38;2;102;255;102m╠════════X) InvokeSectionX         ((() ((() () -- ___ __ --- ((() ((()         InvokeWorkspace (════════╣[0m
+echo        [38;2;128;255;128m║                                                                                                        ║[0m
+echo        [38;2;153;255;153m╠═════════Y) InvokeSectionY        (((() (((() (((() (((() (((() ((() Templates+Search Engines (═════════╣[0m
+echo        [38;2;179;255;179m║                                                                                                        ║[0m
+echo        [38;2;204;255;204m╚╦═════════Z) InvokeSectionZ        (((() (((() ((() ((() (((() (For more info, enter "Help".)^<══════════╝[0m
+echo        [38;2;230;255;230m ║[0m
+goto :eof
+:: Main Menu Instream
+:startMainInstream
+call :banner
+call :menuMainInstreamScreen
+set /P input=.%BS%       [38;2;255;255;255m╚════════════^>[0m
+call :menuAuxiliaryCommandsInstream
+call :menuMainInstream
+cls&goto startMainInstream
+:menuMainInstreamScreen
+for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
+echo.
+echo        [38;2;255;255;255m╔══) STORED URL [any stored # ("O"-FFF)]⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇[0m
+echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟[0m
+echo        [38;2;204;255;204m║                                      ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀[0m
+echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹[0m
+echo        [38;2;153;255;153m║                                      ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
+echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁[0m
+echo        [38;2;102;255;102m║                                      ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠[0m
+echo        [38;2;51;255;51m║                                      ⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧[0m
+echo        [38;2;0;255;0m║                                      ⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿[0m
+echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇[0m
+echo        [38;2;51;255;51m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉[0m
+echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉[0m
+echo        [38;2;102;255;102m║ Current Used Directory: "C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold"[0m
+echo        [38;2;128;255;128m║ Requires an internet connection to use Instream Downloader.[0m
+echo        [38;2;153;255;153m║ Davy Jones OS Instream Downloader assumes that you have read the terms ^& conditions of the sites you visit.[0m
+echo        [38;2;179;255;179m║ Some programs are not available to download due to various local ^& regional restrictions.[0m
+echo        [38;2;204;255;204m║ Please plan accordingly. Instream Downloader Awaiting Commands...[0m
+echo        [38;2;230;255;230m║[0m
 goto :eof
 :: Main Menu Selections
 :menuMain
@@ -138675,7 +138908,7 @@ if /I "%input:~0,1%"=="*" (
 goto :eof
 ::# Auxiliary Commands Start With Asterisk
 :menuAuxiliaryPassAsterisk
-if /I "%input:~0,1%"=="*" cls&set input=Blitz&if %status% EQU alpha (goto startPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startPreExitAlphabetized3Prompt) else goto startPreExitPrompt
+if /I "%input:~0,1%"=="*" cls&set input=Delay&goto :startDelayedStatusRedirectManager
 goto :eof
 ::# Auxiliary Commands Start With Commercial "At"
 :menuAuxiliaryPassCommercialAt
@@ -139090,7 +139323,6 @@ if /I %input% EQU background-5CR2 set input=Background-5CR2&if exist Total_Comma
 if /I %input% EQU background-5CO1 set input=Background-5CO1&if exist Total_Commander_x32_O.lnk (start Total_Commander_x32_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU background-5CO2 set input=Background-5CO2&if exist Total_Commander_x64_O.lnk (start Total_Commander_x64_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU beta set input=0&set prevInput=nul&set status=beta&cls&goto startMainAlphabetized2
-if /I %input% EQU blitz cls&set input=Blitz&if %status% EQU alpha (goto startPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startPreExitAlphabetized3Prompt) else goto startPreExitPrompt
 if /I %input% EQU b-drive cls&set input=B-drive&CD /D B:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 goto :eof
 ::# Auxiliary Commands Start With C
@@ -139360,6 +139592,7 @@ if /I %input% EQU c-drive cls&set input=C-drive&CD /D C:\CLI_Tools\Davy_Jones_OS
 goto :eof
 ::# Auxiliary Commands Start With D
 :menuAuxiliaryPassD
+if /I %input% EQU delay cls&set input=Delay&goto :startDelayedStatusRedirectManager
 if /I %input% EQU desktop set input=Desktop&if exist Desktop_R.lnk (start Desktop_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU display cls&set input=0&goto startDisplay
 if /I %input% EQU documents set input=Documents&if exist Documents_R.lnk (start Documents_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
@@ -140025,7 +140258,8 @@ goto :eof
 ::# Auxiliary Commands Start With S
 :menuAuxiliaryPassS
 if /I %input% EQU sample set input=0&set prevInput=nul&set status=sample&call :startSampleShortcutReplace
-if /I %input% EQU save cls&echo Saving...&goto :SaveState
+if /I %input% EQU save cls&set input=0&set prevInput=nul&echo Saving...&goto :SaveState
+if /I %input% EQU savedelay cls&set input=Delay&set prevInput=Delay&echo Saving...&goto :SaveStateDelay
 if /I %input% EQU shortcut cls&set input=Shortcut&goto startShortcutChecker
 if /I %input% EQU sigma cls&set input=Sigma&goto startSigma
 if /I %input% EQU size cls&echo Processing.&set input=Size&goto startSize
@@ -140708,7 +140942,11 @@ goto :eof
 :menuAuxiliaryFragmentsPassS
 if /I %input% EQU sampl set status=sample&call :startSampleShortcutReplace
 if /I %input% EQU samp set status=sample&call :startSampleShortcutReplace
-if /I %input% EQU sav cls&echo Saving...&goto :SaveState
+if /I %input% EQU savedela cls&set input=Delay&set prevInput=Delay&echo Saving...&goto :SaveStateDelay
+if /I %input% EQU savedel cls&set input=Delay&set prevInput=Delay&echo Saving...&goto :SaveStateDelay
+if /I %input% EQU savede cls&set input=Delay&set prevInput=Delay&echo Saving...&goto :SaveStateDelay
+if /I %input% EQU saved cls&set input=Delay&set prevInput=Delay&echo Saving...&goto :SaveStateDelay
+if /I %input% EQU sav cls&set input=0&set prevInput=nul&echo Saving...&goto :SaveState
 if /I %input% EQU shortcu cls&set input=Shortcut&goto startShortcutChecker
 if /I %input% EQU shortc cls&set input=Shortcut&goto startShortcutChecker
 if /I %input% EQU short cls&set input=Shortcut&goto startShortcutChecker
@@ -141470,6 +141708,8 @@ if /I %input% EQU e-dr cls&set input=E-drive&CD /D E:\CLI_Tools\Davy_Jones_OS\Re
 goto :eof
 ::# Auxiliary Commands Fragments Start With D
 :menuAuxiliaryFragmentsPassD
+if /I %input% EQU dela cls&set input=Delay&goto :startDelayedStatusRedirectManager
+if /I %input% EQU del cls&set input=Delay&goto :startDelayedStatusRedirectManager
 if /I %input% EQU deskto set input=Desktop&if exist Desktop_R.lnk (start Desktop_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU deskt set input=Desktop&if exist Desktop_R.lnk (start Desktop_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
 if /I %input% EQU desk set input=Desktop&if exist Desktop_R.lnk (start Desktop_R.lnk&if %status% EQU alpha (goto startFolderPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderPreExitAlphabetized3Prompt) else goto startFolderPreExitPrompt) else if %status% EQU alpha (goto startFolderFailedExitAlphabetized1Prompt) else if %status% EQU beta (goto startFolderFailedExitAlphabetized2Prompt) else if %status% EQU gamma (goto startFolderFailedExitAlphabetized3Prompt) else goto startFolderFailedExitPrompt
@@ -141673,7 +141913,6 @@ if /I %input% EQU back- cls&set input=Background&goto startBackground
 if /I %input% EQU back cls&set input=Background&goto startBackground
 if /I %input% EQU bac cls&set input=Background&goto startBackground
 if /I %input% EQU bet set input=0&set prevInput=nul&set status=beta&cls&goto startMainAlphabetized2
-if /I %input% EQU blit cls&set input=Blitz&if %status% EQU alpha (goto startPreExitAlphabetized1Prompt) else if %status% EQU beta (goto startPreExitAlphabetized2Prompt) else if %status% EQU gamma (goto startPreExitAlphabetized3Prompt) else goto startPreExitPrompt
 if /I %input% EQU b-driv cls&set input=B-drive&CD /D B:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 if /I %input% EQU b-dri cls&set input=B-drive&CD /D B:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
 if /I %input% EQU b-dr cls&set input=B-drive&CD /D B:\CLI_Tools\Davy_Jones_OS\Remote_Manifold&&goto startDriveDirectoryConfig||goto startDriveDirectoryConfigFailed
@@ -176454,7 +176693,7 @@ if /I %input% EQU FFF cls&curl "TEST.zip" -o TEST.filename&&goto startPreExitPro
 goto :eof
 :: Auxiliary Commands Instream
 :menuAuxiliaryCommandsInstream
-if /I "%input:~0,1%"=="*" cls&set input=Blitz&goto startPreExitPromptInstream
+if /I "%input:~0,1%"=="*" cls&set input=Delay&goto :startDelayedStatusRedirectManager
 if /I "%input:~0,1%"=="@" cls&set input=About&goto startAboutInstream
 if /I %input% EQU # cls&set input=Copy&goto startCopyInstream
 if /I %input% EQU #0 cls&set input=Copy0&goto startCopy0Instream
@@ -176473,7 +176712,6 @@ if /I "%input:~0,1%"=="/" set input=Open&if exist Davy_Jones_OS_R.lnk (start Dav
 if /I "%input:~0,1%"=="\" set input=Root&if exist Root_Directory_R.lnk (start Root_Directory_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU about cls&set input=About&goto startAboutInstream
 if /I %input% EQU appdata set input=AppData&if exist AppData_R.lnk (start AppData_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
-if /I %input% EQU blitz cls&set input=Blitz&goto startPreExitPromptInstream
 if /I %input% EQU CLI-tools set input=CLI-Tools&if exist CLI_Tools_R.lnk (start CLI_Tools_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU comparisons cls&set input=Comparisons&goto startComparisonsInstream
 if /I %input% EQU copy cls&set input=Copy&goto startCopyInstream
@@ -176498,6 +176736,7 @@ if /I %input% EQU copytab6 set input=nul&call :startCopyTab6Instream
 if /I %input% EQU copytab7 set input=nul&call :startCopyTab7Instream
 if /I %input% EQU copytab8 set input=nul&call :startCopyTab8Instream
 if /I %input% EQU copytab9 set input=nul&call :startCopyTab9Instream
+if /I %input% EQU delay cls&set input=Delay&goto :startDelayedStatusRedirectManager
 if /I %input% EQU desktop set input=Desktop&if exist Desktop_R.lnk (start Desktop_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU display cls&set input=0&goto startDisplayInstream
 if /I %input% EQU documents set input=Documents&if exist Documents_R.lnk (start Documents_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
@@ -176524,7 +176763,8 @@ if /I %input% EQU programdata set input=ProgramData&if exist ProgramData_R.lnk (
 if /I %input% EQU recycle-bin set input=Recycle-Bin&if exist Recycle_Bin_R.lnk (start Recycle_Bin_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU registry-editor set input=Registry-Editor&if exist Registry_Editor_R.lnk (start Registry_Editor_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU root set input=Root&if exist Root_Directory_R.lnk (start Root_Directory_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
-if /I %input% EQU save cls&echo Saving...&goto :SaveState
+if /I %input% EQU save cls&set input=0&set prevInput=nul&echo Saving...&goto :SaveState
+if /I %input% EQU savedelay cls&set input=Delay&set prevInput=Delay&echo Saving...&goto :SaveStateDelay
 if /I %input% EQU sigma cls&set input=Sigma&goto startSigmaInstream
 if /I %input% EQU size cls&echo Processing.&set input=Size&goto startSizeInstream
 if /I %input% EQU system32 set input=System32&if exist System32_R.lnk (start System32_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
@@ -176566,7 +176806,6 @@ if /I %input% EQU appdat set input=AppData&if exist AppData_R.lnk (start AppData
 if /I %input% EQU appda set input=AppData&if exist AppData_R.lnk (start AppData_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU appd set input=AppData&if exist AppData_R.lnk (start AppData_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU app set input=AppData&if exist AppData_R.lnk (start AppData_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
-if /I %input% EQU blit cls&set input=Blitz&goto startPreExitPromptInstream
 if /I %input% EQU CLI-tool set input=CLI-Tools&if exist CLI_Tools_R.lnk (start CLI_Tools_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU CLI-too set input=CLI-Tools&if exist CLI_Tools_R.lnk (start CLI_Tools_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU CLI-to set input=CLI-Tools&if exist CLI_Tools_R.lnk (start CLI_Tools_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
@@ -176581,6 +176820,8 @@ if /I %input% EQU comp cls&set input=Comparisons&goto startComparisonsInstream
 if /I %input% EQU copyta cls&set input=Copy&goto startCopyInstream
 if /I %input% EQU copyt cls&set input=Copy&goto startCopyInstream
 if /I %input% EQU cop cls&set input=Copy&goto startCopyInstream
+if /I %input% EQU dela cls&set input=Delay&goto :startDelayedStatusRedirectManager
+if /I %input% EQU del cls&set input=Delay&goto :startDelayedStatusRedirectManager
 if /I %input% EQU deskto set input=Desktop&if exist Desktop_R.lnk (start Desktop_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU deskt set input=Desktop&if exist Desktop_R.lnk (start Desktop_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU desk set input=Desktop&if exist Desktop_R.lnk (start Desktop_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
@@ -176673,7 +176914,11 @@ if /I %input% EQU regis set input=Registry-Editor&if exist Registry_Editor_R.lnk
 if /I %input% EQU regi set input=Registry-Editor&if exist Registry_Editor_R.lnk (start Registry_Editor_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU reg set input=Registry-Editor&if exist Registry_Editor_R.lnk (start Registry_Editor_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
 if /I %input% EQU roo set input=Root&if exist Root_Directory_R.lnk (start Root_Directory_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
-if /I %input% EQU sav cls&echo Saving...&goto :SaveState
+if /I %input% EQU savedela cls&set input=Delay&set prevInput=Delay&echo Saving...&goto :SaveStateDelay
+if /I %input% EQU savedel cls&set input=Delay&set prevInput=Delay&echo Saving...&goto :SaveStateDelay
+if /I %input% EQU savede cls&set input=Delay&set prevInput=Delay&echo Saving...&goto :SaveStateDelay
+if /I %input% EQU saved cls&set input=Delay&set prevInput=Delay&echo Saving...&goto :SaveStateDelay
+if /I %input% EQU sav cls&set input=0&set prevInput=nul&echo Saving...&goto :SaveState
 if /I %input% EQU sigm cls&set input=Sigma&goto startSigmaInstream
 if /I %input% EQU siz cls&echo Processing.&set input=Size&goto startSizeInstream
 if /I %input% EQU system3 set input=System32&if exist System32_R.lnk (start System32_R.lnk&goto startFolderPreExitPromptInstream) else goto startFolderFailedExitPromptInstream
@@ -176785,8 +177030,8 @@ echo           Website: https://github.com/DavyJones324/DavyJonesOS; Custom Dire
 echo  Founded/Released: 04/18/2025
 echo         Publicity: Public
 echo            Status: Inactive
-echo    Current Update: 2.0.0.0
-echo        Patch Date: 11/30/2026
+echo    Current Update: 2.0.0.1
+echo        Patch Date: 12/07/2026
 echo  Target Filenames: Applications.bat
 echo   Additional Info: Compatible with Windows 10 ^& 11. No administrator privilages required.
 echo                 +: Art Design taken from https://patorjk.com. Dot Art does not show for Windows 10.
@@ -181814,6 +182059,7 @@ goto :eof
 :: Menu Display Instream Functions
 :menuDisplayInstream
 if /I %input% EQU 0 cls&goto startDisplayInstream
+if /I %input% EQU nul cls&goto startDisplayInstream
 if /I "%input:~0,1%"=="O" (
     call :menuDisplayInstreamStartWithO&goto :eof
 ) else if /I "%input:~0,1%"=="1" (
@@ -186364,8 +186610,6 @@ echo [38;2;255;0;0m   "background" + "-" + "[any mnemonic sequence]" - Activate
 echo.
 echo [38;2;0;0;255m   beta - Pulls up the [incomplete] alphabetized menu for more root menu options (Page 2) (Input "0" to go back.)[0m
 echo.
-echo [38;2;255;255;0m   blitz / [*] - Pulls up the Pre-exit prompt.[0m
-echo.
 echo [38;2;128;0;255m   CLI - Pulls up the CLI Applications implementation menu.* (ex. "CLI-2R")[0m
 echo.
 echo [38;2;255;0;0m   "CLI" + "-" + "[any mnemonic sequence]" - Activates Dialer Mode for CLI from the root menu.*[0m
@@ -186377,6 +186621,8 @@ echo.
 echo [38;2;0;255;255m   copy[1-9] / [[#][1-9]] - Generates this many copies of the Davy Jones OS Omnitool main menu, up to 9.[0m
 echo.
 echo [38;2;0;255;255m   copytab[1-9] / [[#][1-9]] - Generates this many tabbed copies of the Davy Jones OS Omnitool main menu, up to 9.[0m
+echo.
+echo [38;2;255;255;0m   delay / [*] - Adds a 1-second delay for exactly the next input; retains if only [ENTER] is pressed again.[0m
 echo.
 echo [38;2;255;255;255m   desktop - Opens the Desktop file location.[0m
 echo.
@@ -186446,7 +186692,9 @@ echo [38;2;255;255;0m   root / [\] - Opens the root directory.[0m
 echo.
 echo [38;2;128;64;0m   sample - Enters/leaves sample mode. Good medium for advertising campaigns.*[0m
 echo.
-echo [38;2;255;255;255m   save - Saves the current state from either the main, alpha, beta, gamma, or instream menu.
+echo [38;2;255;255;255m   save - Saves the current state from either the main, alpha, beta, gamma, or instream menu with displayed options.
+echo.
+echo [38;2;255;255;255m   savedelay - Saves the current state from either the main, alpha, beta, gamma, or instream menu in Delay mode.
 echo.
 echo [38;2;0;255;255m   shortcut - Checks the calling directory if any compatible filenames for program shortcuts exist.[0m
 echo.
@@ -192004,7 +192252,7 @@ echo Opera Add-ons: "https://addons.opera.com/en/extensions"
 echo.
 echo.
 echo.
-echo More will follow.....
+echo More will follow....
 echo.
 powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
 goto :eof
@@ -192034,6 +192282,20 @@ if %status% EQU instream (
     call :startGammaShortcutReplace
 ) else (
     call :startUnstealthShortcutReplace
+)
+goto :eof
+:: Save State Delay Section
+:SaveStateDelay
+if %status% EQU instream (
+    call :startInstreamDelayShortcutReplace
+) else if %status% EQU alpha (
+    call :startAlphaDelayShortcutReplace
+) else if %status% EQU beta (
+    call :startBetaDelayShortcutReplace
+) else if %status% EQU gamma (
+    call :startGammaDelayShortcutReplace
+) else (
+    call :startUnstealthDelayShortcutReplace
 )
 goto :eof
 :: Shortcut Checker Section
@@ -205923,6 +206185,8 @@ echo.
 echo.
 echo.
 echo.
+echo.
+echo.
 goto :eof
 :: Size Section
 :Size
@@ -208742,6 +209006,15 @@ $Shortcut.Arguments = 'alpha'; ^
 $Shortcut.WorkingDirectory = '%~dp0'; ^
 $Shortcut.Save();
 cls&goto startMainAlphabetized1
+:startAlphaDelayShortcutReplace
+powershell -Command ^
+$WshShell = New-Object -ComObject WScript.Shell; ^
+$Shortcut = $WshShell.CreateShortcut('C:\Users\%USERNAME%\Desktop\Applications.lnk'); ^
+$Shortcut.TargetPath = 'CLI_Tools\Davy_Jones_OS\Applications.bat'; ^
+$Shortcut.Arguments = '*-alpha'; ^
+$Shortcut.WorkingDirectory = '%~dp0'; ^
+$Shortcut.Save();
+cls&goto startMainDelayedAlphabetized1
 :startBetaShortcutReplace
 powershell -Command ^
 $WshShell = New-Object -ComObject WScript.Shell; ^
@@ -208751,6 +209024,15 @@ $Shortcut.Arguments = 'beta'; ^
 $Shortcut.WorkingDirectory = '%~dp0'; ^
 $Shortcut.Save();
 cls&goto startMainAlphabetized2
+:startBetaDelayShortcutReplace
+powershell -Command ^
+$WshShell = New-Object -ComObject WScript.Shell; ^
+$Shortcut = $WshShell.CreateShortcut('C:\Users\%USERNAME%\Desktop\Applications.lnk'); ^
+$Shortcut.TargetPath = 'CLI_Tools\Davy_Jones_OS\Applications.bat'; ^
+$Shortcut.Arguments = '*-beta'; ^
+$Shortcut.WorkingDirectory = '%~dp0'; ^
+$Shortcut.Save();
+cls&goto startMainDelayedAlphabetized2
 :startGammaShortcutReplace
 powershell -Command ^
 $WshShell = New-Object -ComObject WScript.Shell; ^
@@ -208760,6 +209042,15 @@ $Shortcut.Arguments = 'gamma'; ^
 $Shortcut.WorkingDirectory = '%~dp0'; ^
 $Shortcut.Save();
 cls&goto startMainAlphabetized3
+:startGammaDelayShortcutReplace
+powershell -Command ^
+$WshShell = New-Object -ComObject WScript.Shell; ^
+$Shortcut = $WshShell.CreateShortcut('C:\Users\%USERNAME%\Desktop\Applications.lnk'); ^
+$Shortcut.TargetPath = 'CLI_Tools\Davy_Jones_OS\Applications.bat'; ^
+$Shortcut.Arguments = '*-gamma'; ^
+$Shortcut.WorkingDirectory = '%~dp0'; ^
+$Shortcut.Save();
+cls&goto startMainDelayedAlphabetized3
 :startInstreamShortcutReplace
 powershell -Command ^
 $WshShell = New-Object -ComObject WScript.Shell; ^
@@ -208769,6 +209060,15 @@ $Shortcut.Arguments = 'instream'; ^
 $Shortcut.WorkingDirectory = '%~dp0'; ^
 $Shortcut.Save();
 cls&goto startMainInstream
+:startInstreamDelayShortcutReplace
+powershell -Command ^
+$WshShell = New-Object -ComObject WScript.Shell; ^
+$Shortcut = $WshShell.CreateShortcut('C:\Users\%USERNAME%\Desktop\Applications.lnk'); ^
+$Shortcut.TargetPath = 'CLI_Tools\Davy_Jones_OS\Applications.bat'; ^
+$Shortcut.Arguments = '*-instream'; ^
+$Shortcut.WorkingDirectory = '%~dp0'; ^
+$Shortcut.Save();
+cls&goto startMainDelayedInstream
 :startInstreamSampleShortcutReplace
 powershell -Command ^
 $WshShell = New-Object -ComObject WScript.Shell; ^
@@ -208805,6 +209105,15 @@ $Shortcut.Arguments = ''; ^
 $Shortcut.WorkingDirectory = '%~dp0'; ^
 $Shortcut.Save();
 cls&goto startMain
+:startUnstealthDelayShortcutReplace
+powershell -Command ^
+$WshShell = New-Object -ComObject WScript.Shell; ^
+$Shortcut = $WshShell.CreateShortcut('C:\Users\%USERNAME%\Desktop\Applications.lnk'); ^
+$Shortcut.TargetPath = 'CLI_Tools\Davy_Jones_OS\Applications.bat'; ^
+$Shortcut.Arguments = '*'; ^
+$Shortcut.WorkingDirectory = '%~dp0'; ^
+$Shortcut.Save();
+cls&goto startMainDelayed
 :: Banners
 :banner
 echo.
