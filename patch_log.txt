@@ -1,3 +1,8 @@
+Patch 2.0.0.1b
+
+* Added Rockstar Games Launcher to Section D alongside Heroic Games Launcher.
+* Bug fixes.
+
 Patch 2.0.0.1
 
 * Rearranged the code blocks to optimize speed and added a "delay" command as well as a "delayed system" for managing in-between commands.

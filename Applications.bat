@@ -123351,7 +123351,7 @@ echo        [38;2;153;255;153m╠═══2) EmulationStation                �
 echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁[0m
 echo        [38;2;102;255;102m╠════3) GeForce NOW                    ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇[0m
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠[0m
-echo        [38;2;51;255;51m╠═════4) Heroic Games Launcher         ⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿[0m
+echo        [38;2;51;255;51m╠═════4) Heroic/Rockstar Launcher      ⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿[0m
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧[0m
 echo        [38;2;0;255;0m╠══════5) Itch.io                      ⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿[0m
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇[0m
@@ -123375,7 +123375,7 @@ if /I %input% EQU +++ cls&goto startSectionG
 if /I %input% EQU 1 cls&goto startCemuAndPrismLauncherPrompt
 if /I %input% EQU 2 cls&goto startEmulationStationPrompt
 if /I %input% EQU 3 cls&goto startGeForceNOWPrompt
-if /I %input% EQU 4 cls&goto startHeroicGamesPrompt
+if /I %input% EQU 4 cls&goto startHeroicRockstarPrompt
 if /I %input% EQU 5 cls&goto startItchIOprompt
 if /I %input% EQU 6 cls&goto startModrinthPrompt
 if /I %input% EQU 7 cls&goto startOverwolfAndPlaynitePrompt
@@ -123391,10 +123391,8 @@ if /I %input% EQU 3A set input=D3A&if exist GeForce_NOW_A.lnk (start GeForce_NOW
 if /I %input% EQU 3R set input=D3R&if exist GeForce_NOW_R.lnk (start GeForce_NOW_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 3I set input=D3I&if exist GeForce_NOW_I.exe (start GeForce_NOW_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 3O cls&set input=D3O&goto startUninstallationAlphabetized1Instructions
-if /I %input% EQU 4A set input=D4A&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 4R set input=D4R&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 4I set input=D4I&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 4O set input=D4O&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 4H cls&goto startHeroicGamesPromptSubDialerMode
+if /I %input% EQU 4R cls&goto startRockstarGamesPromptSubDialerMode
 if /I %input% EQU 5A set input=D5A&if exist Itch_IO_A.lnk (start Itch_IO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 5R set input=D5R&if exist Itch_IO_R.lnk (start Itch_IO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 5I set input=D5I&if exist Itch_IO_I.exe (start Itch_IO_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -123419,6 +123417,14 @@ if /I %input% EQU 1PA set input=D1PA&if exist Prism_Launcher_A.lnk (start Prism_
 if /I %input% EQU 1PR set input=D1PR&if exist Prism_Launcher_R.lnk (start Prism_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 1PI set input=D1PI&if exist Prism_Launcher_I.exe (start Prism_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 1PO set input=D1PO&if exist Prism_Launcher_O.lnk (start Prism_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 4HA set input=D4HA&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 4HR set input=D4HR&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 4HI set input=D4HI&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 4HO set input=D4HO&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 4RA set input=D4RA&if exist Rockstar_Games_Launcher_A.lnk (start Rockstar_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 4RR set input=D4RR&if exist Rockstar_Games_Launcher_R.lnk (start Rockstar_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 4RI set input=D4RI&if exist Rockstar_Games_Launcher_I.exe (start Rockstar_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 4RO set input=D4RO&if exist Rockstar_Games_Launcher_O.lnk (start Rockstar_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 7OA set input=D7OA&if exist Overwolf_Launcher_A.lnk (start Overwolf_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 7OR set input=D7OR&if exist Overwolf_Launcher_R.lnk (start Overwolf_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 7OI set input=D7OI&if exist Overwolf_Launcher_I.exe (start Overwolf_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -123751,7 +123757,94 @@ if /I %input% EQU R set input=D3R&if exist GeForce_NOW_R.lnk (start GeForce_NOW_
 if /I %input% EQU I set input=D3I&if exist GeForce_NOW_I.exe (start GeForce_NOW_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU O cls&set input=D3O&goto startUninstallationAlphabetized1Instructions
 goto :eof
-:startHeroicGamesPrompt
+:startHeroicRockstarPrompt
+call :banner
+call :menuHeroicRockstarPrompt
+call :menuHeroicRockstar
+if /I %input% EQU 0 cls&goto startSectionD
+if /I %input% EQU H cls&goto startHeroicGamesPrompt1
+if /I %input% EQU R cls&goto startRockstarGamesPrompt1
+if /I %input% EQU -+ cls&goto startSectionD
+if /I %input% EQU +- cls&goto startSectionD
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHeroicRockstarPrompt
+:startHeroicRockstarPromptDialerMode
+call :banner
+call :menuHeroicRockstarPrompt
+call :menuHeroicRockstar
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU H cls&goto startHeroicGamesPrompt2
+if /I %input% EQU R cls&goto startRockstarGamesPrompt2
+if /I %input% EQU -+ cls&goto startSectionD
+if /I %input% EQU +- cls&goto startSectionD
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHeroicRockstarPromptDialerMode
+:menuHeroicRockstarPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Depends
+echo     Software Type: Depends
+echo          Category: Freeware, with in-app purchases
+echo      License Type: Depends
+echo           Website: Depends
+echo  Founded/Released: Depends
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Heroic_Games_Launcher_{R/O}.lnk, Heroic_Games_Launcher_I.exe,
+echo                 +: Rockstar_Games_Launcher_{R/O}.lnk, Rockstar_Games_Launcher_I.exe
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter for Heroic/Rockstar Games Launcher ("H/R"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuHeroicRockstar
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU H goto :eof
+if /I %input% EQU R goto :eof
+if /I %input% EQU HA set input=D4HA&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HR set input=D4HR&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HI set input=D4HI&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HO set input=D4HO&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU RA set input=D4RA&if exist Rockstar_Games_Launcher_A.lnk (start Rockstar_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU RR set input=D4RR&if exist Rockstar_Games_Launcher_R.lnk (start Rockstar_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU RI set input=D4RI&if exist Rockstar_Games_Launcher_I.exe (start Rockstar_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU RO set input=D4RO&if exist Rockstar_Games_Launcher_O.lnk (start Rockstar_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startHeroicGamesPrompt1
+call :banner
+call :menuHeroicGamesPrompt
+call :menuHeroicGames
+if /I %input% EQU 0 cls&goto startHeroicRockstarPrompt
+if /I %input% EQU -+ cls&goto startSectionD
+if /I %input% EQU +- cls&goto startSectionD
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHeroicGamesPrompt1
+:startHeroicGamesPrompt2
+call :banner
+call :menuHeroicGamesPrompt
+call :menuHeroicGames
+if /I %input% EQU 0 cls&goto startHeroicRockstarPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionD
+if /I %input% EQU +- cls&goto startSectionD
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startHeroicGamesPrompt2
+:startHeroicGamesPromptSubDialerMode
 call :banner
 call :menuHeroicGamesPrompt
 call :menuHeroicGames
@@ -123762,7 +123855,7 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startHeroicGamesPrompt
+cls&goto startHeroicGamesPromptSubDialerMode
 :startHeroicGamesPromptDialerMode
 call :banner
 call :menuHeroicGamesPrompt
@@ -123799,10 +123892,87 @@ goto :eof
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=D4A&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU R set input=D4R&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU I set input=D4I&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU O set input=D4O&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU A set input=D4HA&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=D4HR&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU I set input=D4HI&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU O set input=D4HO&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startRockstarGamesPrompt1
+call :banner
+call :menuRockstarGamesPrompt
+call :menuRockstarGames
+if /I %input% EQU 0 cls&goto startHeroicRockstarPrompt
+if /I %input% EQU -+ cls&goto startSectionD
+if /I %input% EQU +- cls&goto startSectionD
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startRockstarGamesPrompt1
+:startRockstarGamesPrompt2
+call :banner
+call :menuRockstarGamesPrompt
+call :menuRockstarGames
+if /I %input% EQU 0 cls&goto startHeroicRockstarPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionD
+if /I %input% EQU +- cls&goto startSectionD
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startRockstarGamesPrompt2
+:startRockstarGamesPromptSubDialerMode
+call :banner
+call :menuRockstarGamesPrompt
+call :menuRockstarGames
+if /I %input% EQU 0 cls&goto startSectionD
+if /I %input% EQU -+ cls&goto startSectionD
+if /I %input% EQU +- cls&goto startSectionD
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startRockstarGamesPromptSubDialerMode
+:startRockstarGamesPromptDialerMode
+call :banner
+call :menuRockstarGamesPrompt
+call :menuRockstarGames
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionD
+if /I %input% EQU +- cls&goto startSectionD
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startRockstarGamesPromptDialerMode
+:menuRockstarGamesPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Rockstar Games, Inc. (predecessor was BMG Interactive)
+echo     Software Type: Game Launcher designed for games made by Rockstar Games
+echo          Category: Freeware, with in-app purchases
+echo      License Type: Proprietary
+echo           Website: https://www.rockstargames.com/
+echo  Founded/Released: 12/1998
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Rockstar_Games_Launcher_{R/O}.lnk, Rockstar_Games_Launcher_I.exe
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall Rockstar Games Launcher ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuRockstarGames
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=D4RA&if exist Rockstar_Games_Launcher_A.lnk (start Rockstar_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=D4RR&if exist Rockstar_Games_Launcher_R.lnk (start Rockstar_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU I set input=D4RI&if exist Rockstar_Games_Launcher_I.exe (start Rockstar_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU O set input=D4RO&if exist Rockstar_Games_Launcher_O.lnk (start Rockstar_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
 :startItchIOprompt
 call :banner
@@ -133616,6 +133786,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU + set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU ++ set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU +++ set status=gamma&cls&goto startMainAlphabetized3
 call :menuMain
 call :menuAuxiliaryCommands
 call :menuMainDialer
@@ -133637,6 +133813,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
 call :menuMainAlphabetized1
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized1Dialer
@@ -133658,6 +133840,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
 call :menuMainAlphabetized2
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized2Dialer
@@ -133679,6 +133867,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
 call :menuMainAlphabetized3
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized3Dialer
@@ -133700,6 +133894,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU + set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU ++ set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU +++ set status=gamma&cls&goto startMainAlphabetized3
 call :menuMain
 call :menuAuxiliaryCommands
 call :menuMainDialer
@@ -133721,6 +133921,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
 call :menuMainAlphabetized1
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized1Dialer
@@ -133742,6 +133948,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
 call :menuMainAlphabetized2
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized2Dialer
@@ -133763,6 +133975,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
 call :menuMainAlphabetized3
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized3Dialer
@@ -133784,6 +134002,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU + set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU ++ set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU +++ set status=gamma&cls&goto startMainAlphabetized3
 call :menuMain
 call :menuAuxiliaryCommands
 call :menuMainDialer
@@ -133805,6 +134029,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
 call :menuMainAlphabetized1
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized1Dialer
@@ -133826,6 +134056,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
 call :menuMainAlphabetized2
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized2Dialer
@@ -133847,6 +134083,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
 call :menuMainAlphabetized3
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized3Dialer
@@ -133865,6 +134107,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU + set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU ++ set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU +++ set status=gamma&cls&goto startMainAlphabetized3
 call :menuMain
 call :menuAuxiliaryCommands
 call :menuMainDialer
@@ -133883,6 +134131,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
 call :menuMainAlphabetized1
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized1Dialer
@@ -133901,6 +134155,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
 call :menuMainAlphabetized2
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized2Dialer
@@ -133919,6 +134179,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
 call :menuMainAlphabetized3
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized3Dialer
@@ -133938,6 +134204,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU + set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU ++ set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU +++ set status=gamma&cls&goto startMainAlphabetized3
 call :menuMain
 call :menuAuxiliaryCommands
 call :menuMainDialer
@@ -133957,6 +134229,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
 call :menuMainAlphabetized1
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized1Dialer
@@ -133976,6 +134254,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
 call :menuMainAlphabetized2
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized2Dialer
@@ -133995,6 +134279,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
 call :menuMainAlphabetized3
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized3Dialer
@@ -134014,6 +134304,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU + set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU ++ set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU +++ set status=gamma&cls&goto startMainAlphabetized3
 call :menuMain
 call :menuAuxiliaryCommands
 call :menuMainDialer
@@ -134033,6 +134329,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
 call :menuMainAlphabetized1
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized1Dialer
@@ -134052,6 +134354,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
 call :menuMainAlphabetized2
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized2Dialer
@@ -134071,6 +134379,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
 call :menuMainAlphabetized3
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized3Dialer
@@ -134090,6 +134404,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU + set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU ++ set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU +++ set status=gamma&cls&goto startMainAlphabetized3
 call :menuMain
 call :menuAuxiliaryCommands
 call :menuMainDialer
@@ -134109,6 +134429,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
 call :menuMainAlphabetized1
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized1Dialer
@@ -134128,6 +134454,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
 call :menuMainAlphabetized2
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized2Dialer
@@ -134147,6 +134479,12 @@ call :startAdditionalTips
 set /P input=%BS%
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
 call :menuMainAlphabetized3
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized3Dialer
@@ -134168,6 +134506,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU + set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU ++ set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU +++ set status=gamma&cls&goto startMainAlphabetized3
 call :menuMain
 call :menuAuxiliaryCommands
 call :menuMainDialer
@@ -134189,6 +134533,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
 call :menuMainAlphabetized1
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized1Dialer
@@ -134210,6 +134560,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
 call :menuMainAlphabetized2
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized2Dialer
@@ -134231,6 +134587,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
 call :menuMainAlphabetized3
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized3Dialer
@@ -134251,6 +134613,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU + set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU ++ set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU +++ set status=gamma&cls&goto startMainAlphabetized3
 call :menuMain
 call :menuAuxiliaryCommands
 call :menuMainDialer
@@ -134271,6 +134639,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
 call :menuMainAlphabetized1
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized1Dialer
@@ -134291,6 +134665,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
 call :menuMainAlphabetized2
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized2Dialer
@@ -134311,6 +134691,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
 call :menuMainAlphabetized3
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized3Dialer
@@ -134331,6 +134717,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU -- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU --- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU + set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU ++ set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU +++ set status=gamma&cls&goto startMainAlphabetized3
 call :menuMain
 call :menuAuxiliaryCommands
 call :menuMainDialer
@@ -134351,6 +134743,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=nul&cls&goto startMain
+if /I %input% EQU -- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU --- set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU + set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU ++ set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU +++ set status=nul&cls&goto startMain
 call :menuMainAlphabetized1
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized1Dialer
@@ -134371,6 +134769,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU -- set status=nul&cls&goto startMain
+if /I %input% EQU --- set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU + set status=gamma&cls&goto startMainAlphabetized3
+if /I %input% EQU ++ set status=nul&cls&goto startMain
+if /I %input% EQU +++ set status=alpha&cls&goto startMainAlphabetized1
 call :menuMainAlphabetized2
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized2Dialer
@@ -134391,6 +134795,12 @@ set /P input=%BS%
 Title Applications
 if /I %input% EQU 0 set prevInput=nul
 if /I %input% EQU nul set input=0
+if /I %input% EQU - set status=beta&cls&goto startMainAlphabetized2
+if /I %input% EQU -- set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU --- set status=nul&cls&goto startMain
+if /I %input% EQU + set status=nul&cls&goto startMain
+if /I %input% EQU ++ set status=alpha&cls&goto startMainAlphabetized1
+if /I %input% EQU +++ set status=beta&cls&goto startMainAlphabetized2
 call :menuMainAlphabetized3
 call :menuAuxiliaryCommands
 call :menuMainAlphabetized3Dialer
@@ -138092,7 +138502,7 @@ goto :eof
 if /I %input% EQU D1 cls&goto startCemuAndPrismLauncherPromptDialerMode
 if /I %input% EQU D2 cls&goto startEmulationStationPromptDialerMode
 if /I %input% EQU D3 cls&goto startGeForceNOWPromptDialerMode
-if /I %input% EQU D4 cls&goto startHeroicGamesPromptDialerMode
+if /I %input% EQU D4 cls&goto startHeroicRockstarPromptDialerMode
 if /I %input% EQU D5 cls&goto startItchIOpromptDialerMode
 if /I %input% EQU D6 cls&goto startModrinthPromptDialerMode
 if /I %input% EQU D7 cls&goto startOverwolfAndPlaynitePromptDialerMode
@@ -138108,10 +138518,8 @@ if /I %input% EQU D3A set input=D3A&if exist GeForce_NOW_A.lnk (start GeForce_NO
 if /I %input% EQU D3R set input=D3R&if exist GeForce_NOW_R.lnk (start GeForce_NOW_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU D3I set input=D3I&if exist GeForce_NOW_I.exe (start GeForce_NOW_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU D3O cls&set input=D3O&goto startUninstallationAlphabetized1Instructions
-if /I %input% EQU D4A set input=D4A&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU D4R set input=D4R&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU D4I set input=D4I&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU D4O set input=D4O&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU D4H cls&goto startHeroicGamesPromptDialerMode
+if /I %input% EQU D4R cls&goto startRockstarGamesPromptDialerMode
 if /I %input% EQU D5A set input=D5A&if exist Itch_IO_A.lnk (start Itch_IO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU D5R set input=D5R&if exist Itch_IO_R.lnk (start Itch_IO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU D5I set input=D5I&if exist Itch_IO_I.exe (start Itch_IO_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -138136,6 +138544,14 @@ if /I %input% EQU D1PA set input=D1PA&if exist Prism_Launcher_A.lnk (start Prism
 if /I %input% EQU D1PR set input=D1PR&if exist Prism_Launcher_R.lnk (start Prism_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU D1PI set input=D1PI&if exist Prism_Launcher_I.exe (start Prism_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU D1PO set input=D1PO&if exist Prism_Launcher_O.lnk (start Prism_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU D4HA set input=D4HA&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU D4HR set input=D4HR&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU D4HI set input=D4HI&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU D4HO set input=D4HO&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU D4RA set input=D4RA&if exist Rockstar_Games_Launcher_A.lnk (start Rockstar_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU D4RR set input=D4RR&if exist Rockstar_Games_Launcher_R.lnk (start Rockstar_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU D4RI set input=D4RI&if exist Rockstar_Games_Launcher_I.exe (start Rockstar_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU D4RO set input=D4RO&if exist Rockstar_Games_Launcher_O.lnk (start Rockstar_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU D7OA set input=D7OA&if exist Overwolf_Launcher_A.lnk (start Overwolf_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU D7OR set input=D7OR&if exist Overwolf_Launcher_R.lnk (start Overwolf_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU D7OI set input=D7OI&if exist Overwolf_Launcher_I.exe (start Overwolf_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -157303,22 +157719,22 @@ if /I %input% EQU HelpWire-I set input=Workspace-98HI&if exist HelpWire_I.exe (s
 if /I %input% EQU HelpWire-O cls&set input=Workspace-98HO&goto startUninstallationAlphabetized1Instructions
 if /I %input% EQU Heroic cls&goto startHeroicGamesPromptDialerMode
 if /I %input% EQU Heroic- cls&goto startHeroicGamesPromptDialerMode
-if /I %input% EQU Heroic-A set input=D4A&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Heroic-R set input=D4R&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Heroic-I set input=D4I&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Heroic-O set input=D4O&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-A set input=D4HA&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-R set input=D4HR&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-I set input=D4HI&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-O set input=D4HO&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Heroic-Games cls&goto startHeroicGamesPromptDialerMode
 if /I %input% EQU Heroic-Games- cls&goto startHeroicGamesPromptDialerMode
-if /I %input% EQU Heroic-Games-A set input=D4A&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Heroic-Games-R set input=D4R&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Heroic-Games-I set input=D4I&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Heroic-Games-O set input=D4O&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-Games-A set input=D4HA&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-Games-R set input=D4HR&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-Games-I set input=D4HI&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-Games-O set input=D4HO&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Heroic-Games-Launcher cls&goto startHeroicGamesPromptDialerMode
 if /I %input% EQU Heroic-Games-Launcher- cls&goto startHeroicGamesPromptDialerMode
-if /I %input% EQU Heroic-Games-Launcher-A set input=D4A&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Heroic-Games-Launcher-R set input=D4R&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Heroic-Games-Launcher-I set input=D4I&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Heroic-Games-Launcher-O set input=D4O&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-Games-Launcher-A set input=D4HA&if exist Heroic_Games_Launcher_A.lnk (start Heroic_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-Games-Launcher-R set input=D4HR&if exist Heroic_Games_Launcher_R.lnk (start Heroic_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-Games-Launcher-I set input=D4HI&if exist Heroic_Games_Launcher_I.exe (start Heroic_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Heroic-Games-Launcher-O set input=D4HO&if exist Heroic_Games_Launcher_O.lnk (start Heroic_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Heroku cls&goto startHerokuPromptDialerMode
 if /I %input% EQU Heroku- cls&goto startHerokuPromptDialerMode
 if /I %input% EQU Heroku-A set input=B3HA&if exist Heroku_CLI_A.lnk (start Heroku_CLI_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -158937,6 +159353,30 @@ if /I %input% EQU Roblox-RP set input=D8RP&if exist Roblox_Player_R.lnk (start R
 if /I %input% EQU Roblox-RS set input=D8RS&if exist Roblox_Studio_R.lnk (start Roblox_Studio_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Roblox-I set input=D8I&if exist Roblox_I.exe (start Roblox_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Roblox-O cls&set input=D8O&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU Rock cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rock- cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rock-A set input=D4RA&if exist Rockstar_Games_Launcher_A.lnk (start Rockstar_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rock-R set input=D4RR&if exist Rockstar_Games_Launcher_R.lnk (start Rockstar_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rock-I set input=D4RI&if exist Rockstar_Games_Launcher_I.exe (start Rockstar_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rock-O set input=D4RO&if exist Rockstar_Games_Launcher_O.lnk (start Rockstar_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar- cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-A set input=D4RA&if exist Rockstar_Games_Launcher_A.lnk (start Rockstar_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar-R set input=D4RR&if exist Rockstar_Games_Launcher_R.lnk (start Rockstar_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar-I set input=D4RI&if exist Rockstar_Games_Launcher_I.exe (start Rockstar_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar-O set input=D4RO&if exist Rockstar_Games_Launcher_O.lnk (start Rockstar_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar-Games cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Games- cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Games-A set input=D4RA&if exist Rockstar_Games_Launcher_A.lnk (start Rockstar_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar-Games-R set input=D4RR&if exist Rockstar_Games_Launcher_R.lnk (start Rockstar_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar-Games-I set input=D4RI&if exist Rockstar_Games_Launcher_I.exe (start Rockstar_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar-Games-O set input=D4RO&if exist Rockstar_Games_Launcher_O.lnk (start Rockstar_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar-Games-Launcher cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Games-Launcher- cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Games-Launcher-A set input=D4RA&if exist Rockstar_Games_Launcher_A.lnk (start Rockstar_Games_Launcher_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar-Games-Launcher-R set input=D4RR&if exist Rockstar_Games_Launcher_R.lnk (start Rockstar_Games_Launcher_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar-Games-Launcher-I set input=D4RI&if exist Rockstar_Games_Launcher_I.exe (start Rockstar_Games_Launcher_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Rockstar-Games-Launcher-O set input=D4RO&if exist Rockstar_Games_Launcher_O.lnk (start Rockstar_Games_Launcher_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Ruby-Version cls&goto startRubyVersionPromptDialerMode
 if /I %input% EQU Rufus cls&goto startRufusImagerPromptDialerMode
 if /I %input% EQU Rufus- cls&goto startRufusImagerPromptDialerMode
@@ -160924,6 +161364,20 @@ if /I %input% EQU Rizi cls&goto startRizinPromptDialerMode
 if /I %input% EQU Riz cls&goto startRizinPromptDialerMode
 if /I %input% EQU Roblo cls&goto startRobloxPromptDialerMode
 if /I %input% EQU Robl cls&goto startRobloxPromptDialerMode
+if /I %input% EQU Rockstar-Games-Launche cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Games-Launch cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Games-Launc cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Games-Laun cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Games-Lau cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Games-La cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Games-L cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Game cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Gam cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-Ga cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockstar-G cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rocksta cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rockst cls&goto startRockstarGamesPromptDialerMode
+if /I %input% EQU Rocks cls&goto startRockstarGamesPromptDialerMode
 if /I %input% EQU Ruby-Versio cls&goto startRubyVersionPromptDialerMode
 if /I %input% EQU Ruby-Versi cls&goto startRubyVersionPromptDialerMode
 if /I %input% EQU Ruby-Vers cls&goto startRubyVersionPromptDialerMode
@@ -177031,7 +177485,7 @@ echo  Founded/Released: 04/18/2025
 echo         Publicity: Public
 echo            Status: Inactive
 echo    Current Update: 2.0.0.1
-echo        Patch Date: 12/07/2026
+echo        Patch Date: 12/14/2026
 echo  Target Filenames: Applications.bat
 echo   Additional Info: Compatible with Windows 10 ^& 11. No administrator privilages required.
 echo                 +: Art Design taken from https://patorjk.com. Dot Art does not show for Windows 10.
@@ -190876,6 +191330,11 @@ if exist Heroic_Games_Launcher_I.exe (
 ) else (
     echo "Heroic_Games_Launcher_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist Rockstar_Games_Launcher_I.exe (
+    echo "Rockstar_Games_Launcher_I.exe" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Rockstar_Games_Launcher_I.exe" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Itch_IO_I.exe (
     echo "Itch_IO_I.exe" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -191936,6 +192395,7 @@ echo [38;2;255;255;0mParsec[0m
 echo [38;2;255;255;0mPlaynite-Launcher[0m
 echo [38;2;255;255;0mRegCool[0m
 echo [38;2;255;255;0mRider[0m
+echo [38;2;255;255;0mRockstar[0m
 echo [38;2;255;255;0mRubyMine[0m
 echo [38;2;255;255;0mRustRover[0m
 echo [38;2;255;255;0mSARDU (v5.5.0)[0m
@@ -204846,6 +205306,21 @@ if exist Heroic_Games_Launcher_O.lnk (
 ) else (
     echo "Heroic_Games_Launcher_O.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist Rockstar_Games_Launcher_A.lnk (
+    echo "Rockstar_Games_Launcher_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Rockstar_Games_Launcher_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Rockstar_Games_Launcher_R.lnk (
+    echo "Rockstar_Games_Launcher_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Rockstar_Games_Launcher_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist Rockstar_Games_Launcher_O.lnk (
+    echo "Rockstar_Games_Launcher_O.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "Rockstar_Games_Launcher_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Itch_IO_A.lnk (
     echo "Itch_IO_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -208327,6 +208802,10 @@ echo [38;2;255;255;0mRoblox-I[0m
 echo [38;2;0;0;255mRoboDK-A[0m
 echo [38;2;0;255;0mRoboDK-R[0m
 echo [38;2;255;255;0mRoboDK-I[0m
+echo [38;2;0;0;255mRockstar-A[0m
+echo [38;2;0;255;0mRockstar-R[0m
+echo [38;2;255;255;0mRockstar-I[0m
+echo [38;2;255;0;0mRockstar-O[0m
 echo [38;2;0;0;255mRokoko-Studio-A[0m
 echo [38;2;0;255;0mRokoko-Studio-R[0m
 echo [38;2;255;255;0mRokoko-Studio-I[0m
