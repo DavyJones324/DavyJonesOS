@@ -1,3 +1,18 @@
+Patch 2.0.0.1c
+
+* Added a method for rebooting the Batch Script Launcher into Administrator mode, including safety conditions and a shortcut requirement.
+* Reworked "Main Display" commands.
+* Renamed and reworked "Instream Downloader" to "Instream Terminal Command Executioner" for simplicity.
+* Updated and reworked "Instream Display" to look exactly like a terminal screen.
+* Added RustScan to the CLI menu alongside ClamAV.
+* Added QOL changes for the Frankenstein Folder fragments.
+* Added Fing to the Network menu alongside WinUtil, NMap, Netcat, Windows Maintenance Tool, and BloodHound.
+* Added MEmu to Menu 6a alongside BlueStacks.
+* Added conditions which cause the Failed Exit Prompt if either a shortcut leads to a faulty location or a download fails via Instream.
+* Input now resets to "nul" for each invalid input, except for when the delay command is enabled.
+* Updated README.
+* Trimmed out redundant bytes.
+
 Patch 2.0.0.1b
 
 * Added Rockstar Games Launcher to Section D alongside Heroic Games Launcher.
