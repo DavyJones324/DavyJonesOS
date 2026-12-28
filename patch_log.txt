@@ -1,3 +1,15 @@
+Patch 2.0.0.1d
+
+* Added DynamoRIO to the CLI menu alongside GitHub CLI and CMake.
+* Added TinyInst to the MoreCLI menu alongside Cpp2IL and Apktool.
+* Added feroxbuster and WinAFL to the MoreCLI menu alongside ffuf, Gitleaks, GitRob, and TruffleHog.
+* Added chisel, dalfox, and httpx to Section F alongside gsudo.
+* Added gowitness, katana, mitmproxy, and nuclei to Section F alongside Ventoy.
+* Added subfinder, trivy, wazuh, and yara to Section F alongside WinSCP.
+* Added references to The Hacker Academy channel on YouTube and to WiGLE, GTFOBins, CyberChef, crt.sh, OSINT Framework, CrackStation,
+  Have I Been Pwned, and SecLists.
+* Fixed an issue with the search engine when searching from alpha menu.
+
 Patch 2.0.0.1c
 
 * Added a method for rebooting the Batch Script Launcher into Administrator mode, including safety conditions and a shortcut requirement.

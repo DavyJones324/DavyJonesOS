@@ -6366,7 +6366,7 @@ echo ---------------------------------------------------------------------------
 echo  Author/Developer: The Rust Team
 echo     Software Type: Concurrent, Functional, Generic, Imperative, and Structured General-Purpose Programming Language
 echo          Category: Freeware
-echo      License Type: MIT, Apache 2.0
+echo      License Type: MIT License, Apache License 2.0
 echo           Website: https://www.rust-lang.org/
 echo  Founded/Released: 01/19/2012
 echo         Publicity: Public
@@ -9592,7 +9592,7 @@ for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
 echo.
 echo        [38;2;255;255;255m╔═0) Exit CLI Menu                     ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠤⠴⠶⡇[0m
 echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟[0m
-echo        [38;2;204;255;204m╠══1) GitHub CLI/CMake                 ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀[0m
+echo        [38;2;204;255;204m╠══1) GitHub CLI/CMake/DynamoRIO       ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀[0m
 echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹[0m
 echo        [38;2;153;255;153m╠═══2) John the Ripper/Hashcat         ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
 echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁[0m
@@ -9619,7 +9619,7 @@ if /I %input% EQU --- cls&goto startWorkspace
 if /I %input% EQU + cls&goto startInstaller
 if /I %input% EQU ++ cls&goto startNetwork
 if /I %input% EQU +++ cls&goto startOmega
-if /I %input% EQU 1 cls&goto startGitHubCLIandCMakePrompt
+if /I %input% EQU 1 cls&goto startGitHubCLICMakeAndDynamoRIOprompt
 if /I %input% EQU 2 cls&goto startPasswordCrackerPrompt
 if /I %input% EQU 3 cls&goto startRainbowCrackAndTHChydraPrompt
 if /I %input% EQU 4 cls&goto startClamAVandRustScanPrompt
@@ -9630,6 +9630,7 @@ if /I %input% EQU 8 cls&goto startXZandTheUnarchiverPrompt
 if /I %input% EQU 9 cls&goto startMoreCLI
 if /I %input% EQU 1G cls&goto startGitHubCLIpromptSubDialerMode
 if /I %input% EQU 1C cls&goto startCMakePromptSubDialerMode
+if /I %input% EQU 1D cls&goto startDynamoRIOpromptSubDialerMode
 if /I %input% EQU 2J cls&goto startJohnTheRipperPromptSubDialerMode
 if /I %input% EQU 2H cls&goto startHashcatPromptSubDialerMode
 if /I %input% EQU 3R cls&goto startRainbowCrackPromptSubDialerMode
@@ -9649,9 +9650,9 @@ if /I %input% EQU 7Z cls&goto startRizinPromptSubDialerMode
 if /I %input% EQU 8X cls&goto startXZpromptSubDialerMode
 if /I %input% EQU 8U cls&goto startTheUnarchiverPromptSubDialerMode
 if /I %input% EQU 91 cls&goto startAircrackNGpeassNGandWifadePromptDeepSubDialerMode
-if /I %input% EQU 92 cls&goto startCpp2ILandApktoolPromptDeepSubDialerMode
+if /I %input% EQU 92 cls&goto startCpp2ILapktoolAndTinyInstPromptDeepSubDialerMode
 if /I %input% EQU 93 cls&goto startSnortGophishAndMimikatzPromptDeepSubDialerMode
-if /I %input% EQU 94 cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDeepSubDialerMode
+if /I %input% EQU 94 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDeepSubDialerMode
 if /I %input% EQU 95 cls&goto startMobatekFileZillaAndSmartFTPpromptDeepSubDialerMode
 if /I %input% EQU 96 cls&goto startCmderAndConEmuPromptDeepSubDialerMode
 if /I %input% EQU 97 cls&goto startMBINhexAlterJDiffJPtchNirCmdSFKandModMiiPromptDeepSubDialerMode
@@ -9665,6 +9666,8 @@ if /I %input% EQU 1CA cls&goto startCMakeRunAdminPromptSubDialerMode
 if /I %input% EQU 1CR cls&goto startCMakeRunPromptSubDialerMode
 if /I %input% EQU 1CI cls&goto startCMakeInstallPromptSubDialerMode
 if /I %input% EQU 1CO cls&goto startCMakeUninstallPromptSubDialerMode
+if /I %input% EQU 1DA set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 1DR set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2JA set input=CLI-2JA&if exist John_the_Ripper_A.lnk (start John_the_Ripper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2JR set input=CLI-2JR&if exist John_the_Ripper_R.lnk (start John_the_Ripper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2HA set input=CLI-2HA&if exist Hashcat_A.lnk (start Hashcat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -9717,15 +9720,18 @@ if /I %input% EQU 8UR set input=CLI-8UR&if exist The_Unarchiver_R.lnk (start The
 if /I %input% EQU 91C cls&goto startAircrackNGpromptDeepSubDialerMode
 if /I %input% EQU 91P cls&goto startPeassNGpromptDeepSubDialerMode
 if /I %input% EQU 91F cls&goto startWifadePromptDeepSubDialerMode
-if /I %input% EQU 92C cls&goto startCpp2ILPromptDeepSubDialerMode
+if /I %input% EQU 92C cls&goto startCpp2ILpromptDeepSubDialerMode
 if /I %input% EQU 92A cls&goto startApktoolPromptDeepSubDialerMode
+if /I %input% EQU 92T cls&goto startTinyInstPromptDeepSubDialerMode
 if /I %input% EQU 93S cls&goto startSnortPromptDeepSubDialerMode
 if /I %input% EQU 93P cls&goto startGophishPromptDeepSubDialerMode
 if /I %input% EQU 93M cls&goto startMimikatzPromptDeepSubDialerMode
 if /I %input% EQU 94F cls&goto startFFUFpromptDeepSubDialerMode
+if /I %input% EQU 94B cls&goto startFeroxbusterPromptDeepSubDialerMode
 if /I %input% EQU 94L cls&goto startGitleaksPromptDeepSubDialerMode
 if /I %input% EQU 94R cls&goto startGitRobPromptDeepSubDialerMode
 if /I %input% EQU 94T cls&goto startTruffleHogPromptDeepSubDialerMode
+if /I %input% EQU 94A cls&goto startWinAFLpromptDeepSubDialerMode
 if /I %input% EQU 95M cls&goto startMobatekPromptDeepSubDialerMode
 if /I %input% EQU 95F cls&goto startFileZillaPromptDeepSubDialerMode
 if /I %input% EQU 95S cls&goto startSmartFTPpromptDeepSubDialerMode
@@ -9763,6 +9769,8 @@ if /I %input% EQU 92CA set input=CLI-92CA&if exist Cpp2IL_A.lnk (start Cpp2IL_A.
 if /I %input% EQU 92CR set input=CLI-92CR&if exist Cpp2IL_R.lnk (start Cpp2IL_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 92AA set input=CLI-92AA&if exist Apktool_A.lnk (start Apktool_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 92AR set input=CLI-92AR&if exist Apktool_R.lnk (start Apktool_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 92TA set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 92TR set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 93SA set input=CLI-93SA&if exist Snort_A.lnk (start Snort_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 93SR set input=CLI-93SR&if exist Snort_R.lnk (start Snort_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 93SI set input=CLI-93SI&if exist Snort_I.exe (start Snort_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -9773,12 +9781,16 @@ if /I %input% EQU 93MA set input=CLI-93MA&if exist Mimikatz_A.lnk (start Mimikat
 if /I %input% EQU 93MR set input=CLI-93MR&if exist Mimikatz_R.lnk (start Mimikatz_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94FA set input=CLI-94FA&if exist ffuf_A.lnk (start ffuf_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94FR set input=CLI-94FR&if exist ffuf_R.lnk (start ffuf_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 94BA set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 94BR set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94LA set input=CLI-94LA&if exist Gitleaks_A.lnk (start Gitleaks_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94LR set input=CLI-94LR&if exist Gitleaks_R.lnk (start Gitleaks_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94RA set input=CLI-94RA&if exist GitRob_A.lnk (start GitRob_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94RR set input=CLI-94RR&if exist GitRob_R.lnk (start GitRob_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94TA set input=CLI-94TA&if exist TruffleHog_A.lnk (start TruffleHog_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 94TR set input=CLI-94TR&if exist TruffleHog_R.lnk (start TruffleHog_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 94AA set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 94AR set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 95MS cls&goto startMobaSSHpromptDeepSubDialerMode
 if /I %input% EQU 95MT cls&goto startMobaXtermPromptDeepSubDialerMode
 if /I %input% EQU 95FC cls&goto startFileZillaClientPromptDeepSubDialerMode
@@ -9859,13 +9871,14 @@ if /I %input% EQU 96NA2 set input=CLI-96NA2&if exist ConEmu_x64_A.lnk (start Con
 if /I %input% EQU 96NR1 set input=CLI-96NR1&if exist ConEmu_x86_R.lnk (start ConEmu_x86_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 96NR2 set input=CLI-96NR2&if exist ConEmu_x64_R.lnk (start ConEmu_x64_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
-:startGitHubCLIandCMakePrompt
+:startGitHubCLICMakeAndDynamoRIOprompt
 call :banner
-call :menuGitHubCLIandCMakePrompt
-call :menuGitHubCLIandCMake
+call :menuGitHubCLICMakeAndDynamoRIOprompt
+call :menuGitHubCLICMakeAndDynamoRIO
 if /I %input% EQU 0 cls&goto startCLI
 if /I %input% EQU G cls&goto startGitHubCLIprompt1
 if /I %input% EQU C cls&goto startCMakePrompt1
+if /I %input% EQU D cls&goto startDynamoRIOprompt1
 if /I %input% EQU CA cls&goto startCMakeRunAdminPrompt1
 if /I %input% EQU CR cls&goto startCMakeRunPrompt1
 if /I %input% EQU CI cls&goto startCMakeInstallPrompt1
@@ -9876,14 +9889,15 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startGitHubCLIandCMakePrompt
-:startGitHubCLIandCMakePromptDialerMode
+cls&goto startGitHubCLICMakeAndDynamoRIOprompt
+:startGitHubCLICMakeAndDynamoRIOpromptDialerMode
 call :banner
-call :menuGitHubCLIandCMakePrompt
-call :menuGitHubCLIandCMake
+call :menuGitHubCLICMakeAndDynamoRIOprompt
+call :menuGitHubCLICMakeAndDynamoRIO
 if /I %input% EQU 0 cls&goto startStatusRedirectManager
 if /I %input% EQU G cls&goto startGitHubCLIprompt2
 if /I %input% EQU C cls&goto startCMakePrompt2
+if /I %input% EQU D cls&goto startDynamoRIOprompt2
 if /I %input% EQU CA cls&goto startCMakeRunAdminPrompt2
 if /I %input% EQU CR cls&goto startCMakeRunPrompt2
 if /I %input% EQU CI cls&goto startCMakeInstallPrompt2
@@ -9894,8 +9908,8 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startGitHubCLIandCMakePromptDialerMode
-:menuGitHubCLIandCMakePrompt
+cls&goto startGitHubCLICMakeAndDynamoRIOpromptDialerMode
+:menuGitHubCLICMakeAndDynamoRIOprompt
 echo ------------------------------------------------------------------------------------------------------------------------
 echo  Author/Developer: Depends
 echo     Software Type: Depends
@@ -9907,20 +9921,21 @@ echo         Publicity: Public
 echo            Status: Active
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: GitHub_CLI_R.lnk, GitHub_CLI_I.msi,
+echo  Target Filenames: GitHub_CLI_R.lnk, GitHub_CLI_I.msi, DynamoRIO_R.lnk,
 echo                 +: CMake_GUI_R.lnk, CMake_CLI_R.lnk, CMake_Legacy_I.msi, CMake_Latest_I.msi
 echo   Additional Info: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for GitHub CLI/Cmake ("G/C"). Input zero ("0") to cancel.
+echo Input the letter for GitHub CLI/Cmake/DynamoRIO ("G/C/D"). Input zero ("0") to cancel.
 echo.
 goto :eof
-:menuGitHubCLIandCMake
+:menuGitHubCLICMakeAndDynamoRIO
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU G goto :eof
 if /I %input% EQU C goto :eof
+if /I %input% EQU D goto :eof
 if /I %input% EQU CA goto :eof
 if /I %input% EQU CR goto :eof
 if /I %input% EQU CI goto :eof
@@ -9937,12 +9952,14 @@ if /I %input% EQU CI3 set input=CLI-1CI3&if exist CMake_Legacy_I.msi (start CMak
 if /I %input% EQU CI4 set input=CLI-1CI4&if exist CMake_Latest_I.msi (start CMake_Latest_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CO3 set input=CLI-1CO3&if exist CMake_Legacy_I.msi (start CMake_Legacy_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CO4 set input=CLI-1CO4&if exist CMake_Latest_I.msi (start CMake_Latest_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DA set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DR set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startGitHubCLIprompt1
 call :banner
 call :menuGitHubCLIprompt
 call :menuGitHubCLI
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePrompt
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOprompt
 if /I %input% EQU -+ cls&goto startCLI
 if /I %input% EQU +- cls&goto startCLI
 call :menuAuxiliaryCommands
@@ -9954,7 +9971,7 @@ cls&goto startGitHubCLIprompt1
 call :banner
 call :menuGitHubCLIprompt
 call :menuGitHubCLI
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePromptDialerMode
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOpromptDialerMode
 if /I %input% EQU -+ cls&goto startCLI
 if /I %input% EQU +- cls&goto startCLI
 call :menuAuxiliaryCommands
@@ -10019,7 +10036,7 @@ goto :eof
 call :banner
 call :menuCMakePrompt
 call :menuCMake
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePrompt
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOprompt
 if /I %input% EQU A cls&goto startCMakeRunAdminPromptA
 if /I %input% EQU R cls&goto startCMakeRunPromptA
 if /I %input% EQU I cls&goto startCMakeInstallPromptA
@@ -10035,7 +10052,7 @@ cls&goto startCMakePrompt1
 call :banner
 call :menuCMakePrompt
 call :menuCMake
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePromptDialerMode
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOpromptDialerMode
 if /I %input% EQU A cls&goto startCMakeRunAdminPromptB
 if /I %input% EQU R cls&goto startCMakeRunPromptB
 if /I %input% EQU I cls&goto startCMakeInstallPromptB
@@ -10168,7 +10185,7 @@ cls&goto startCMakeRunAdminPromptD
 call :banner
 call :menuCMakeRunAdminPrompt
 call :menuCMakeRunAdmin
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePrompt
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOprompt
 if /I %input% EQU -+ cls&goto startCLI
 if /I %input% EQU +- cls&goto startCLI
 call :menuAuxiliaryCommands
@@ -10180,7 +10197,7 @@ cls&goto startCMakeRunAdminPrompt1
 call :banner
 call :menuCMakeRunAdminPrompt
 call :menuCMakeRunAdmin
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePromptDialerMode
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOpromptDialerMode
 if /I %input% EQU -+ cls&goto startCLI
 if /I %input% EQU +- cls&goto startCLI
 call :menuAuxiliaryCommands
@@ -10291,7 +10308,7 @@ cls&goto startCMakeRunPromptD
 call :banner
 call :menuCMakeRunPrompt
 call :menuCMakeRun
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePrompt
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOprompt
 if /I %input% EQU -+ cls&goto startCLI
 if /I %input% EQU +- cls&goto startCLI
 call :menuAuxiliaryCommands
@@ -10303,7 +10320,7 @@ cls&goto startCMakeRunPrompt1
 call :banner
 call :menuCMakeRunPrompt
 call :menuCMakeRun
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePromptDialerMode
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOpromptDialerMode
 if /I %input% EQU -+ cls&goto startCLI
 if /I %input% EQU +- cls&goto startCLI
 call :menuAuxiliaryCommands
@@ -10414,7 +10431,7 @@ cls&goto startCMakeInstallPromptD
 call :banner
 call :menuCMakeInstallPrompt
 call :menuCMakeInstall
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePrompt
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOprompt
 if /I %input% EQU -+ cls&goto startCLI
 if /I %input% EQU +- cls&goto startCLI
 call :menuAuxiliaryCommands
@@ -10426,7 +10443,7 @@ cls&goto startCMakeInstallPrompt1
 call :banner
 call :menuCMakeInstallPrompt
 call :menuCMakeInstall
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePromptDialerMode
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOpromptDialerMode
 if /I %input% EQU -+ cls&goto startCLI
 if /I %input% EQU +- cls&goto startCLI
 call :menuAuxiliaryCommands
@@ -10537,7 +10554,7 @@ cls&goto startCMakeUninstallPromptD
 call :banner
 call :menuCMakeUninstallPrompt
 call :menuCMakeUninstall
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePrompt
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOprompt
 if /I %input% EQU -+ cls&goto startCLI
 if /I %input% EQU +- cls&goto startCLI
 call :menuAuxiliaryCommands
@@ -10549,7 +10566,7 @@ cls&goto startCMakeUninstallPrompt1
 call :banner
 call :menuCMakeUninstallPrompt
 call :menuCMakeUninstall
-if /I %input% EQU 0 cls&goto startGitHubCLIandCMakePromptDialerMode
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOpromptDialerMode
 if /I %input% EQU -+ cls&goto startCLI
 if /I %input% EQU +- cls&goto startCLI
 call :menuAuxiliaryCommands
@@ -10607,6 +10624,81 @@ set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU 3 set input=CLI-1CO3&if exist CMake_Legacy_I.msi (start CMake_Legacy_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4 set input=CLI-1CO4&if exist CMake_Latest_I.msi (start CMake_Latest_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startDynamoRIOprompt1
+call :banner
+call :menuDynamoRIOprompt
+call :menuDynamoRIO
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOprompt
+if /I %input% EQU -+ cls&goto startCLI
+if /I %input% EQU +- cls&goto startCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDynamoRIOprompt1
+:startDynamoRIOprompt2
+call :banner
+call :menuDynamoRIOprompt
+call :menuDynamoRIO
+if /I %input% EQU 0 cls&goto startGitHubCLICMakeAndDynamoRIOpromptDialerMode
+if /I %input% EQU -+ cls&goto startCLI
+if /I %input% EQU +- cls&goto startCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDynamoRIOprompt2
+:startDynamoRIOpromptSubDialerMode
+call :banner
+call :menuDynamoRIOprompt
+call :menuDynamoRIO
+if /I %input% EQU 0 cls&goto startCLI
+if /I %input% EQU -+ cls&goto startCLI
+if /I %input% EQU +- cls&goto startCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDynamoRIOpromptSubDialerMode
+:startDynamoRIOpromptDialerMode
+call :banner
+call :menuDynamoRIOprompt
+call :menuDynamoRIO
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startCLI
+if /I %input% EQU +- cls&goto startCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startDynamoRIOpromptDialerMode
+:menuDynamoRIOprompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Bruening, Derek; Zhao, Qin; and countless other contributors
+echo     Software Type: Dynamic Instrumentation Tool Platform
+echo          Category: Freeware
+echo      License Type: BSD License and others
+echo           Website: https://dynamorio.org/; GitHub: https://github.com/DynamoRIO/dynamorio
+echo  Founded/Released: 06/2002
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: DynamoRIO_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run DynamoRIO ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuDynamoRIO
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startPasswordCrackerPrompt
 call :banner
@@ -12436,11 +12528,11 @@ echo        [38;2;255;255;255m╔═0) Go Back                           ⠀⠀
 echo        [38;2;230;255;230m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⡟[0m
 echo        [38;2;204;255;204m╠══1) Aircrack-ng/PEASS-ng/Wifade      ⠀⠀⠀⠀⠀⠀⠀⠂⠉⡇⠀⠀⠀⢰⣿⣿⣿⣿⣧⠀⠀⢀⣄⣀[0m
 echo        [38;2;179;255;179m║                                      ⠀⠀⠀⠀⠀⠀⢠⣶⣶⣷⠀⠀⠀⠸⠟⠁⠀⡇⠀⠀⠀⠀⠀⢹[0m
-echo        [38;2;153;255;153m╠═══2) Cpp2IL/Apktool                  ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
+echo        [38;2;153;255;153m╠═══2) Cpp2IL/Apktool/TinyInst         ⠀⠀⠀⠀⠀⠀⠘⠟⢹⣋⣀⡀⢀⣤⣶⣿⣿⣿⣿⣿⡿⠛⣠⣼⣿⡟[0m
 echo        [38;2;128;255;128m║                                      ⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⢁⣾⣿⣿⣿⣿⣿⣿⡿⢁⣾⣿⣿⣿⠁[0m
 echo        [38;2;102;255;102m╠════3) Snort/Gophish/Mimikatz         ⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⠿⠇[0m
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠳⣤⣙⠟⠛⢻⠿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣇⠘⠉⠀⢸⠀⢀⣠[0m
-echo        [38;2;51;255;51m╠═════4) ffuf/Gitleaks/Rob/TruffleHog  ⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿[0m
+echo        [38;2;51;255;51m╠═════4) ffuf/FB/GL/Rob/TH/WinAFL      ⠀⠀⠀⠀⠈⠻⣷⣦⣼⠀⠀⠀⢻⣿⣿⠿⢿⡿⠿⣿⡄⠀⠀⣼⣷⣿⣿[0m
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧[0m
 echo        [38;2;0;255;0m╠══════5) Mobatek/FileZilla/SmartFTP   ⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿[0m
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇[0m
@@ -12464,9 +12556,9 @@ if /I %input% EQU + cls&goto startInstaller
 if /I %input% EQU ++ cls&goto startNetwork
 if /I %input% EQU +++ cls&goto startOmega
 if /I %input% EQU 1 cls&goto startAircrackNGpeassNGandWifadePrompt
-if /I %input% EQU 2 cls&goto startCpp2ILandApktoolPrompt
+if /I %input% EQU 2 cls&goto startCpp2ILapktoolAndTinyInstPrompt
 if /I %input% EQU 3 cls&goto startSnortGophishAndMimikatzPrompt
-if /I %input% EQU 4 cls&goto startFFUFgitleaksGitRobAndTruffleHogPrompt
+if /I %input% EQU 4 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
 if /I %input% EQU 5 cls&goto startMobatekFileZillaAndSmartFTPprompt
 if /I %input% EQU 6 cls&goto startCmderAndConEmuPrompt
 if /I %input% EQU 7 cls&goto startMBINhexAlterJDiffJPtchNirCmdSFKandModMiiPrompt
@@ -12475,15 +12567,18 @@ if /I %input% EQU 9 cls&goto startFrankensteinFolderPrompt
 if /I %input% EQU 1C cls&goto startAircrackNGpromptSubDialerMode
 if /I %input% EQU 1P cls&goto startPeassNGpromptSubDialerMode
 if /I %input% EQU 1F cls&goto startWifadePromptSubDialerMode
-if /I %input% EQU 2C cls&goto startCpp2ILPromptSubDialerMode
+if /I %input% EQU 2C cls&goto startCpp2ILpromptSubDialerMode
 if /I %input% EQU 2A cls&goto startApktoolPromptSubDialerMode
+if /I %input% EQU 2T cls&goto startTinyInstPromptSubDialerMode
 if /I %input% EQU 3S cls&goto startSnortPromptSubDialerMode
 if /I %input% EQU 3P cls&goto startGophishPromptSubDialerMode
 if /I %input% EQU 3M cls&goto startMimikatzPromptSubDialerMode
 if /I %input% EQU 4F cls&goto startFFUFpromptSubDialerMode
+if /I %input% EQU 4B cls&goto startFeroxbusterPromptSubDialerMode
 if /I %input% EQU 4L cls&goto startGitleaksPromptSubDialerMode
 if /I %input% EQU 4R cls&goto startGitRobPromptSubDialerMode
 if /I %input% EQU 4T cls&goto startTruffleHogPromptSubDialerMode
+if /I %input% EQU 4A cls&goto startWinAFLpromptSubDialerMode
 if /I %input% EQU 5M cls&goto startMobatekPromptSubDialerMode
 if /I %input% EQU 5F cls&goto startFileZillaPromptSubDialerMode
 if /I %input% EQU 5S cls&goto startSmartFTPpromptSubDialerMode
@@ -12513,6 +12608,8 @@ if /I %input% EQU 2CA set input=CLI-92CA&if exist Cpp2IL_A.lnk (start Cpp2IL_A.l
 if /I %input% EQU 2CR set input=CLI-92CR&if exist Cpp2IL_R.lnk (start Cpp2IL_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2AA set input=CLI-92AA&if exist Apktool_A.lnk (start Apktool_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2AR set input=CLI-92AR&if exist Apktool_R.lnk (start Apktool_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2TA set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 2TR set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3SA set input=CLI-93SA&if exist Snort_A.lnk (start Snort_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3SR set input=CLI-93SR&if exist Snort_R.lnk (start Snort_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 3SI set input=CLI-93SI&if exist Snort_I.exe (start Snort_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -12523,12 +12620,16 @@ if /I %input% EQU 3MA set input=CLI-93MA&if exist Mimikatz_A.lnk (start Mimikatz
 if /I %input% EQU 3MR set input=CLI-93MR&if exist Mimikatz_R.lnk (start Mimikatz_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4FA set input=CLI-94FA&if exist ffuf_A.lnk (start ffuf_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4FR set input=CLI-94FR&if exist ffuf_R.lnk (start ffuf_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4BA set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4BR set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4LA set input=CLI-94LA&if exist Gitleaks_A.lnk (start Gitleaks_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4LR set input=CLI-94LR&if exist Gitleaks_R.lnk (start Gitleaks_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4RA set input=CLI-94RA&if exist GitRob_A.lnk (start GitRob_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4RR set input=CLI-94RR&if exist GitRob_R.lnk (start GitRob_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4TA set input=CLI-94TA&if exist TruffleHog_A.lnk (start TruffleHog_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 4TR set input=CLI-94TR&if exist TruffleHog_R.lnk (start TruffleHog_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4AA set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU 4AR set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 5MS cls&goto startMobaSSHpromptSubDialerMode
 if /I %input% EQU 5MT cls&goto startMobaXtermPromptSubDialerMode
 if /I %input% EQU 5FC cls&goto startFileZillaClientPromptSubDialerMode
@@ -13729,49 +13830,52 @@ if /I %input% EQU 0 goto :eof
 if /I %input% EQU 1 set input=CLI-91FR1&if exist Wifade_R.lnk (start Wifade_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU 2 set input=CLI-91FR2&if exist Wifade_Core_R.lnk (start Wifade_Core_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
-:startCpp2ILandApktoolPrompt
+:startCpp2ILapktoolAndTinyInstPrompt
 call :banner
-call :menuCpp2ILandApktoolPrompt
-call :menuCpp2ILandApktool
+call :menuCpp2ILapktoolAndTinyInstPrompt
+call :menuCpp2ILapktoolAndTinyInst
 if /I %input% EQU 0 cls&goto startMoreCLI
-if /I %input% EQU C cls&goto startCpp2ILPrompt1
+if /I %input% EQU C cls&goto startCpp2ILprompt1
 if /I %input% EQU A cls&goto startApktoolPrompt1
+if /I %input% EQU T cls&goto startTinyInstPrompt1
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startCpp2ILandApktoolPrompt
-:startCpp2ILandApktoolPromptDeepSubDialerMode
+cls&goto startCpp2ILapktoolAndTinyInstPrompt
+:startCpp2ILapktoolAndTinyInstPromptDeepSubDialerMode
 call :banner
-call :menuCpp2ILandApktoolPrompt
-call :menuCpp2ILandApktool
+call :menuCpp2ILapktoolAndTinyInstPrompt
+call :menuCpp2ILapktoolAndTinyInst
 if /I %input% EQU 0 cls&goto startCLI
-if /I %input% EQU C cls&goto startCpp2ILPrompt2
+if /I %input% EQU C cls&goto startCpp2ILprompt2
 if /I %input% EQU A cls&goto startApktoolPrompt2
+if /I %input% EQU T cls&goto startTinyInstPrompt2
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startCpp2ILandApktoolPromptDeepSubDialerMode
-:startCpp2ILandApktoolPromptDialerMode
+cls&goto startCpp2ILapktoolAndTinyInstPromptDeepSubDialerMode
+:startCpp2ILapktoolAndTinyInstPromptDialerMode
 call :banner
-call :menuCpp2ILandApktoolPrompt
-call :menuCpp2ILandApktool
+call :menuCpp2ILapktoolAndTinyInstPrompt
+call :menuCpp2ILapktoolAndTinyInst
 if /I %input% EQU 0 cls&goto startStatusRedirectManager
-if /I %input% EQU C cls&goto startCpp2ILPrompt3
+if /I %input% EQU C cls&goto startCpp2ILprompt3
 if /I %input% EQU A cls&goto startApktoolPrompt3
+if /I %input% EQU T cls&goto startTinyInstPrompt3
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startCpp2ILandApktoolPromptDialerMode
-:menuCpp2ILandApktoolPrompt
+cls&goto startCpp2ILapktoolAndTinyInstPromptDialerMode
+:menuCpp2ILapktoolAndTinyInstPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
 echo  Author/Developer: Depends
 echo     Software Type: Depends
@@ -13783,64 +13887,67 @@ echo         Publicity: Public
 echo            Status: Active
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: Cpp2IL_R.lnk, Apktool_R.lnk
+echo  Target Filenames: Cpp2IL_R.lnk, Apktool_R.lnk, TinyInst_R.lnk
 echo   Additional Info: 
 echo                 +: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for Cpp2IL/Apktool ("C/A"). Input zero ("0") to cancel.
+echo Input the letter for Cpp2IL/Apktool/TinyInst ("C/A/T"). Input zero ("0") to cancel.
 echo.
 goto :eof
-:menuCpp2ILandApktool
+:menuCpp2ILapktoolAndTinyInst
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU C goto :eof
 if /I %input% EQU A goto :eof
+if /I %input% EQU T goto :eof
 if /I %input% EQU CA set input=CLI-92CA&if exist Cpp2IL_A.lnk (start Cpp2IL_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CR set input=CLI-92CR&if exist Cpp2IL_R.lnk (start Cpp2IL_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU AA set input=CLI-92AA&if exist Apktool_A.lnk (start Apktool_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU AR set input=CLI-92AR&if exist Apktool_R.lnk (start Apktool_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU TA set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU TR set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
-:startCpp2ILPrompt1
+:startCpp2ILprompt1
 call :banner
-call :menuCpp2ILPrompt
+call :menuCpp2ILprompt
 call :menuCpp2IL
-if /I %input% EQU 0 cls&goto startCpp2ILandApktoolPrompt
+if /I %input% EQU 0 cls&goto startCpp2ILapktoolAndTinyInstPrompt
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startCpp2ILPrompt1
-:startCpp2ILPrompt2
+cls&goto startCpp2ILprompt1
+:startCpp2ILprompt2
 call :banner
-call :menuCpp2ILPrompt
+call :menuCpp2ILprompt
 call :menuCpp2IL
-if /I %input% EQU 0 cls&goto startCpp2ILandApktoolPromptDeepSubDialerMode
+if /I %input% EQU 0 cls&goto startCpp2ILapktoolAndTinyInstPromptDeepSubDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startCpp2ILPrompt2
-:startCpp2ILPrompt3
+cls&goto startCpp2ILprompt2
+:startCpp2ILprompt3
 call :banner
-call :menuCpp2ILPrompt
+call :menuCpp2ILprompt
 call :menuCpp2IL
-if /I %input% EQU 0 cls&goto startCpp2ILandApktoolPromptDialerMode
+if /I %input% EQU 0 cls&goto startCpp2ILapktoolAndTinyInstPromptDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startCpp2ILPrompt3
-:startCpp2ILPromptSubDialerMode
+cls&goto startCpp2ILprompt3
+:startCpp2ILpromptSubDialerMode
 call :banner
-call :menuCpp2ILPrompt
+call :menuCpp2ILprompt
 call :menuCpp2IL
 if /I %input% EQU 0 cls&goto startMoreCLI
 if /I %input% EQU -+ cls&goto startMoreCLI
@@ -13849,10 +13956,10 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startCpp2ILPromptSubDialerMode
+cls&goto startCpp2ILpromptSubDialerMode
 :startCpp2ILpromptDeepSubDialerMode
 call :banner
-call :menuCpp2ILPrompt
+call :menuCpp2ILprompt
 call :menuCpp2IL
 if /I %input% EQU 0 cls&goto startCLI
 if /I %input% EQU -+ cls&goto startMoreCLI
@@ -13862,9 +13969,9 @@ call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
 cls&goto startCpp2ILpromptDeepSubDialerMode
-:startCpp2ILPromptDialerMode
+:startCpp2ILpromptDialerMode
 call :banner
-call :menuCpp2ILPrompt
+call :menuCpp2ILprompt
 call :menuCpp2IL
 if /I %input% EQU 0 cls&goto startStatusRedirectManager
 if /I %input% EQU -+ cls&goto startMoreCLI
@@ -13873,8 +13980,8 @@ call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startCpp2ILPromptDialerMode
-:menuCpp2ILPrompt
+cls&goto startCpp2ILpromptDialerMode
+:menuCpp2ILprompt
 echo ------------------------------------------------------------------------------------------------------------------------
 echo  Author/Developer: Sam Byass/SamboyCoding
 echo     Software Type: CLI Tool Designed to Reverse Unity's IL2CPP Toolchain
@@ -13905,7 +14012,7 @@ goto :eof
 call :banner
 call :menuApktoolPrompt
 call :menuApktool
-if /I %input% EQU 0 cls&goto startCpp2ILandApktoolPrompt
+if /I %input% EQU 0 cls&goto startCpp2ILapktoolAndTinyInstPrompt
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -13917,7 +14024,7 @@ cls&goto startApktoolPrompt1
 call :banner
 call :menuApktoolPrompt
 call :menuApktool
-if /I %input% EQU 0 cls&goto startCpp2ILandApktoolPromptDeepSubDialerMode
+if /I %input% EQU 0 cls&goto startCpp2ILapktoolAndTinyInstPromptDeepSubDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -13929,7 +14036,7 @@ cls&goto startApktoolPrompt2
 call :banner
 call :menuApktoolPrompt
 call :menuApktool
-if /I %input% EQU 0 cls&goto startCpp2ILandApktoolPromptDialerMode
+if /I %input% EQU 0 cls&goto startCpp2ILapktoolAndTinyInstPromptDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -13999,6 +14106,105 @@ set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU A set input=CLI-92AA&if exist Apktool_A.lnk (start Apktool_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU R set input=CLI-92AR&if exist Apktool_R.lnk (start Apktool_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startTinyInstPrompt1
+call :banner
+call :menuTinyInstPrompt
+call :menuTinyInst
+if /I %input% EQU 0 cls&goto startCpp2ILapktoolAndTinyInstPrompt
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startTinyInstPrompt1
+:startTinyInstPrompt2
+call :banner
+call :menuTinyInstPrompt
+call :menuTinyInst
+if /I %input% EQU 0 cls&goto startCpp2ILapktoolAndTinyInstPromptDeepSubDialerMode
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startTinyInstPrompt2
+:startTinyInstPrompt3
+call :banner
+call :menuTinyInstPrompt
+call :menuTinyInst
+if /I %input% EQU 0 cls&goto startCpp2ILapktoolAndTinyInstPromptDialerMode
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startTinyInstPrompt3
+:startTinyInstPromptSubDialerMode
+call :banner
+call :menuTinyInstPrompt
+call :menuTinyInst
+if /I %input% EQU 0 cls&goto startMoreCLI
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startTinyInstPromptSubDialerMode
+:startTinyInstpromptDeepSubDialerMode
+call :banner
+call :menuTinyInstPrompt
+call :menuTinyInst
+if /I %input% EQU 0 cls&goto startCLI
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startTinyInstpromptDeepSubDialerMode
+:startTinyInstPromptDialerMode
+call :banner
+call :menuTinyInstPrompt
+call :menuTinyInst
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startTinyInstPromptDialerMode
+:menuTinyInstPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Ivan Fratric/Google Project Zero
+echo     Software Type: Lightweight Dynamic Instrumentation Library
+echo          Category: Freeware
+echo      License Type: Apache License 2.0
+echo           Website: https://github.com/googleprojectzero/TinyInst
+echo  Founded/Released: 04/30/2024
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: TinyInst_R.lnk
+echo   Additional Info: Requires building its source code via Visual Studio Code, CMake, and a minimum version of Python 3.9.
+echo                 +: Compilation difficulty is tedious, but yields a collection of useful standalone CLI Tools.
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run TinyInst ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuTinyInst
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startSnortGophishAndMimikatzPrompt
 call :banner
@@ -14380,55 +14586,61 @@ if /I %input% EQU 0 goto :eof
 if /I %input% EQU A set input=CLI-93MA&if exist Mimikatz_A.lnk (start Mimikatz_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU R set input=CLI-93MR&if exist Mimikatz_R.lnk (start Mimikatz_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
-:startFFUFgitleaksGitRobAndTruffleHogPrompt
+:startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
 call :banner
-call :menuFFUFgitleaksGitRobAndTruffleHogPrompt
-call :menuFFUFgitleaksGitRobAndTruffleHog
+call :menuFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
+call :menuFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFL
 if /I %input% EQU 0 cls&goto startMoreCLI
 if /I %input% EQU F cls&goto startFFUFprompt1
+if /I %input% EQU B cls&goto startFeroxbusterPrompt1
 if /I %input% EQU L cls&goto startGitleaksPrompt1
 if /I %input% EQU R cls&goto startGitRobPrompt1
 if /I %input% EQU T cls&goto startTruffleHogPrompt1
+if /I %input% EQU A cls&goto startWinAFLprompt1
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startFFUFgitleaksGitRobAndTruffleHogPrompt
-:startFFUFgitleaksGitRobAndTruffleHogPromptDeepSubDialerMode
+cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
+:startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDeepSubDialerMode
 call :banner
-call :menuFFUFgitleaksGitRobAndTruffleHogPrompt
-call :menuFFUFgitleaksGitRobAndTruffleHog
+call :menuFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
+call :menuFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFL
 if /I %input% EQU 0 cls&goto startCLI
 if /I %input% EQU F cls&goto startFFUFprompt2
+if /I %input% EQU B cls&goto startFeroxbusterPrompt2
 if /I %input% EQU L cls&goto startGitleaksPrompt2
 if /I %input% EQU R cls&goto startGitRobPrompt2
 if /I %input% EQU T cls&goto startTruffleHogPrompt2
+if /I %input% EQU A cls&goto startWinAFLprompt2
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDeepSubDialerMode
-:startFFUFgitleaksGitRobAndTruffleHogPromptDialerMode
+cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDeepSubDialerMode
+:startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDialerMode
 call :banner
-call :menuFFUFgitleaksGitRobAndTruffleHogPrompt
-call :menuFFUFgitleaksGitRobAndTruffleHog
+call :menuFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
+call :menuFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFL
 if /I %input% EQU 0 cls&goto startStatusRedirectManager
 if /I %input% EQU F cls&goto startFFUFprompt3
+if /I %input% EQU B cls&goto startFeroxbusterPrompt3
 if /I %input% EQU L cls&goto startGitleaksPrompt3
 if /I %input% EQU R cls&goto startGitRobPrompt3
 if /I %input% EQU T cls&goto startTruffleHogPrompt3
+if /I %input% EQU A cls&goto startWinAFLprompt3
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
 call :menuSearchEngine
 call :menuSearchEngineFragments
-cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDialerMode
-:menuFFUFgitleaksGitRobAndTruffleHogPrompt
+cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDialerMode
+:menuFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
 echo ------------------------------------------------------------------------------------------------------------------------
 echo  Author/Developer: Depends
 echo     Software Type: Depends
@@ -14440,36 +14652,42 @@ echo         Publicity: Public
 echo            Status: Depends
 echo    Current Update: 
 echo        Patch Date: 
-echo  Target Filenames: ffuf_R.lnk, Gitleaks_R.lnk, GitRob_R.lnk, TruffleHog_R.lnk
+echo  Target Filenames: ffuf_R.lnk, feroxbuster_R.lnk, Gitleaks_R.lnk, GitRob_R.lnk, TruffleHog_R.lnk, WinAFL_R.lnk
 echo   Additional Info: 
 echo                 +: 
 echo ------------------------------------------------------------------------------------------------------------------------
 echo.
-echo Input the letter for ffuf/Gitleaks/GitRob/TruffleHog ("F/L/R/T"). Input zero ("0") to cancel.
+echo Input the letter for ffuf/feroxbuster/Gitleaks/GitRob/TruffleHog/WinAFL ("F/B/L/R/T/A"). Input zero ("0") to cancel.
 echo.
 goto :eof
-:menuFFUFgitleaksGitRobAndTruffleHog
+:menuFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFL
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU F goto :eof
+if /I %input% EQU B goto :eof
 if /I %input% EQU L goto :eof
 if /I %input% EQU R goto :eof
 if /I %input% EQU T goto :eof
+if /I %input% EQU A goto :eof
 if /I %input% EQU FA set input=CLI-94FA&if exist ffuf_A.lnk (start ffuf_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU FR set input=CLI-94FR&if exist ffuf_R.lnk (start ffuf_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU BA set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU BR set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU LA set input=CLI-94LA&if exist Gitleaks_A.lnk (start Gitleaks_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU LR set input=CLI-94LR&if exist Gitleaks_R.lnk (start Gitleaks_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU RA set input=CLI-94RA&if exist GitRob_A.lnk (start GitRob_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU RR set input=CLI-94RR&if exist GitRob_R.lnk (start GitRob_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU TA set input=CLI-94TA&if exist TruffleHog_A.lnk (start TruffleHog_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU TR set input=CLI-94TR&if exist TruffleHog_R.lnk (start TruffleHog_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AA set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AR set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startFFUFprompt1
 call :banner
 call :menuFFUFprompt
 call :menuFFUF
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPrompt
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14481,7 +14699,7 @@ cls&goto startFFUFprompt1
 call :banner
 call :menuFFUFprompt
 call :menuFFUF
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDeepSubDialerMode
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDeepSubDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14493,7 +14711,7 @@ cls&goto startFFUFprompt2
 call :banner
 call :menuFFUFprompt
 call :menuFFUF
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDialerMode
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14564,11 +14782,110 @@ if /I %input% EQU 0 goto :eof
 if /I %input% EQU A set input=CLI-94FA&if exist ffuf_A.lnk (start ffuf_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU R set input=CLI-94FR&if exist ffuf_R.lnk (start ffuf_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
+:startFeroxbusterPrompt1
+call :banner
+call :menuFeroxbusterPrompt
+call :menuFeroxbuster
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startFeroxbusterPrompt1
+:startFeroxbusterPrompt2
+call :banner
+call :menuFeroxbusterPrompt
+call :menuFeroxbuster
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDeepSubDialerMode
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startFeroxbusterPrompt2
+:startFeroxbusterPrompt3
+call :banner
+call :menuFeroxbusterPrompt
+call :menuFeroxbuster
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDialerMode
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startFeroxbusterPrompt3
+:startFeroxbusterPromptSubDialerMode
+call :banner
+call :menuFeroxbusterPrompt
+call :menuFeroxbuster
+if /I %input% EQU 0 cls&goto startMoreCLI
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startFeroxbusterPromptSubDialerMode
+:startFeroxbusterPromptDeepSubDialerMode
+call :banner
+call :menuFeroxbusterPrompt
+call :menuFeroxbuster
+if /I %input% EQU 0 cls&goto startCLI
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startFeroxbusterPromptDeepSubDialerMode
+:startFeroxbusterPromptDialerMode
+call :banner
+call :menuFeroxbusterPrompt
+call :menuFeroxbuster
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startFeroxbusterPromptDialerMode
+:menuFeroxbusterPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Ben "epi" Risher (epi052)
+echo     Software Type: A fast, simple, Recursive Content Discovery Tool written in Rust
+echo          Category: Freeware
+echo      License Type: MIT License
+echo           Website: https://github.com/epi052/feroxbuster
+echo  Founded/Released: 10/02/2020
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: feroxbuster_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall feroxbuster ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuFeroxbuster
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
 :startGitleaksPrompt1
 call :banner
 call :menuGitleaksPrompt
 call :menuGitleaks
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPrompt
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14580,7 +14897,7 @@ cls&goto startGitleaksPrompt1
 call :banner
 call :menuGitleaksPrompt
 call :menuGitleaks
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDeepSubDialerMode
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDeepSubDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14592,7 +14909,7 @@ cls&goto startGitleaksPrompt2
 call :banner
 call :menuGitleaksPrompt
 call :menuGitleaks
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDialerMode
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14667,7 +14984,7 @@ goto :eof
 call :banner
 call :menuGitRobPrompt
 call :menuGitRob
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPrompt
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14679,7 +14996,7 @@ cls&goto startGitRobPrompt1
 call :banner
 call :menuGitRobPrompt
 call :menuGitRob
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDeepSubDialerMode
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDeepSubDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14691,7 +15008,7 @@ cls&goto startGitRobPrompt2
 call :banner
 call :menuGitRobPrompt
 call :menuGitRob
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDialerMode
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14766,7 +15083,7 @@ goto :eof
 call :banner
 call :menuTruffleHogPrompt
 call :menuTruffleHog
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPrompt
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14778,7 +15095,7 @@ cls&goto startTruffleHogPrompt1
 call :banner
 call :menuTruffleHogPrompt
 call :menuTruffleHog
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDeepSubDialerMode
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDeepSubDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14790,7 +15107,7 @@ cls&goto startTruffleHogPrompt2
 call :banner
 call :menuTruffleHogPrompt
 call :menuTruffleHog
-if /I %input% EQU 0 cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDialerMode
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDialerMode
 if /I %input% EQU -+ cls&goto startMoreCLI
 if /I %input% EQU +- cls&goto startMoreCLI
 call :menuAuxiliaryCommands
@@ -14860,6 +15177,105 @@ set /P input=%BS%
 if /I %input% EQU 0 goto :eof
 if /I %input% EQU A set input=CLI-94TA&if exist TruffleHog_A.lnk (start TruffleHog_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU R set input=CLI-94TR&if exist TruffleHog_R.lnk (start TruffleHog_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+goto :eof
+:startWinAFLprompt1
+call :banner
+call :menuWinAFLprompt
+call :menuWinAFL
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLprompt
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startWinAFLprompt1
+:startWinAFLprompt2
+call :banner
+call :menuWinAFLprompt
+call :menuWinAFL
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDeepSubDialerMode
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startWinAFLprompt2
+:startWinAFLprompt3
+call :banner
+call :menuWinAFLprompt
+call :menuWinAFL
+if /I %input% EQU 0 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDialerMode
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startWinAFLprompt3
+:startWinAFLpromptSubDialerMode
+call :banner
+call :menuWinAFLprompt
+call :menuWinAFL
+if /I %input% EQU 0 cls&goto startMoreCLI
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startWinAFLpromptSubDialerMode
+:startWinAFLpromptDeepSubDialerMode
+call :banner
+call :menuWinAFLprompt
+call :menuWinAFL
+if /I %input% EQU 0 cls&goto startCLI
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startWinAFLpromptDeepSubDialerMode
+:startWinAFLpromptDialerMode
+call :banner
+call :menuWinAFLprompt
+call :menuWinAFL
+if /I %input% EQU 0 cls&goto startStatusRedirectManager
+if /I %input% EQU -+ cls&goto startMoreCLI
+if /I %input% EQU +- cls&goto startMoreCLI
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngine
+call :menuSearchEngineFragments
+cls&goto startWinAFLpromptDialerMode
+:menuWinAFLprompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Ivan Fratric/Google Project Zero - a fork of the original AFL code by Michal Zalewski
+echo     Software Type: Coverage-Guided Fuzzing Tool for Windows Binaries
+echo          Category: Freeware
+echo      License Type: Apache License 2.0
+echo           Website: https://github.com/googleprojectzero/winafl
+echo  Founded/Released: 07/07/2016
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: WinAFL_R.lnk
+echo   Additional Info: Requires building its source code via Visual Studio Code, CMake, and DynamoRIO.
+echo                 +: Compilation difficulty is tedious, but yields a collection of useful standalone CLI Tools.
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall WinAFL ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuWinAFL
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU R set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 :startMobatekFileZillaAndSmartFTPprompt
 call :banner
@@ -53985,7 +54401,7 @@ echo ---------------------------------------------------------------------------
 echo  Author/Developer: The Rust Team
 echo     Software Type: Concurrent, Functional, Generic, Imperative, and Structured General-Purpose Programming Language
 echo          Category: Freeware
-echo      License Type: MIT, Apache 2.0
+echo      License Type: MIT License, Apache License 2.0
 echo           Website: https://www.rust-lang.org/
 echo  Founded/Released: 01/19/2012
 echo         Publicity: Public
@@ -119116,8 +119532,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFloorpPrompt
 :startFloorpPromptDialerMode
 call :banner
@@ -119128,8 +119544,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFloorpPromptDialerMode
 :menuFloorpPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119169,8 +119585,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startVivaldiPrompt
 :startVivaldiPromptDialerMode
 call :banner
@@ -119181,8 +119597,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startVivaldiPromptDialerMode
 :menuVivaldiPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119222,8 +119638,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWaterfoxPrompt
 :startWaterfoxPromptDialerMode
 call :banner
@@ -119234,8 +119650,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWaterfoxPromptDialerMode
 :menuWaterfoxPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119275,8 +119691,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startZenPrompt
 :startZenPromptDialerMode
 call :banner
@@ -119287,8 +119703,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startZenPromptDialerMode
 :menuZenPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119331,8 +119747,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCommBirdsPrompt
 :startCommBirdsPromptDialerMode
 call :banner
@@ -119346,8 +119762,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCommBirdsPromptDialerMode
 :menuCommBirdsPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119398,8 +119814,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBetterbirdPrompt1
 :startBetterbirdPrompt2
 call :banner
@@ -119410,8 +119826,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBetterbirdPrompt2
 :startBetterbirdPromptSubDialerMode
 call :banner
@@ -119422,8 +119838,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBetterbirdPromptSubDialerMode
 :startBetterbirdPromptDialerMode
 call :banner
@@ -119434,8 +119850,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBetterbirdPromptDialerMode
 :menuBetterbirdPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119475,8 +119891,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startChatterinoPrompt1
 :startChatterinoPrompt2
 call :banner
@@ -119487,8 +119903,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startChatterinoPrompt2
 :startChatterinoPromptSubDialerMode
 call :banner
@@ -119499,8 +119915,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startChatterinoPromptSubDialerMode
 :startChatterinoPromptDialerMode
 call :banner
@@ -119511,8 +119927,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startChatterinoPromptDialerMode
 :menuChatterinoPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119552,8 +119968,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startThunderbirdPrompt1
 :startThunderbirdPrompt2
 call :banner
@@ -119564,8 +119980,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startThunderbirdPrompt2
 :startThunderbirdPromptSubDialerMode
 call :banner
@@ -119576,8 +119992,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startThunderbirdPromptSubDialerMode
 :startThunderbirdPromptDialerMode
 call :banner
@@ -119588,8 +120004,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startThunderbirdPromptDialerMode
 :menuThunderbirdPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119631,8 +120047,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDorionAndQToxPrompt
 :startDorionAndQToxPromptDialerMode
 call :banner
@@ -119645,8 +120061,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDorionAndQToxPromptDialerMode
 :menuDorionAndQToxPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119692,8 +120108,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDorionPrompt1
 :startDorionPrompt2
 call :banner
@@ -119704,8 +120120,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDorionPrompt2
 :startDorionPromptSubDialerMode
 call :banner
@@ -119716,8 +120132,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDorionPromptSubDialerMode
 :startDorionPromptDialerMode
 call :banner
@@ -119728,8 +120144,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDorionPromptDialerMode
 :menuDorionPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119769,8 +120185,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startQToxPrompt1
 :startQToxPrompt2
 call :banner
@@ -119781,8 +120197,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startQToxPrompt2
 :startQToxPromptSubDialerMode
 call :banner
@@ -119793,8 +120209,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startQToxPromptSubDialerMode
 :startQToxPromptDialerMode
 call :banner
@@ -119805,8 +120221,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startQToxPromptDialerMode
 :menuQToxPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119846,8 +120262,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startElementPrompt
 :startElementPromptDialerMode
 call :banner
@@ -119858,8 +120274,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startElementPromptDialerMode
 :menuElementPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119899,8 +120315,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startVesktopPrompt
 :startVesktopPromptDialerMode
 call :banner
@@ -119911,8 +120327,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startVesktopPromptDialerMode
 :menuVesktopPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -119952,8 +120368,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startViberPrompt
 :startViberPromptDialerMode
 call :banner
@@ -119964,8 +120380,8 @@ if /I %input% EQU -+ cls&goto startSectionA
 if /I %input% EQU +- cls&goto startSectionA
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startViberPromptDialerMode
 :menuViberPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120131,8 +120547,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBrunoAndPostmanPrompt
 :startBrunoAndPostmanPromptDialerMode
 call :banner
@@ -120145,8 +120561,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBrunoAndPostmanPromptDialerMode
 :menuBrunoAndPostmanPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120192,8 +120608,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBrunoPrompt1
 :startBrunoPrompt2
 call :banner
@@ -120204,8 +120620,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBrunoPrompt2
 :startBrunoPromptSubDialerMode
 call :banner
@@ -120216,8 +120632,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBrunoPromptSubDialerMode
 :startBrunoPromptDialerMode
 call :banner
@@ -120228,8 +120644,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBrunoPromptDialerMode
 :menuBrunoPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120269,8 +120685,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPostmanPrompt1
 :startPostmanPrompt2
 call :banner
@@ -120281,8 +120697,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPostmanPrompt2
 :startPostmanPromptSubDialerMode
 call :banner
@@ -120293,8 +120709,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPostmanPromptSubDialerMode
 :startPostmanPromptDialerMode
 call :banner
@@ -120305,8 +120721,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPostmanPromptDialerMode
 :menuPostmanPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120348,8 +120764,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCodexAndCursorAIprompt
 :startCodexAndCursorAIpromptDialerMode
 call :banner
@@ -120362,8 +120778,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCodexAndCursorAIpromptDialerMode
 :menuCodexAndCursorAIprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120407,8 +120823,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCodexAIprompt1
 :startCodexAIprompt2
 call :banner
@@ -120419,8 +120835,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCodexAIprompt2
 :startCodexAIpromptSubDialerMode
 call :banner
@@ -120431,8 +120847,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCodexAIpromptSubDialerMode
 :startCodexAIpromptDialerMode
 call :banner
@@ -120443,8 +120859,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCodexAIpromptDialerMode
 :menuCodexAIprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120482,8 +120898,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCursorAIprompt1
 :startCursorAIprompt2
 call :banner
@@ -120494,8 +120910,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCursorAIprompt2
 :startCursorAIpromptSubDialerMode
 call :banner
@@ -120506,8 +120922,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCursorAIpromptSubDialerMode
 :startCursorAIpromptDialerMode
 call :banner
@@ -120518,8 +120934,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCursorAIpromptDialerMode
 :menuCursorAIprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120563,8 +120979,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFastNodeManagerHerokuClojureAndScalaPrompt
 :startFastNodeManagerHerokuClojureAndScalaPromptDialerMode
 call :banner
@@ -120579,8 +120995,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFastNodeManagerHerokuClojureAndScalaPromptDialerMode
 :menuFastNodeManagerHerokuClojureAndScalaPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120634,8 +121050,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFastNodeManagerPrompt1
 :startFastNodeManagerPrompt2
 call :banner
@@ -120646,8 +121062,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFastNodeManagerPrompt2
 :startFastNodeManagerPromptSubDialerMode
 call :banner
@@ -120658,8 +121074,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFastNodeManagerPromptSubDialerMode
 :startFastNodeManagerPromptDialerMode
 call :banner
@@ -120670,8 +121086,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFastNodeManagerPromptDialerMode
 :menuFastNodeManagerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120709,8 +121125,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHerokuPrompt1
 :startHerokuPrompt2
 call :banner
@@ -120721,8 +121137,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHerokuPrompt2
 :startHerokuPromptSubDialerMode
 call :banner
@@ -120733,8 +121149,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHerokuPromptSubDialerMode
 :startHerokuPromptDialerMode
 call :banner
@@ -120745,8 +121161,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHerokuPromptDialerMode
 :menuHerokuPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120786,8 +121202,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startClojurePrompt1
 :startClojurePrompt2
 call :banner
@@ -120798,8 +121214,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startClojurePrompt2
 :startClojurePromptSubDialerMode
 call :banner
@@ -120810,8 +121226,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startClojurePromptSubDialerMode
 :startClojurePromptDialerMode
 call :banner
@@ -120822,8 +121238,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startClojurePromptDialerMode
 :menuClojurePrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120863,8 +121279,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startScalaPrompt1
 :startScalaPrompt2
 call :banner
@@ -120875,8 +121291,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startScalaPrompt2
 :startScalaPromptSubDialerMode
 call :banner
@@ -120887,8 +121303,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startScalaPromptSubDialerMode
 :startScalaPromptDialerMode
 call :banner
@@ -120899,8 +121315,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startScalaPromptDialerMode
 :menuScalaPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120940,8 +121356,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAmazonCorrettoPrompt
 :startAmazonCorrettoPromptDialerMode
 call :banner
@@ -120952,8 +121368,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAmazonCorrettoPromptDialerMode
 :menuAmazonCorrettoPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -120997,8 +121413,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLazygitLuaPNPMandUVprompt
 :startLazygitLuaPNPMandUVpromptDialerMode
 call :banner
@@ -121013,8 +121429,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLazygitLuaPNPMandUVpromptDialerMode
 :menuLazygitLuaPNPMandUVprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121062,8 +121478,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLazygitPrompt1
 :startLazygitPrompt2
 call :banner
@@ -121074,8 +121490,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLazygitPrompt2
 :startLazygitPromptSubDialerMode
 call :banner
@@ -121086,8 +121502,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLazygitPromptSubDialerMode
 :startLazygitPromptDialerMode
 call :banner
@@ -121098,8 +121514,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLazygitPromptDialerMode
 :menuLazygitPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121137,8 +121553,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLuaPrompt1
 :startLuaPrompt2
 call :banner
@@ -121149,8 +121565,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLuaPrompt2
 :startLuaPromptSubDialerMode
 call :banner
@@ -121161,8 +121577,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLuaPromptSubDialerMode
 :startLuaPromptDialerMode
 call :banner
@@ -121173,8 +121589,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLuaPromptDialerMode
 :menuLuaPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121212,8 +121628,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPNPMprompt1
 :startPNPMprompt2
 call :banner
@@ -121224,8 +121640,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPNPMprompt2
 :startPNPMpromptSubDialerMode
 call :banner
@@ -121236,8 +121652,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPNPMpromptSubDialerMode
 :startPNPMpromptDialerMode
 call :banner
@@ -121248,8 +121664,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPNPMpromptDialerMode
 :menuPNPMprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121287,8 +121703,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startUVprompt1
 :startUVprompt2
 call :banner
@@ -121299,8 +121715,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startUVprompt2
 :startUVpromptSubDialerMode
 call :banner
@@ -121311,8 +121727,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startUVpromptSubDialerMode
 :startUVpromptDialerMode
 call :banner
@@ -121323,8 +121739,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startUVpromptDialerMode
 :menuUVprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121364,8 +121780,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOhMyPoshAndStarshipPrompt
 :startOhMyPoshAndStarshipPromptDialerMode
 call :banner
@@ -121378,8 +121794,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOhMyPoshAndStarshipPromptDialerMode
 :menuOhMyPoshAndStarshipPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121423,8 +121839,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOhMyPoshPrompt1
 :startOhMyPoshPrompt2
 call :banner
@@ -121435,8 +121851,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOhMyPoshPrompt2
 :startOhMyPoshPromptSubDialerMode
 call :banner
@@ -121447,8 +121863,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOhMyPoshPromptSubDialerMode
 :startOhMyPoshPromptDialerMode
 call :banner
@@ -121459,8 +121875,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOhMyPoshPromptDialerMode
 :menuOhMyPoshPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121498,8 +121914,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startStarshipPrompt1
 :startStarshipPrompt2
 call :banner
@@ -121510,8 +121926,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startStarshipPrompt2
 :startStarshipPromptSubDialerMode
 call :banner
@@ -121522,8 +121938,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startStarshipPromptSubDialerMode
 :startStarshipPromptDialerMode
 call :banner
@@ -121534,8 +121950,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startStarshipPromptDialerMode
 :menuStarshipPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121575,8 +121991,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startVagrantPrompt
 :startVagrantPromptDialerMode
 call :banner
@@ -121587,8 +122003,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startVagrantPromptDialerMode
 :menuVagrantPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121628,8 +122044,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startYarnPrompt
 :startYarnPromptDialerMode
 call :banner
@@ -121640,8 +122056,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startYarnPromptDialerMode
 :menuYarnPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121679,8 +122095,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startZedPrompt
 :startZedPromptDialerMode
 call :banner
@@ -121691,8 +122107,8 @@ if /I %input% EQU -+ cls&goto startSectionB
 if /I %input% EQU +- cls&goto startSectionB
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startZedPromptDialerMode
 :menuZedPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121883,8 +122299,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoxitAndSumatraPrompt
 :startFoxitAndSumatraPromptDialerMode
 call :banner
@@ -121897,8 +122313,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoxitAndSumatraPromptDialerMode
 :menuFoxitAndSumatraPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -121944,8 +122360,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoxitPDFeditorPrompt1
 :startFoxitPDFeditorPrompt2
 call :banner
@@ -121956,8 +122372,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoxitPDFeditorPrompt2
 :startFoxitPDFeditorPromptSubDialerMode
 call :banner
@@ -121968,8 +122384,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoxitPDFeditorPromptSubDialerMode
 :startFoxitPDFeditorPromptDialerMode
 call :banner
@@ -121980,8 +122396,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoxitPDFeditorPromptDialerMode
 :menuFoxitPDFeditorPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122021,8 +122437,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startSumatraPDFreaderPrompt1
 :startSumatraPDFreaderPrompt2
 call :banner
@@ -122033,8 +122449,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startSumatraPDFreaderPrompt2
 :startSumatraPDFreaderPromptSubDialerMode
 call :banner
@@ -122045,8 +122461,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startSumatraPDFreaderPromptSubDialerMode
 :startSumatraPDFreaderPromptDialerMode
 call :banner
@@ -122057,8 +122473,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startSumatraPDFreaderPromptDialerMode
 :menuSumatraPDFreaderPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122098,8 +122514,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startJoplinPrompt
 :startJoplinPromptDialerMode
 call :banner
@@ -122110,8 +122526,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startJoplinPromptDialerMode
 :menuJoplinPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122154,8 +122570,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLibreOfficeAndONLYOFFICEprompt
 :startLibreOfficeAndONLYOFFICEpromptDialerMode
 call :banner
@@ -122169,8 +122585,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLibreOfficeAndONLYOFFICEpromptDialerMode
 :menuLibreOfficeAndONLYOFFICEprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122218,8 +122634,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLibreOfficePrompt1
 :startLibreOfficePrompt2
 call :banner
@@ -122230,8 +122646,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLibreOfficePrompt2
 :startLibreOfficePromptSubDialerMode
 call :banner
@@ -122242,8 +122658,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLibreOfficePromptSubDialerMode
 :startLibreOfficePromptDialerMode
 call :banner
@@ -122254,8 +122670,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLibreOfficePromptDialerMode
 :menuLibreOfficePrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122296,8 +122712,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEprompt1
 :startONLYOFFICEprompt2
 call :banner
@@ -122309,8 +122725,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEprompt2
 :startONLYOFFICEpromptSubDialerMode
 call :banner
@@ -122322,8 +122738,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEpromptSubDialerMode
 :startONLYOFFICEpromptDialerMode
 call :banner
@@ -122335,8 +122751,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEpromptDialerMode
 :menuONLYOFFICEprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122378,8 +122794,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEinstallerPromptA
 :startONLYOFFICEinstallerPromptB
 call :banner
@@ -122390,8 +122806,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEinstallerPromptB
 :startONLYOFFICEinstallerPromptC
 call :banner
@@ -122402,8 +122818,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEinstallerPromptC
 :startONLYOFFICEinstallerPromptD
 call :banner
@@ -122414,8 +122830,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEinstallerPromptD
 :startONLYOFFICEinstallerPrompt1
 call :banner
@@ -122426,8 +122842,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEinstallerPrompt1
 :startONLYOFFICEinstallerPrompt2
 call :banner
@@ -122438,8 +122854,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEinstallerPrompt2
 :startONLYOFFICEinstallerPromptSubDialerMode
 call :banner
@@ -122450,8 +122866,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEinstallerPromptSubDialerMode
 :startONLYOFFICEinstallerPromptDialerMode
 call :banner
@@ -122462,8 +122878,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startONLYOFFICEinstallerPromptDialerMode
 :menuONLYOFFICEinstallerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122501,8 +122917,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNAPS2Prompt
 :startNAPS2PromptDialerMode
 call :banner
@@ -122513,8 +122929,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNAPS2PromptDialerMode
 :menuNAPS2Prompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122554,8 +122970,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startObsidianPrompt
 :startObsidianPromptDialerMode
 call :banner
@@ -122566,8 +122982,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startObsidianPromptDialerMode
 :menuObsidianPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122614,8 +123030,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFtoolsPrompt
 :startPDFtoolsPromptDialerMode
 call :banner
@@ -122633,8 +123049,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFtoolsPromptDialerMode
 :menuPDFtoolsPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122715,8 +123131,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorPrompt1
 :startPDF24CreatorPrompt2
 call :banner
@@ -122730,8 +123146,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorPrompt2
 :startPDF24CreatorPromptSubDialerMode
 call :banner
@@ -122745,8 +123161,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorPromptSubDialerMode
 :startPDF24CreatorPromptDialerMode
 call :banner
@@ -122760,8 +123176,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorPromptDialerMode
 :menuPDF24CreatorPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122823,8 +123239,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunAdminPromptA
 :startPDF24CreatorRunAdminPromptB
 call :banner
@@ -122835,8 +123251,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunAdminPromptB
 :startPDF24CreatorRunAdminPromptC
 call :banner
@@ -122847,8 +123263,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunAdminPromptC
 :startPDF24CreatorRunAdminPromptD
 call :banner
@@ -122859,8 +123275,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunAdminPromptD
 :startPDF24CreatorRunAdminPrompt1
 call :banner
@@ -122871,8 +123287,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunAdminPrompt1
 :startPDF24CreatorRunAdminPrompt2
 call :banner
@@ -122883,8 +123299,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunAdminPrompt2
 :startPDF24CreatorRunAdminPromptSubDialerMode
 call :banner
@@ -122895,8 +123311,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunAdminPromptSubDialerMode
 :startPDF24CreatorRunAdminPromptDialerMode
 call :banner
@@ -122907,8 +123323,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunAdminPromptDialerMode
 :menuPDF24CreatorRunAdminPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -122966,8 +123382,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunPromptA
 :startPDF24CreatorRunPromptB
 call :banner
@@ -122978,8 +123394,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunPromptB
 :startPDF24CreatorRunPromptC
 call :banner
@@ -122990,8 +123406,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunPromptC
 :startPDF24CreatorRunPromptD
 call :banner
@@ -123002,8 +123418,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunPromptD
 :startPDF24CreatorRunPrompt1
 call :banner
@@ -123014,8 +123430,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunPrompt1
 :startPDF24CreatorRunPrompt2
 call :banner
@@ -123026,8 +123442,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunPrompt2
 :startPDF24CreatorRunPromptSubDialerMode
 call :banner
@@ -123038,8 +123454,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunPromptSubDialerMode
 :startPDF24CreatorRunPromptDialerMode
 call :banner
@@ -123050,8 +123466,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorRunPromptDialerMode
 :menuPDF24CreatorRunPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -123109,8 +123525,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorInstallPromptA
 :startPDF24CreatorInstallPromptB
 call :banner
@@ -123121,8 +123537,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorInstallPromptB
 :startPDF24CreatorInstallPromptC
 call :banner
@@ -123133,8 +123549,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorInstallPromptC
 :startPDF24CreatorInstallPromptD
 call :banner
@@ -123145,8 +123561,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorInstallPromptD
 :startPDF24CreatorInstallPrompt1
 call :banner
@@ -123157,8 +123573,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorInstallPrompt1
 :startPDF24CreatorInstallPrompt2
 call :banner
@@ -123169,8 +123585,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorInstallPrompt2
 :startPDF24CreatorInstallPromptSubDialerMode
 call :banner
@@ -123181,8 +123597,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorInstallPromptSubDialerMode
 :startPDF24CreatorInstallPromptDialerMode
 call :banner
@@ -123193,8 +123609,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDF24CreatorInstallPromptDialerMode
 :menuPDF24CreatorInstallPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -123232,8 +123648,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFgearPrompt1
 :startPDFgearPrompt2
 call :banner
@@ -123244,8 +123660,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFgearPrompt2
 :startPDFgearPromptSubDialerMode
 call :banner
@@ -123256,8 +123672,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFgearPromptSubDialerMode
 :startPDFgearPromptDialerMode
 call :banner
@@ -123268,8 +123684,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFgearPromptDialerMode
 :menuPDFgearPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -123309,8 +123725,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFsamPrompt1
 :startPDFsamPrompt2
 call :banner
@@ -123321,8 +123737,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFsamPrompt2
 :startPDFsamPromptSubDialerMode
 call :banner
@@ -123333,8 +123749,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFsamPromptSubDialerMode
 :startPDFsamPromptDialerMode
 call :banner
@@ -123345,8 +123761,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFsamPromptDialerMode
 :menuPDFsamPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -123386,8 +123802,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFXChangeEditorPrompt1
 :startPDFXChangeEditorPrompt2
 call :banner
@@ -123398,8 +123814,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFXChangeEditorPrompt2
 :startPDFXChangeEditorPromptSubDialerMode
 call :banner
@@ -123410,8 +123826,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFXChangeEditorPromptSubDialerMode
 :startPDFXChangeEditorPromptDialerMode
 call :banner
@@ -123422,8 +123838,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPDFXChangeEditorPromptDialerMode
 :menuPDFXChangeEditorPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -123466,8 +123882,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startQOwnNotesXournalPlusPlusAndZoteroPrompt
 :startQOwnNotesXournalPlusPlusAndZoteroPromptDialerMode
 call :banner
@@ -123481,8 +123897,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startQOwnNotesXournalPlusPlusAndZoteroPromptDialerMode
 :menuQOwnNotesXournalPlusPlusAndZoteroPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -123531,8 +123947,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startQOwnNotesPrompt1
 :startQOwnNotesPrompt2
 call :banner
@@ -123543,8 +123959,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startQOwnNotesPrompt2
 :startQOwnNotesPromptSubDialerMode
 call :banner
@@ -123555,8 +123971,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startQOwnNotesPromptSubDialerMode
 :startQOwnNotesPromptDialerMode
 call :banner
@@ -123567,8 +123983,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startQOwnNotesPromptDialerMode
 :menuQOwnNotesPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -123606,8 +124022,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startXournalPlusPlusPrompt1
 :startXournalPlusPlusPrompt2
 call :banner
@@ -123618,8 +124034,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startXournalPlusPlusPrompt2
 :startXournalPlusPlusPromptSubDialerMode
 call :banner
@@ -123630,8 +124046,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startXournalPlusPlusPromptSubDialerMode
 :startXournalPlusPlusPromptDialerMode
 call :banner
@@ -123642,8 +124058,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startXournalPlusPlusPromptDialerMode
 :menuXournalPlusPlusPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -123683,8 +124099,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startZoteroPrompt1
 :startZoteroPrompt2
 call :banner
@@ -123695,8 +124111,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startZoteroPrompt2
 :startZoteroPromptSubDialerMode
 call :banner
@@ -123707,8 +124123,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startZoteroPromptSubDialerMode
 :startZoteroPromptDialerMode
 call :banner
@@ -123719,8 +124135,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startZoteroPromptDialerMode
 :menuZoteroPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -123760,8 +124176,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDISMToolsPrompt
 :startDISMToolsPromptDialerMode
 call :banner
@@ -123772,8 +124188,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDISMToolsPromptDialerMode
 :menuDISMToolsPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -123813,8 +124229,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNuGetPrompt
 :startNuGetPromptDialerMode
 call :banner
@@ -123825,8 +124241,8 @@ if /I %input% EQU -+ cls&goto startSectionC
 if /I %input% EQU +- cls&goto startSectionC
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNuGetPromptDialerMode
 :menuNuGetPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -123976,8 +124392,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCemuAndPrismLauncherPrompt
 :startCemuAndPrismLauncherPromptDialerMode
 call :banner
@@ -123990,8 +124406,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCemuAndPrismLauncherPromptDialerMode
 :menuCemuAndPrismLauncherPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124035,8 +124451,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCemuPrompt1
 :startCemuPrompt2
 call :banner
@@ -124047,8 +124463,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCemuPrompt2
 :startCemuPromptSubDialerMode
 call :banner
@@ -124059,8 +124475,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCemuPromptSubDialerMode
 :startCemuPromptDialerMode
 call :banner
@@ -124071,8 +124487,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCemuPromptDialerMode
 :menuCemuPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124110,8 +124526,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPrismLauncherPrompt1
 :startPrismLauncherPrompt2
 call :banner
@@ -124122,8 +124538,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPrismLauncherPrompt2
 :startPrismLauncherPromptSubDialerMode
 call :banner
@@ -124134,8 +124550,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPrismLauncherPromptSubDialerMode
 :startPrismLauncherPromptDialerMode
 call :banner
@@ -124146,8 +124562,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPrismLauncherPromptDialerMode
 :menuPrismLauncherPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124187,8 +124603,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEmulationStationPrompt
 :startEmulationStationPromptDialerMode
 call :banner
@@ -124199,8 +124615,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEmulationStationPromptDialerMode
 :menuEmulationStationPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124240,8 +124656,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startGeForceNOWPrompt
 :startGeForceNOWPromptDialerMode
 call :banner
@@ -124252,8 +124668,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startGeForceNOWPromptDialerMode
 :menuGeForceNOWPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124295,8 +124711,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHeroicRockstarPrompt
 :startHeroicRockstarPromptDialerMode
 call :banner
@@ -124309,8 +124725,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHeroicRockstarPromptDialerMode
 :menuHeroicRockstarPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124356,8 +124772,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHeroicGamesPrompt1
 :startHeroicGamesPrompt2
 call :banner
@@ -124368,8 +124784,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHeroicGamesPrompt2
 :startHeroicGamesPromptSubDialerMode
 call :banner
@@ -124380,8 +124796,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHeroicGamesPromptSubDialerMode
 :startHeroicGamesPromptDialerMode
 call :banner
@@ -124392,8 +124808,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHeroicGamesPromptDialerMode
 :menuHeroicGamesPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124433,8 +124849,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRockstarGamesPrompt1
 :startRockstarGamesPrompt2
 call :banner
@@ -124445,8 +124861,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRockstarGamesPrompt2
 :startRockstarGamesPromptSubDialerMode
 call :banner
@@ -124457,8 +124873,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRockstarGamesPromptSubDialerMode
 :startRockstarGamesPromptDialerMode
 call :banner
@@ -124469,8 +124885,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRockstarGamesPromptDialerMode
 :menuRockstarGamesPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124510,8 +124926,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startItchIOprompt
 :startItchIOpromptDialerMode
 call :banner
@@ -124522,8 +124938,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startItchIOpromptDialerMode
 :menuItchIOprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124563,8 +124979,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startModrinthPrompt
 :startModrinthPromptDialerMode
 call :banner
@@ -124575,8 +124991,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startModrinthPromptDialerMode
 :menuModrinthPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124618,8 +125034,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOverwolfAndPlaynitePrompt
 :startOverwolfAndPlaynitePromptDialerMode
 call :banner
@@ -124632,8 +125048,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOverwolfAndPlaynitePromptDialerMode
 :menuOverwolfAndPlaynitePrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124679,8 +125095,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOverwolfPrompt1
 :startOverwolfPrompt2
 call :banner
@@ -124691,8 +125107,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOverwolfPrompt2
 :startOverwolfPromptSubDialerMode
 call :banner
@@ -124703,8 +125119,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOverwolfPromptSubDialerMode
 :startOverwolfPromptDialerMode
 call :banner
@@ -124715,8 +125131,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOverwolfPromptDialerMode
 :menuOverwolfPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124756,8 +125172,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlaynitePrompt1
 :startPlaynitePrompt2
 call :banner
@@ -124768,8 +125184,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlaynitePrompt2
 :startPlaynitePromptSubDialerMode
 call :banner
@@ -124780,8 +125196,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlaynitePromptSubDialerMode
 :startPlaynitePromptDialerMode
 call :banner
@@ -124792,8 +125208,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlaynitePromptDialerMode
 :menuPlaynitePrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124835,8 +125251,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRobloxPrompt
 :startRobloxPromptDialerMode
 call :banner
@@ -124849,8 +125265,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRobloxPromptDialerMode
 :menuRobloxPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124894,8 +125310,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRobloxRunAdminPrompt1
 :startRobloxRunAdminPrompt2
 call :banner
@@ -124906,8 +125322,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRobloxRunAdminPrompt2
 :startRobloxRunAdminPromptSubDialerMode
 call :banner
@@ -124918,8 +125334,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRobloxRunAdminPromptSubDialerMode
 :startRobloxRunAdminPromptDialerMode
 call :banner
@@ -124930,8 +125346,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRobloxRunAdminPromptDialerMode
 :menuRobloxRunAdminPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -124969,8 +125385,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRobloxRunPrompt1
 :startRobloxRunPrompt2
 call :banner
@@ -124981,8 +125397,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRobloxRunPrompt2
 :startRobloxRunPromptSubDialerMode
 call :banner
@@ -124993,8 +125409,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRobloxRunPromptSubDialerMode
 :startRobloxRunPromptDialerMode
 call :banner
@@ -125005,8 +125421,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRobloxRunPromptDialerMode
 :menuRobloxRunPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125044,8 +125460,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startVirtualDesktopStreamerPrompt
 :startVirtualDesktopStreamerPromptDialerMode
 call :banner
@@ -125056,8 +125472,8 @@ if /I %input% EQU -+ cls&goto startSectionD
 if /I %input% EQU +- cls&goto startSectionD
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startVirtualDesktopStreamerPromptDialerMode
 :menuVirtualDesktopStreamerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125214,8 +125630,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAIMPandGIMPprompt
 :startAIMPandGIMPpromptDialerMode
 call :banner
@@ -125228,8 +125644,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAIMPandGIMPpromptDialerMode
 :menuAIMPandGIMPprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125275,8 +125691,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAIMPprompt1
 :startAIMPprompt2
 call :banner
@@ -125287,8 +125703,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAIMPprompt2
 :startAIMPpromptSubDialerMode
 call :banner
@@ -125299,8 +125715,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAIMPpromptSubDialerMode
 :startAIMPpromptDialerMode
 call :banner
@@ -125311,8 +125727,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAIMPpromptDialerMode
 :menuAIMPprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125352,8 +125768,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startGIMPprompt1
 :startGIMPprompt2
 call :banner
@@ -125364,8 +125780,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startGIMPprompt2
 :startGIMPpromptSubDialerMode
 call :banner
@@ -125376,8 +125792,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startGIMPpromptSubDialerMode
 :startGIMPpromptDialerMode
 call :banner
@@ -125388,8 +125804,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startGIMPpromptDialerMode
 :menuGIMPprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125430,8 +125846,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAudacityPrompt
 :startAudacityPromptDialerMode
 call :banner
@@ -125443,8 +125859,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAudacityPromptDialerMode
 :menuAudacityPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125486,8 +125902,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAudacityInstallPrompt1
 :startAudacityInstallPrompt2
 call :banner
@@ -125498,8 +125914,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAudacityInstallPrompt2
 :startAudacityInstallPromptSubDialerMode
 call :banner
@@ -125510,8 +125926,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAudacityInstallPromptSubDialerMode
 :startAudacityInstallPromptDialerMode
 call :banner
@@ -125522,8 +125938,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAudacityInstallPromptDialerMode
 :menuAudacityInstallPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125563,8 +125979,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoobar2000andNOMACSprompt
 :startFoobar2000andNOMACSpromptDialerMode
 call :banner
@@ -125577,8 +125993,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoobar2000andNOMACSpromptDialerMode
 :menuFoobar2000andNOMACSprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125624,8 +126040,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoobar2000Prompt1
 :startFoobar2000Prompt2
 call :banner
@@ -125636,8 +126052,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoobar2000Prompt2
 :startFoobar2000PromptSubDialerMode
 call :banner
@@ -125648,8 +126064,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoobar2000PromptSubDialerMode
 :startFoobar2000PromptDialerMode
 call :banner
@@ -125660,8 +126076,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFoobar2000PromptDialerMode
 :menuFoobar2000Prompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125701,8 +126117,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNOMACSprompt1
 :startNOMACSprompt2
 call :banner
@@ -125713,8 +126129,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNOMACSprompt2
 :startNOMACSpromptSubDialerMode
 call :banner
@@ -125725,8 +126141,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNOMACSpromptSubDialerMode
 :startNOMACSpromptDialerMode
 call :banner
@@ -125737,8 +126153,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNOMACSpromptDialerMode
 :menuNOMACSprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125778,8 +126194,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHandBrakePrompt
 :startHandBrakePromptDialerMode
 call :banner
@@ -125790,8 +126206,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHandBrakePromptDialerMode
 :menuHandBrakePrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125831,8 +126247,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startImageGlassPrompt
 :startImageGlassPromptDialerMode
 call :banner
@@ -125843,8 +126259,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startImageGlassPromptDialerMode
 :menuImageGlassPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125885,8 +126301,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startIrfanViewPrompt
 :startIrfanViewPromptDialerMode
 call :banner
@@ -125898,8 +126314,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startIrfanViewPromptDialerMode
 :menuIrfanViewPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -125941,8 +126357,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startIrfanViewInstallPrompt1
 :startIrfanViewInstallPrompt2
 call :banner
@@ -125953,8 +126369,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startIrfanViewInstallPrompt2
 :startIrfanViewInstallPromptSubDialerMode
 call :banner
@@ -125965,8 +126381,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startIrfanViewInstallPromptSubDialerMode
 :startIrfanViewInstallPromptDialerMode
 call :banner
@@ -125977,8 +126393,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startIrfanViewInstallPromptDialerMode
 :menuIrfanViewInstallPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126016,8 +126432,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startKLiteCodecPrompt
 :startKLiteCodecPromptDialerMode
 call :banner
@@ -126028,8 +126444,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startKLiteCodecPromptDialerMode
 :menuKLiteCodecPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126072,8 +126488,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMediaPlayerClassicMPCQTandMPVprompt
 :startMediaPlayerClassicMPCQTandMPVpromptDialerMode
 call :banner
@@ -126087,8 +126503,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMediaPlayerClassicMPCQTandMPVpromptDialerMode
 :menuMediaPlayerClassicMPCQTandMPVprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126137,8 +126553,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMediaPlayerClassicPrompt1
 :startMediaPlayerClassicPrompt2
 call :banner
@@ -126149,8 +126565,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMediaPlayerClassicPrompt2
 :startMediaPlayerClassicPromptSubDialerMode
 call :banner
@@ -126161,8 +126577,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMediaPlayerClassicPromptSubDialerMode
 :startMediaPlayerClassicPromptDialerMode
 call :banner
@@ -126173,8 +126589,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMediaPlayerClassicPromptDialerMode
 :menuMediaPlayerClassicPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126214,8 +126630,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMPCQTprompt1
 :startMPCQTprompt2
 call :banner
@@ -126226,8 +126642,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMPCQTprompt2
 :startMPCQTpromptSubDialerMode
 call :banner
@@ -126238,8 +126654,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMPCQTpromptSubDialerMode
 :startMPCQTpromptDialerMode
 call :banner
@@ -126250,8 +126666,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMPCQTpromptDialerMode
 :menuMPCQTprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126291,8 +126707,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMPVprompt1
 :startMPVprompt2
 call :banner
@@ -126303,8 +126719,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMPVprompt2
 :startMPVpromptSubDialerMode
 call :banner
@@ -126315,8 +126731,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMPVpromptSubDialerMode
 :startMPVpromptDialerMode
 call :banner
@@ -126327,8 +126743,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMPVpromptDialerMode
 :menuMPVprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126366,8 +126782,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startShareXPrompt
 :startShareXPromptDialerMode
 call :banner
@@ -126378,8 +126794,8 @@ if /I %input% EQU -+ cls&goto startSectionE
 if /I %input% EQU +- cls&goto startSectionE
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startShareXPromptDialerMode
 :menuShareXPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126437,13 +126853,13 @@ echo        [38;2;51;255;51m╠═════4) GPU-Z                         
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⣄⡈⠉⠀⠀⢸⡇⠀⠀⠉⠂⠀⣿⣿⣿⣧[0m
 echo        [38;2;0;255;0m╠══════5) HWiNFO                       ⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣷⣤⣀⣸⣧⣠⣤⣴⣶⣾⣿⣿⣿⡿[0m
 echo        [38;2;26;255;26m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇[0m
-echo        [38;2;51;255;51m╠═══════6) gsudo                       ⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉[0m
+echo        [38;2;51;255;51m╠═══════6) gsudo/chisel/dalfox/httpx   ⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠉[0m
 echo        [38;2;77;255;77m║                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉[0m
 echo        [38;2;102;255;102m╠════════7) Display Driver Uninstaller[0m
 echo        [38;2;128;255;128m║[0m
-echo        [38;2;153;255;153m╠═════════8) Ventoy[0m
+echo        [38;2;153;255;153m╠═════════8) Ventoy/gowitness/katana/mitmproxy/nuclei[0m
 echo        [38;2;179;255;179m║[0m
-echo        [38;2;204;255;204m╚╦═════════9) WinSCP[0m
+echo        [38;2;204;255;204m╚╦═════════9) WinSCP/subfinder/trivy/wazuh/yara[0m
 echo        [38;2;230;255;230m ║[0m
 goto :eof
 :menuSectionF
@@ -126459,10 +126875,10 @@ if /I %input% EQU 2 cls&goto startCinebenchPrompt
 if /I %input% EQU 3 cls&goto startCPUZandHWMonitorPrompt
 if /I %input% EQU 4 cls&goto startGPUZPrompt
 if /I %input% EQU 5 cls&goto startHWiNFOprompt
-if /I %input% EQU 6 cls&goto startGSUDOprompt
+if /I %input% EQU 6 cls&goto startGSUDOchiselDalfoxAndHTTPXprompt
 if /I %input% EQU 7 cls&goto startDisplayDriverUninstallerPrompt
-if /I %input% EQU 8 cls&goto startVentoyPrompt
-if /I %input% EQU 9 cls&goto startWinSCPprompt
+if /I %input% EQU 8 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPrompt
+if /I %input% EQU 9 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPrompt
 if /I %input% EQU 1A set input=F1A&if exist Angry_IP_Scanner_A.lnk (start Angry_IP_Scanner_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 1R set input=F1R&if exist Angry_IP_Scanner_R.lnk (start Angry_IP_Scanner_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 1I set input=F1I&if exist Angry_IP_Scanner_I.exe (start Angry_IP_Scanner_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -126479,20 +126895,24 @@ if /I %input% EQU 5A set input=F5A&if exist HWiNFO_A.lnk (start HWiNFO_A.lnk&got
 if /I %input% EQU 5R set input=F5R&if exist HWiNFO_R.lnk (start HWiNFO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 5I set input=F5I&if exist HWiNFO_I.exe (start HWiNFO_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 5O set input=F5O&if exist HWiNFO_O.lnk (start HWiNFO_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 6A set input=F6A&if exist GSUDO_A.lnk (start GSUDO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 6R set input=F6R&if exist GSUDO_R.lnk (start GSUDO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 6I set input=F6I&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 6O set input=F6O&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 6G cls&goto startGSUDOpromptSubDialerMode
+if /I %input% EQU 6C cls&goto startChiselPromptSubDialerMode
+if /I %input% EQU 6D cls&goto startDalfoxPromptSubDialerMode
+if /I %input% EQU 6H cls&goto startHTTPXpromptSubDialerMode
 if /I %input% EQU 7A set input=F7A&if exist DDU_A.lnk (start DDU_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 7R set input=F7R&if exist DDU_R.lnk (start DDU_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 7I set input=F7I&if exist DDU_I.exe (start DDU_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 7O set input=F7O&if exist DDU_O.lnk (start DDU_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 8A set input=F8A&if exist Ventoy_A.lnk (start Ventoy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 8R set input=F8R&if exist Ventoy_R.lnk (start Ventoy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 9A set input=F9A&if exist WinSCP_A.lnk (start WinSCP_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 9R set input=F9R&if exist WinSCP_R.lnk (start WinSCP_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 9I set input=F9I&if exist WinSCP_I.exe (start WinSCP_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU 9O set input=F9O&if exist WinSCP_O.lnk (start WinSCP_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 8V cls&goto startVentoyPromptSubDialerMode
+if /I %input% EQU 8G cls&goto startGowitnessPromptSubDialerMode
+if /I %input% EQU 8K cls&goto startKatanaPromptSubDialerMode
+if /I %input% EQU 8M cls&goto startMitmproxyPromptSubDialerMode
+if /I %input% EQU 8N cls&goto startNucleiPromptSubDialerMode
+if /I %input% EQU 9N cls&goto startWinSCPpromptSubDialerMode
+if /I %input% EQU 9S cls&goto startSubfinderPromptSubDialerMode
+if /I %input% EQU 9T cls&goto startTrivyPromptSubDialerMode
+if /I %input% EQU 9W cls&goto startWazuhPromptSubDialerMode
+if /I %input% EQU 9Y cls&goto startYaraPromptSubDialerMode
 if /I %input% EQU 3CA set input=F3CA&if exist CPU-Z_A.lnk (start CPU-Z_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 3CR set input=F3CR&if exist CPU-Z_R.lnk (start CPU-Z_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 3CI set input=F3CI&if exist CPU-Z_I.exe (start CPU-Z_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -126501,6 +126921,41 @@ if /I %input% EQU 3HA set input=F3HA&if exist HWMonitor_A.lnk (start HWMonitor_A
 if /I %input% EQU 3HR set input=F3HR&if exist HWMonitor_R.lnk (start HWMonitor_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 3HI set input=F3HI&if exist HWMonitor_I.exe (start HWMonitor_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU 3HO set input=F3HO&if exist HWMonitor_O.lnk (start HWMonitor_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 6GA set input=F6GA&if exist GSUDO_A.lnk (start GSUDO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 6GR set input=F6GR&if exist GSUDO_R.lnk (start GSUDO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 6GI set input=F6GI&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 6GO set input=F6GO&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 6CA set input=F6CA&if exist chisel_A.lnk (start chisel_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 6CR set input=F6CR&if exist chisel_R.lnk (start chisel_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 6DA set input=F6DA&if exist dalfox_A.lnk (start dalfox_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 6DR set input=F6DR&if exist dalfox_R.lnk (start dalfox_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 6HA set input=F6HA&if exist httpx_A.lnk (start httpx_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 6HR set input=F6HR&if exist httpx_R.lnk (start httpx_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 8VA set input=F8VA&if exist Ventoy_A.lnk (start Ventoy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 8VR set input=F8VR&if exist Ventoy_R.lnk (start Ventoy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 8GA set input=F8GA&if exist gowitness_A.lnk (start gowitness_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 8GR set input=F8GR&if exist gowitness_R.lnk (start gowitness_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 8KA set input=F8KA&if exist katana_A.lnk (start katana_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 8KR set input=F8KR&if exist katana_R.lnk (start katana_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 8MA set input=F8MA&if exist mitmproxy_A.lnk (start mitmproxy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 8MR set input=F8MR&if exist mitmproxy_R.lnk (start mitmproxy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 8NA set input=F8NA&if exist nuclei_A.lnk (start nuclei_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 8NR set input=F8NR&if exist nuclei_R.lnk (start nuclei_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9NA set input=F9NA&if exist WinSCP_A.lnk (start WinSCP_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9NR set input=F9NR&if exist WinSCP_R.lnk (start WinSCP_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9NI set input=F9NI&if exist WinSCP_I.exe (start WinSCP_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9NO set input=F9NO&if exist WinSCP_O.lnk (start WinSCP_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9SA set input=F9SA&if exist subfinder_A.lnk (start subfinder_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9SR set input=F9SR&if exist subfinder_R.lnk (start subfinder_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9TA set input=F9TA&if exist trivy_A.lnk (start trivy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9TR set input=F9TR&if exist trivy_R.lnk (start trivy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9WA set input=F9WA&if exist wazuh_A.lnk (start wazuh_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9WR set input=F9WR&if exist wazuh_R.lnk (start wazuh_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9WI set input=F9WI&if exist wazuh_I.msi (start wazuh_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9WO set input=F9WO&if exist wazuh_I.msi (start wazuh_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9WS set input=F9WS&if exist wazuh_S.lnk (start wazuh_S.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9YA set input=F9YA&if exist yara_A.lnk (start yara_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU 9YR set input=F9YR&if exist yara_R.lnk (start yara_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
 :startAngryIPscannerPrompt
 call :banner
@@ -126511,8 +126966,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAngryIPscannerPrompt
 :startAngryIPscannerPromptDialerMode
 call :banner
@@ -126523,8 +126978,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startAngryIPscannerPromptDialerMode
 :menuAngryIPscannerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126564,8 +127019,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCinebenchPrompt
 :startCinebenchPromptDialerMode
 call :banner
@@ -126576,8 +127031,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCinebenchPromptDialerMode
 :menuCinebenchPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126617,8 +127072,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCPUZandHWMonitorPrompt
 :startCPUZandHWMonitorPromptDialerMode
 call :banner
@@ -126631,8 +127086,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCPUZandHWMonitorPromptDialerMode
 :menuCPUZandHWMonitorPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126678,8 +127133,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCPUZprompt1
 :startCPUZprompt2
 call :banner
@@ -126690,8 +127145,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCPUZprompt2
 :startCPUZpromptSubDialerMode
 call :banner
@@ -126702,8 +127157,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCPUZpromptSubDialerMode
 :startCPUZpromptDialerMode
 call :banner
@@ -126714,8 +127169,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCPUZpromptDialerMode
 :menuCPUZprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126755,8 +127210,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHWMonitorPrompt1
 :startHWMonitorPrompt2
 call :banner
@@ -126767,8 +127222,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHWMonitorPrompt2
 :startHWMonitorPromptSubDialerMode
 call :banner
@@ -126779,8 +127234,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHWMonitorPromptSubDialerMode
 :startHWMonitorPromptDialerMode
 call :banner
@@ -126791,8 +127246,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHWMonitorPromptDialerMode
 :menuHWMonitorPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126832,8 +127287,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startGPUZPrompt
 :startGPUZPromptDialerMode
 call :banner
@@ -126844,8 +127299,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startGPUZPromptDialerMode
 :menuGPUZPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126885,8 +127340,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHWiNFOprompt
 :startHWiNFOpromptDialerMode
 call :banner
@@ -126897,8 +127352,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHWiNFOpromptDialerMode
 :menuHWiNFOprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126929,7 +127384,102 @@ if /I %input% EQU R set input=F5R&if exist HWiNFO_R.lnk (start HWiNFO_R.lnk&goto
 if /I %input% EQU I set input=F5I&if exist HWiNFO_I.exe (start HWiNFO_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU O set input=F5O&if exist HWiNFO_O.lnk (start HWiNFO_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
-:startGSUDOprompt
+:startGSUDOchiselDalfoxAndHTTPXprompt
+call :banner
+call :menuGSUDOchiselDalfoxAndHTTPXprompt
+call :menuGSUDOchiselDalfoxAndHTTPX
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU G cls&goto startGSUDOprompt1
+if /I %input% EQU C cls&goto startChiselPrompt1
+if /I %input% EQU D cls&goto startDalfoxPrompt1
+if /I %input% EQU H cls&goto startHTTPXprompt1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startGSUDOchiselDalfoxAndHTTPXprompt
+:startGSUDOchiselDalfoxAndHTTPXpromptDialerMode
+call :banner
+call :menuGSUDOchiselDalfoxAndHTTPXprompt
+call :menuGSUDOchiselDalfoxAndHTTPX
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU G cls&goto startGSUDOprompt2
+if /I %input% EQU C cls&goto startChiselPrompt2
+if /I %input% EQU D cls&goto startDalfoxPrompt2
+if /I %input% EQU H cls&goto startHTTPXprompt2
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startGSUDOchiselDalfoxAndHTTPXpromptDialerMode
+:menuGSUDOchiselDalfoxAndHTTPXprompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Depends
+echo     Software Type: Depends
+echo          Category: Freeware
+echo      License Type: MIT License
+echo           Website: Depends
+echo  Founded/Released: Depends
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: GSUDO_R.lnk, GSUDO_I.msi, chisel_R.lnk, dalfox_R.lnk, httpx_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter for GSUDO/chisel/dalfox/httpx ("G/C/D/H"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuGSUDOchiselDalfoxAndHTTPX
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU G goto :eof
+if /I %input% EQU C goto :eof
+if /I %input% EQU D goto :eof
+if /I %input% EQU H goto :eof
+if /I %input% EQU GA set input=F6GA&if exist GSUDO_A.lnk (start GSUDO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU GR set input=F6GR&if exist GSUDO_R.lnk (start GSUDO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU GI set input=F6GI&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU GO set input=F6GO&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU CA set input=F6CA&if exist chisel_A.lnk (start chisel_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU CR set input=F6CR&if exist chisel_R.lnk (start chisel_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DA set input=F6DA&if exist dalfox_A.lnk (start dalfox_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DR set input=F6DR&if exist dalfox_R.lnk (start dalfox_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HA set input=F6HA&if exist httpx_A.lnk (start httpx_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU HR set input=F6HR&if exist httpx_R.lnk (start httpx_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startGSUDOprompt1
+call :banner
+call :menuGSUDOprompt
+call :menuGSUDO
+if /I %input% EQU 0 cls&goto startGSUDOchiselDalfoxAndHTTPXprompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startGSUDOprompt1
+:startGSUDOprompt2
+call :banner
+call :menuGSUDOprompt
+call :menuGSUDO
+if /I %input% EQU 0 cls&goto startGSUDOchiselDalfoxAndHTTPXpromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startGSUDOprompt2
+:startGSUDOpromptSubDialerMode
 call :banner
 call :menuGSUDOprompt
 call :menuGSUDO
@@ -126938,9 +127488,9 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
-cls&goto startGSUDOprompt
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startGSUDOpromptSubDialerMode
 :startGSUDOpromptDialerMode
 call :banner
 call :menuGSUDOprompt
@@ -126950,8 +127500,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startGSUDOpromptDialerMode
 :menuGSUDOprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -126977,10 +127527,235 @@ goto :eof
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=F6A&if exist GSUDO_A.lnk (start GSUDO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU R set input=F6R&if exist GSUDO_R.lnk (start GSUDO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU I set input=F6I&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU O set input=F6O&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU A set input=F6GA&if exist GSUDO_A.lnk (start GSUDO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F6GR&if exist GSUDO_R.lnk (start GSUDO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU I set input=F6GI&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU O set input=F6GO&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startChiselPrompt1
+call :banner
+call :menuChiselPrompt
+call :menuChisel
+if /I %input% EQU 0 cls&goto startGSUDOchiselDalfoxAndHTTPXprompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startChiselPrompt1
+:startChiselPrompt2
+call :banner
+call :menuChiselPrompt
+call :menuChisel
+if /I %input% EQU 0 cls&goto startGSUDOchiselDalfoxAndHTTPXpromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startChiselPrompt2
+:startChiselPromptSubDialerMode
+call :banner
+call :menuChiselPrompt
+call :menuChisel
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startChiselPromptSubDialerMode
+:startChiselPromptDialerMode
+call :banner
+call :menuChiselPrompt
+call :menuChisel
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startChiselPromptDialerMode
+:menuChiselPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Jaime Pillora (jpillora)
+echo     Software Type: Fast TCP/UDP Tunnel Transported over HTTP and Secured via SSH
+echo          Category: Freeware
+echo      License Type: MIT License
+echo           Website: https://github.com/jpillora/chisel/
+echo  Founded/Released: 03/16/2015
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: chisel_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run chisel ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuChisel
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=F6CA&if exist chisel_A.lnk (start chisel_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F6CR&if exist chisel_R.lnk (start chisel_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startDalfoxPrompt1
+call :banner
+call :menuDalfoxPrompt
+call :menuDalfox
+if /I %input% EQU 0 cls&goto startGSUDOchiselDalfoxAndHTTPXprompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startDalfoxPrompt1
+:startDalfoxPrompt2
+call :banner
+call :menuDalfoxPrompt
+call :menuDalfox
+if /I %input% EQU 0 cls&goto startGSUDOchiselDalfoxAndHTTPXpromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startDalfoxPrompt2
+:startDalfoxPromptSubDialerMode
+call :banner
+call :menuDalfoxPrompt
+call :menuDalfox
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startDalfoxPromptSubDialerMode
+:startDalfoxPromptDialerMode
+call :banner
+call :menuDalfoxPrompt
+call :menuDalfox
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startDalfoxPromptDialerMode
+:menuDalfoxPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Hyun Hwan Lee [현환이] (hahwul)
+echo     Software Type: XSS Scanner
+echo          Category: Freeware
+echo      License Type: MIT License
+echo           Website: https://dalfox.hahwul.com/; GitHub: https://github.com/hahwul/dalfox/
+echo  Founded/Released: 08/02/2020
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: dalfox_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run dalfox ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuDalfox
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=F6DA&if exist dalfox_A.lnk (start dalfox_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F6DR&if exist dalfox_R.lnk (start dalfox_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startHTTPXprompt1
+call :banner
+call :menuHTTPXprompt
+call :menuHTTPX
+if /I %input% EQU 0 cls&goto startGSUDOchiselDalfoxAndHTTPXprompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startHTTPXprompt1
+:startHTTPXprompt2
+call :banner
+call :menuHTTPXprompt
+call :menuHTTPX
+if /I %input% EQU 0 cls&goto startGSUDOchiselDalfoxAndHTTPXpromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startHTTPXprompt2
+:startHTTPXpromptSubDialerMode
+call :banner
+call :menuHTTPXprompt
+call :menuHTTPX
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startHTTPXpromptSubDialerMode
+:startHTTPXpromptDialerMode
+call :banner
+call :menuHTTPXprompt
+call :menuHTTPX
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startHTTPXpromptDialerMode
+:menuHTTPXprompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: ProjectDiscovery
+echo     Software Type: Fast, Multi-Purpose HTTP Toolkit written in Go
+echo          Category: Freeware
+echo      License Type: MIT License
+echo          Websites: https://projectdiscovery.io/; https://docs.projectdiscovery.io/opensource/httpx/overview/
+echo            GitHub: https://github.com/projectdiscovery/httpx/
+echo  Founded/Released: 06/15/2020
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: httpx_R.lnk
+echo   Additional Info: This is not the Python version of HTTPX by "encode". Other Link: https://www.python-httpx.org/
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run httpx ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuHTTPX
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=F6HA&if exist httpx_A.lnk (start httpx_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F6HR&if exist httpx_R.lnk (start httpx_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
 :startDisplayDriverUninstallerPrompt
 call :banner
@@ -126991,8 +127766,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDisplayDriverUninstallerPrompt
 :startDisplayDriverUninstallerPromptDialerMode
 call :banner
@@ -127003,8 +127778,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDisplayDriverUninstallerPromptDialerMode
 :menuDisplayDriverUninstallerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127035,7 +127810,105 @@ if /I %input% EQU R set input=F7R&if exist DDU_R.lnk (start DDU_R.lnk&goto start
 if /I %input% EQU I set input=F7I&if exist DDU_I.exe (start DDU_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU O set input=F7O&if exist DDU_O.lnk (start DDU_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
-:startVentoyPrompt
+:startVentoyGowitnessKatanaMitmproxyAndNucleiPrompt
+call :banner
+call :menuVentoyGowitnessKatanaMitmproxyAndNucleiPrompt
+call :menuVentoyGowitnessKatanaMitmproxyAndNuclei
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU V cls&goto startVentoyPrompt1
+if /I %input% EQU G cls&goto startGowitnessPrompt1
+if /I %input% EQU K cls&goto startKatanaPrompt1
+if /I %input% EQU M cls&goto startMitmproxyPrompt1
+if /I %input% EQU N cls&goto startNucleiPrompt1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPrompt
+:startVentoyGowitnessKatanaMitmproxyAndNucleiPromptDialerMode
+call :banner
+call :menuVentoyGowitnessKatanaMitmproxyAndNucleiPrompt
+call :menuVentoyGowitnessKatanaMitmproxyAndNuclei
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU V cls&goto startVentoyPrompt2
+if /I %input% EQU G cls&goto startGowitnessPrompt2
+if /I %input% EQU K cls&goto startKatanaPrompt2
+if /I %input% EQU M cls&goto startMitmproxyPrompt2
+if /I %input% EQU N cls&goto startNucleiPrompt2
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPromptDialerMode
+:menuVentoyGowitnessKatanaMitmproxyAndNucleiPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Depends
+echo     Software Type: Depends
+echo          Category: Freeware
+echo      License Type: Depends
+echo           Website: Depends
+echo  Founded/Released: Depends
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: Ventoy_R.lnk, gowitness_R.lnk, katana_R.lnk, mitmproxy_R.lnk, nuclei_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter for Ventoy/gowitness/katana/mitmproxy/nuclei ("V/G/K/M/N"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuVentoyGowitnessKatanaMitmproxyAndNuclei
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU V goto :eof
+if /I %input% EQU G goto :eof
+if /I %input% EQU K goto :eof
+if /I %input% EQU M goto :eof
+if /I %input% EQU N goto :eof
+if /I %input% EQU VA set input=F8VA&if exist Ventoy_A.lnk (start Ventoy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU VR set input=F8VR&if exist Ventoy_R.lnk (start Ventoy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU GA set input=F8GA&if exist gowitness_A.lnk (start gowitness_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU GR set input=F8GR&if exist gowitness_R.lnk (start gowitness_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU KA set input=F8KA&if exist katana_A.lnk (start katana_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU KR set input=F8KR&if exist katana_R.lnk (start katana_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU MA set input=F8MA&if exist mitmproxy_A.lnk (start mitmproxy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU MR set input=F8MR&if exist mitmproxy_R.lnk (start mitmproxy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU NA set input=F8NA&if exist nuclei_A.lnk (start nuclei_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU NR set input=F8NR&if exist nuclei_R.lnk (start nuclei_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startVentoyPrompt1
+call :banner
+call :menuVentoyPrompt
+call :menuVentoy
+if /I %input% EQU 0 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPrompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startVentoyPrompt1
+:startVentoyPrompt2
+call :banner
+call :menuVentoyPrompt
+call :menuVentoy
+if /I %input% EQU 0 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startVentoyPrompt2
+:startVentoyPromptSubDialerMode
 call :banner
 call :menuVentoyPrompt
 call :menuVentoy
@@ -127044,9 +127917,9 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
-cls&goto startVentoyPrompt
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startVentoyPromptSubDialerMode
 :startVentoyPromptDialerMode
 call :banner
 call :menuVentoyPrompt
@@ -127056,8 +127929,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startVentoyPromptDialerMode
 :menuVentoyPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127083,10 +127956,413 @@ goto :eof
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=F8A&if exist Ventoy_A.lnk (start Ventoy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU R set input=F8R&if exist Ventoy_R.lnk (start Ventoy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU A set input=F8VA&if exist Ventoy_A.lnk (start Ventoy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F8VR&if exist Ventoy_R.lnk (start Ventoy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
-:startWinSCPprompt
+:startGowitnessPrompt1
+call :banner
+call :menuGowitnessPrompt
+call :menuGowitness
+if /I %input% EQU 0 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPrompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startGowitnessPrompt1
+:startGowitnessPrompt2
+call :banner
+call :menuGowitnessPrompt
+call :menuGowitness
+if /I %input% EQU 0 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startGowitnessPrompt2
+:startGowitnessPromptSubDialerMode
+call :banner
+call :menuGowitnessPrompt
+call :menuGowitness
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startGowitnessPromptSubDialerMode
+:startGowitnessPromptDialerMode
+call :banner
+call :menuGowitnessPrompt
+call :menuGowitness
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startGowitnessPromptDialerMode
+:menuGowitnessPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Leon Jacobs/SensePost (part of Orange Cyberdefense)
+echo     Software Type: Web Screenshot Utility written in Go
+echo          Category: Freeware
+echo      License Type: GNU GPL-3.0
+echo           Website: https://github.com/sensepost/gowitness/
+echo  Founded/Released: 11/2017
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: gowitness_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run gowitness ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuGowitness
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=F8GA&if exist gowitness_A.lnk (start gowitness_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F8GR&if exist gowitness_R.lnk (start gowitness_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startKatanaPrompt1
+call :banner
+call :menuKatanaPrompt
+call :menuKatana
+if /I %input% EQU 0 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPrompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startKatanaPrompt1
+:startKatanaPrompt2
+call :banner
+call :menuKatanaPrompt
+call :menuKatana
+if /I %input% EQU 0 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startKatanaPrompt2
+:startKatanaPromptSubDialerMode
+call :banner
+call :menuKatanaPrompt
+call :menuKatana
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startKatanaPromptSubDialerMode
+:startKatanaPromptDialerMode
+call :banner
+call :menuKatanaPrompt
+call :menuKatana
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startKatanaPromptDialerMode
+:menuKatanaPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: ProjectDiscovery
+echo     Software Type: Next-Generation CLI Web Crawling and Spidering Framework written in Go
+echo          Category: Freeware
+echo      License Type: MIT License
+echo          Websites: https://projectdiscovery.io/; https://github.com/projectdiscovery/katana/
+echo  Founded/Released: 11/07/2022
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: katana_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run katana ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuKatana
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=F8KA&if exist katana_A.lnk (start katana_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F8KR&if exist katana_R.lnk (start katana_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startMitmproxyPrompt1
+call :banner
+call :menuMitmproxyPrompt
+call :menuMitmproxy
+if /I %input% EQU 0 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPrompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startMitmproxyPrompt1
+:startMitmproxyPrompt2
+call :banner
+call :menuMitmproxyPrompt
+call :menuMitmproxy
+if /I %input% EQU 0 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startMitmproxyPrompt2
+:startMitmproxyPromptSubDialerMode
+call :banner
+call :menuMitmproxyPrompt
+call :menuMitmproxy
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startMitmproxyPromptSubDialerMode
+:startMitmproxyPromptDialerMode
+call :banner
+call :menuMitmproxyPrompt
+call :menuMitmproxy
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startMitmproxyPromptDialerMode
+:menuMitmproxyPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Aldo Cortesi; Co-authors: Maximilian Hils and Thomas Kriechbaumer
+echo     Software Type: Interactive HTTPS Proxy
+echo          Category: Freeware
+echo      License Type: MIT License
+echo          Websites: https://www.mitmproxy.org/; https://docs.mitmproxy.org/stable/overview/installation/
+echo            GitHub: https://github.com/mitmproxy/mitmproxy/
+echo  Founded/Released: 2010
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: mitmproxy_R.lnk
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run mitmproxy ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuMitmproxy
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=F8MA&if exist mitmproxy_A.lnk (start mitmproxy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F8MR&if exist mitmproxy_R.lnk (start mitmproxy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startNucleiPrompt1
+call :banner
+call :menuNucleiPrompt
+call :menuNuclei
+if /I %input% EQU 0 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPrompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startNucleiPrompt1
+:startNucleiPrompt2
+call :banner
+call :menuNucleiPrompt
+call :menuNuclei
+if /I %input% EQU 0 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startNucleiPrompt2
+:startNucleiPromptSubDialerMode
+call :banner
+call :menuNucleiPrompt
+call :menuNuclei
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startNucleiPromptSubDialerMode
+:startNucleiPromptDialerMode
+call :banner
+call :menuNucleiPrompt
+call :menuNuclei
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startNucleiPromptDialerMode
+:menuNucleiPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: ProjectDiscovery
+echo     Software Type: Fast, Customizable Vulnerability Scanner
+echo          Category: Freeware
+echo      License Type: MIT License
+echo          Websites: https://projectdiscovery.io/; https://docs.projectdiscovery.io/opensource/nuclei/overview/
+echo            GitHub: https://github.com/projectdiscovery/nuclei/
+echo  Founded/Released: 04/04/2020
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: nuclei_R.lnk
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run nuclei ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuNuclei
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=F8NA&if exist nuclei_A.lnk (start nuclei_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F8NR&if exist nuclei_R.lnk (start nuclei_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startWinSCPsubfinderTrivyWazuhAndYaraPrompt
+call :banner
+call :menuWinSCPsubfinderTrivyWazuhAndYaraPrompt
+call :menuWinSCPsubfinderTrivyWazuhAndYara
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU N cls&goto startWinSCPprompt1
+if /I %input% EQU S cls&goto startSubfinderPrompt1
+if /I %input% EQU T cls&goto startTrivyPrompt1
+if /I %input% EQU W cls&goto startWazuhPrompt1
+if /I %input% EQU Y cls&goto startYaraPrompt1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPrompt
+:startWinSCPsubfinderTrivyWazuhAndYaraPromptDialerMode
+call :banner
+call :menuWinSCPsubfinderTrivyWazuhAndYaraPrompt
+call :menuWinSCPsubfinderTrivyWazuhAndYara
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU N cls&goto startWinSCPprompt2
+if /I %input% EQU S cls&goto startSubfinderPrompt2
+if /I %input% EQU T cls&goto startTrivyPrompt2
+if /I %input% EQU W cls&goto startWazuhPrompt2
+if /I %input% EQU Y cls&goto startYaraPrompt2
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPromptDialerMode
+:menuWinSCPsubfinderTrivyWazuhAndYaraPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Depends
+echo     Software Type: Depends
+echo          Category: Freeware
+echo      License Type: Depends
+echo           Website: Depends
+echo  Founded/Released: Depends
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: WinSCP_{R/O}.lnk, WinSCP_I.exe, wazuh_{R/S}.lnk, wazuh_I.msi,
+echo                 +: subfinder_R.lnk, trivy_R.lnk, yara_R.lnk
+echo   Additional Info: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Input the letter for WinSCP/subfinder/trivy/wazuh/yara ("N/S/T/W/Y"). Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuWinSCPsubfinderTrivyWazuhAndYara
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU N goto :eof
+if /I %input% EQU S goto :eof
+if /I %input% EQU T goto :eof
+if /I %input% EQU W goto :eof
+if /I %input% EQU Y goto :eof
+if /I %input% EQU NA set input=F9NA&if exist WinSCP_A.lnk (start WinSCP_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU NR set input=F9NR&if exist WinSCP_R.lnk (start WinSCP_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU NI set input=F9NI&if exist WinSCP_I.exe (start WinSCP_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU NO set input=F9NO&if exist WinSCP_O.lnk (start WinSCP_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU SA set input=F9SA&if exist subfinder_A.lnk (start subfinder_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU SR set input=F9SR&if exist subfinder_R.lnk (start subfinder_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU TA set input=F9TA&if exist trivy_A.lnk (start trivy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU TR set input=F9TR&if exist trivy_R.lnk (start trivy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU WA set input=F9WA&if exist wazuh_A.lnk (start wazuh_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU WR set input=F9WR&if exist wazuh_R.lnk (start wazuh_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU WI set input=F9WI&if exist wazuh_I.msi (start wazuh_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU WO set input=F9WO&if exist wazuh_I.msi (start wazuh_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU WS set input=F9WS&if exist wazuh_S.lnk (start wazuh_S.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU YA set input=F9YA&if exist yara_A.lnk (start yara_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU YR set input=F9YR&if exist yara_R.lnk (start yara_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startWinSCPprompt1
+call :banner
+call :menuWinSCPprompt
+call :menuWinSCP
+if /I %input% EQU 0 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPrompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startWinSCPprompt1
+:startWinSCPprompt2
+call :banner
+call :menuWinSCPprompt
+call :menuWinSCP
+if /I %input% EQU 0 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startWinSCPprompt2
+:startWinSCPpromptSubDialerMode
 call :banner
 call :menuWinSCPprompt
 call :menuWinSCP
@@ -127095,9 +128371,9 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
-cls&goto startWinSCPprompt
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startWinSCPpromptSubDialerMode
 :startWinSCPpromptDialerMode
 call :banner
 call :menuWinSCPprompt
@@ -127107,8 +128383,8 @@ if /I %input% EQU -+ cls&goto startSectionF
 if /I %input% EQU +- cls&goto startSectionF
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWinSCPpromptDialerMode
 :menuWinSCPprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127134,10 +128410,313 @@ goto :eof
 set input=nul
 set /P input=%BS%
 if /I %input% EQU 0 goto :eof
-if /I %input% EQU A set input=F9A&if exist WinSCP_A.lnk (start WinSCP_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU R set input=F9R&if exist WinSCP_R.lnk (start WinSCP_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU I set input=F9I&if exist WinSCP_I.exe (start WinSCP_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU O set input=F9O&if exist WinSCP_O.lnk (start WinSCP_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU A set input=F9NA&if exist WinSCP_A.lnk (start WinSCP_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F9NR&if exist WinSCP_R.lnk (start WinSCP_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU I set input=F9NI&if exist WinSCP_I.exe (start WinSCP_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU O set input=F9NO&if exist WinSCP_O.lnk (start WinSCP_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startSubfinderPrompt1
+call :banner
+call :menuSubfinderPrompt
+call :menuSubfinder
+if /I %input% EQU 0 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPrompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startSubfinderPrompt1
+:startSubfinderPrompt2
+call :banner
+call :menuSubfinderPrompt
+call :menuSubfinder
+if /I %input% EQU 0 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startSubfinderPrompt2
+:startSubfinderPromptSubDialerMode
+call :banner
+call :menuSubfinderPrompt
+call :menuSubfinder
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startSubfinderPromptSubDialerMode
+:startSubfinderPromptDialerMode
+call :banner
+call :menuSubfinderPrompt
+call :menuSubfinder
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startSubfinderPromptDialerMode
+:menuSubfinderPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Nizamul Rana/ProjectDiscovery
+echo     Software Type: Fast, Passive Subdomain Enumeration Tool built in Go
+echo          Category: Freeware
+echo      License Type: MIT License
+echo          Websites: https://projectdiscovery.io/; https://github.com/projectdiscovery/subfinder/
+echo  Founded/Released: 2018
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: subfinder_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run subfinder ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuSubfinder
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=F9SA&if exist subfinder_A.lnk (start subfinder_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F9SR&if exist subfinder_R.lnk (start subfinder_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startTrivyPrompt1
+call :banner
+call :menuTrivyPrompt
+call :menuTrivy
+if /I %input% EQU 0 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPrompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startTrivyPrompt1
+:startTrivyPrompt2
+call :banner
+call :menuTrivyPrompt
+call :menuTrivy
+if /I %input% EQU 0 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startTrivyPrompt2
+:startTrivyPromptSubDialerMode
+call :banner
+call :menuTrivyPrompt
+call :menuTrivy
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startTrivyPromptSubDialerMode
+:startTrivyPromptDialerMode
+call :banner
+call :menuTrivyPrompt
+call :menuTrivy
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startTrivyPromptDialerMode
+:menuTrivyPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Teppei Fukuda/Aqua Security
+echo     Software Type: Security Scanner
+echo          Category: Freeware
+echo      License Type: Apache License 2.0
+echo           Website: https://trivy.dev/; GitHub: https://github.com/aquasecurity/trivy/
+echo  Founded/Released: 2015
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: trivy_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run trivy ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuTrivy
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=F9TA&if exist trivy_A.lnk (start trivy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F9TR&if exist trivy_R.lnk (start trivy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startWazuhPrompt1
+call :banner
+call :menuWazuhPrompt
+call :menuWazuh
+if /I %input% EQU 0 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPrompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startWazuhPrompt1
+:startWazuhPrompt2
+call :banner
+call :menuWazuhPrompt
+call :menuWazuh
+if /I %input% EQU 0 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startWazuhPrompt2
+:startWazuhPromptSubDialerMode
+call :banner
+call :menuWazuhPrompt
+call :menuWazuh
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startWazuhPromptSubDialerMode
+:startWazuhPromptDialerMode
+call :banner
+call :menuWazuhPrompt
+call :menuWazuh
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startWazuhPromptDialerMode
+:menuWazuhPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Santiago Bassett/Wazuh, Inc.
+echo     Software Type: Security Platform that Unifies XDR and SIEM Capabilities
+echo          Category: Freeware
+echo      License Type: Manager ^& Agents are under GNU GPL-2.0; Indexer ^& Dashboard are under Apache License 2.0
+echo           Website: https://wazuh.com/; GitHub: https://github.com/wazuh/wazuh/
+echo  Founded/Released: 2015
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: wazuh_{R/S}.lnk, wazuh_I.msi
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run/install/uninstall/configure wazuh ("R/I/O")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuWazuh
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=F9WA&if exist wazuh_A.lnk (start wazuh_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F9WR&if exist wazuh_R.lnk (start wazuh_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU I set input=F9WI&if exist wazuh_I.msi (start wazuh_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU O set input=F9WO&if exist wazuh_I.msi (start wazuh_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU S set input=F9WS&if exist wazuh_S.lnk (start wazuh_S.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+goto :eof
+:startYaraPrompt1
+call :banner
+call :menuYaraPrompt
+call :menuYara
+if /I %input% EQU 0 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPrompt
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startYaraPrompt1
+:startYaraPrompt2
+call :banner
+call :menuYaraPrompt
+call :menuYara
+if /I %input% EQU 0 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPromptDialerMode
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startYaraPrompt2
+:startYaraPromptSubDialerMode
+call :banner
+call :menuYaraPrompt
+call :menuYara
+if /I %input% EQU 0 cls&goto startSectionF
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startYaraPromptSubDialerMode
+:startYaraPromptDialerMode
+call :banner
+call :menuYaraPrompt
+call :menuYara
+if /I %input% EQU 0 cls&goto startMainAlphabetized1
+if /I %input% EQU -+ cls&goto startSectionF
+if /I %input% EQU +- cls&goto startSectionF
+call :menuAuxiliaryCommands
+call :menuAuxiliaryFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
+cls&goto startYaraPromptDialerMode
+:menuYaraPrompt
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: Victor M. Alvarez/VirusTotal
+echo     Software Type: CLI Tool for Scanning Files, Directories, and Processes against Pattern-Matching Rules
+echo          Category: Freeware
+echo      License Type: BSD 3-Clause
+echo           Website: https://virustotal.github.io/yara/; GitHub: https://github.com/virustotal/yara/
+echo  Founded/Released: 2013
+echo         Publicity: Public
+echo            Status: Active
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: yara_R.lnk
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
+echo.
+echo Would you like to run yara ("R")? Input zero ("0") to cancel.
+echo.
+goto :eof
+:menuYara
+set input=nul
+set /P input=%BS%
+if /I %input% EQU 0 goto :eof
+if /I %input% EQU A set input=F9YA&if exist yara_A.lnk (start yara_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU R set input=F9YR&if exist yara_R.lnk (start yara_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
 :: Section G; Part 1
 :startSectionG
@@ -127251,8 +128830,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCloudflareWARPprompt
 :startCloudflareWARPpromptDialerMode
 call :banner
@@ -127263,8 +128842,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCloudflareWARPpromptDialerMode
 :menuCloudflareWARPprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127304,8 +128883,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startJellyfinPrompt
 :startJellyfinPromptDialerMode
 call :banner
@@ -127316,8 +128895,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startJellyfinPromptDialerMode
 :menuJellyfinPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127357,8 +128936,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startKodiMediaCenterPrompt
 :startKodiMediaCenterPromptDialerMode
 call :banner
@@ -127369,8 +128948,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startKodiMediaCenterPromptDialerMode
 :menuKodiMediaCenterPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127410,8 +128989,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLocalSendPrompt
 :startLocalSendPromptDialerMode
 call :banner
@@ -127422,8 +129001,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startLocalSendPromptDialerMode
 :menuLocalSendPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127463,8 +129042,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMoonlightGameStreamerPrompt
 :startMoonlightGameStreamerPromptDialerMode
 call :banner
@@ -127475,8 +129054,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMoonlightGameStreamerPromptDialerMode
 :menuMoonlightGameStreamerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127517,8 +129096,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNetBirdPrompt
 :startNetBirdPromptDialerMode
 call :banner
@@ -127530,8 +129109,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNetBirdPromptDialerMode
 :menuNetBirdPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127573,8 +129152,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNetBirdInstallPrompt1
 :startNetBirdInstallPrompt2
 call :banner
@@ -127585,8 +129164,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNetBirdInstallPrompt2
 :startNetBirdInstallPromptSubDialerMode
 call :banner
@@ -127597,8 +129176,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNetBirdInstallPromptSubDialerMode
 :startNetBirdInstallPromptDialerMode
 call :banner
@@ -127609,8 +129188,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNetBirdInstallPromptDialerMode
 :menuNetBirdInstallPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127648,8 +129227,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNextcloudPrompt
 :startNextcloudPromptDialerMode
 call :banner
@@ -127660,8 +129239,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNextcloudPromptDialerMode
 :menuNextcloudPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127704,8 +129283,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexPrompt
 :startPlexPromptDialerMode
 call :banner
@@ -127719,8 +129298,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexPromptDialerMode
 :menuPlexPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127771,8 +129350,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexClientPrompt1
 :startPlexClientPrompt2
 call :banner
@@ -127783,8 +129362,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexClientPrompt2
 :startPlexClientPromptSubDialerMode
 call :banner
@@ -127795,8 +129374,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexClientPromptSubDialerMode
 :startPlexClientPromptDialerMode
 call :banner
@@ -127807,8 +129386,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexClientPromptDialerMode
 :menuPlexClientPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127848,8 +129427,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexServerPrompt1
 :startPlexServerPrompt2
 call :banner
@@ -127860,8 +129439,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexServerPrompt2
 :startPlexServerPromptSubDialerMode
 call :banner
@@ -127872,8 +129451,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexServerPromptSubDialerMode
 :startPlexServerPromptDialerMode
 call :banner
@@ -127884,8 +129463,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexServerPromptDialerMode
 :menuPlexServerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -127925,8 +129504,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexampPrompt1
 :startPlexampPrompt2
 call :banner
@@ -127937,8 +129516,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexampPrompt2
 :startPlexampPromptSubDialerMode
 call :banner
@@ -127949,8 +129528,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexampPromptSubDialerMode
 :startPlexampPromptDialerMode
 call :banner
@@ -127961,8 +129540,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPlexampPromptDialerMode
 :menuPlexampPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -128002,8 +129581,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startSunshinePrompt
 :startSunshinePromptDialerMode
 call :banner
@@ -128014,8 +129593,8 @@ if /I %input% EQU -+ cls&goto startSectionG
 if /I %input% EQU +- cls&goto startSectionG
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startSunshinePromptDialerMode
 :menuSunshinePrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -128179,8 +129758,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBitwardenPrompt
 :startBitwardenPromptDialerMode
 call :banner
@@ -128191,8 +129770,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBitwardenPromptDialerMode
 :menuBitwardenPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -128234,8 +129813,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBlurAndOPAutoClickerPrompt
 :startBlurAndOPAutoClickerPromptDialerMode
 call :banner
@@ -128248,8 +129827,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBlurAndOPAutoClickerPromptDialerMode
 :menuBlurAndOPAutoClickerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -128293,8 +129872,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBlurAutoClickerPrompt1
 :startBlurAutoClickerPrompt2
 call :banner
@@ -128305,8 +129884,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBlurAutoClickerPrompt2
 :startBlurAutoClickerPromptSubDialerMode
 call :banner
@@ -128317,8 +129896,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBlurAutoClickerPromptSubDialerMode
 :startBlurAutoClickerPromptDialerMode
 call :banner
@@ -128329,8 +129908,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startBlurAutoClickerPromptDialerMode
 :menuBlurAutoClickerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -128370,8 +129949,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOPAutoClickerPrompt1
 :startOPAutoClickerPrompt2
 call :banner
@@ -128382,8 +129961,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOPAutoClickerPrompt2
 :startOPAutoClickerPromptSubDialerMode
 call :banner
@@ -128394,8 +129973,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOPAutoClickerPromptSubDialerMode
 :startOPAutoClickerPromptDialerMode
 call :banner
@@ -128406,8 +129985,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOPAutoClickerPromptDialerMode
 :menuOPAutoClickerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -128450,8 +130029,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCrystalDiskInfoAndEStartPrompt
 :startCrystalDiskInfoAndEStartPromptDialerMode
 call :banner
@@ -128467,8 +130046,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCrystalDiskInfoAndEStartPromptDialerMode
 :menuCrystalDiskInfoAndEStartPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -128520,8 +130099,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCrystalDiskInfoPrompt1
 :startCrystalDiskInfoPrompt2
 call :banner
@@ -128532,8 +130111,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCrystalDiskInfoPrompt2
 :startCrystalDiskInfoPromptSubDialerMode
 call :banner
@@ -128544,8 +130123,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCrystalDiskInfoPromptSubDialerMode
 :startCrystalDiskInfoPromptDialerMode
 call :banner
@@ -128556,8 +130135,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startCrystalDiskInfoPromptDialerMode
 :menuCrystalDiskInfoPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -128600,8 +130179,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartPrompt1
 :startEStartPrompt2
 call :banner
@@ -128615,8 +130194,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartPrompt2
 :startEStartPromptSubDialerMode
 call :banner
@@ -128630,8 +130209,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartPromptSubDialerMode
 :startEStartPromptDialerMode
 call :banner
@@ -128645,8 +130224,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartPromptDialerMode
 :menuEStartPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -128692,8 +130271,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunAdminPromptA
 :startEStartRunAdminPromptB
 call :banner
@@ -128704,8 +130283,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunAdminPromptB
 :startEStartRunAdminPromptC
 call :banner
@@ -128716,8 +130295,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunAdminPromptC
 :startEStartRunAdminPromptD
 call :banner
@@ -128728,8 +130307,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunAdminPromptD
 :startEStartRunAdminPrompt1
 call :banner
@@ -128740,8 +130319,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunAdminPrompt1
 :startEStartRunAdminPrompt2
 call :banner
@@ -128752,8 +130331,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunAdminPrompt2
 :startEStartRunAdminPromptSubDialerMode
 call :banner
@@ -128764,8 +130343,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunAdminPromptSubDialerMode
 :startEStartRunAdminPromptDialerMode
 call :banner
@@ -128776,8 +130355,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunAdminPromptDialerMode
 :menuEStartRunAdminPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -128815,8 +130394,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunPromptA
 :startEStartRunPromptB
 call :banner
@@ -128827,8 +130406,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunPromptB
 :startEStartRunPromptC
 call :banner
@@ -128839,8 +130418,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunPromptC
 :startEStartRunPromptD
 call :banner
@@ -128851,8 +130430,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunPromptD
 :startEStartRunPrompt1
 call :banner
@@ -128863,8 +130442,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunPrompt1
 :startEStartRunPrompt2
 call :banner
@@ -128875,8 +130454,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunPrompt2
 :startEStartRunPromptSubDialerMode
 call :banner
@@ -128887,8 +130466,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunPromptSubDialerMode
 :startEStartRunPromptDialerMode
 call :banner
@@ -128899,8 +130478,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartRunPromptDialerMode
 :menuEStartRunPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -128938,8 +130517,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartUninstallPromptA
 :startEStartUninstallPromptB
 call :banner
@@ -128950,8 +130529,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartUninstallPromptB
 :startEStartUninstallPromptC
 call :banner
@@ -128962,8 +130541,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartUninstallPromptC
 :startEStartUninstallPromptD
 call :banner
@@ -128974,8 +130553,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartUninstallPromptD
 :startEStartUninstallPrompt1
 call :banner
@@ -128986,8 +130565,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartUninstallPrompt1
 :startEStartUninstallPrompt2
 call :banner
@@ -128998,8 +130577,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartUninstallPrompt2
 :startEStartUninstallPromptSubDialerMode
 call :banner
@@ -129010,8 +130589,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartUninstallPromptSubDialerMode
 :startEStartUninstallPromptDialerMode
 call :banner
@@ -129022,8 +130601,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEStartUninstallPromptDialerMode
 :menuEStartUninstallPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129063,8 +130642,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDeskflowAndDropboxPrompt
 :startDeskflowAndDropboxPromptDialerMode
 call :banner
@@ -129077,8 +130656,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDeskflowAndDropboxPromptDialerMode
 :menuDeskflowAndDropboxPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129124,8 +130703,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDeskflowPrompt1
 :startDeskflowPrompt2
 call :banner
@@ -129136,8 +130715,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDeskflowPrompt2
 :startDeskflowPromptSubDialerMode
 call :banner
@@ -129148,8 +130727,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDeskflowPromptSubDialerMode
 :startDeskflowPromptDialerMode
 call :banner
@@ -129160,8 +130739,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDeskflowPromptDialerMode
 :menuDeskflowPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129201,8 +130780,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDropboxPrompt1
 :startDropboxPrompt2
 call :banner
@@ -129213,8 +130792,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDropboxPrompt2
 :startDropboxPromptSubDialerMode
 call :banner
@@ -129225,8 +130804,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDropboxPromptSubDialerMode
 :startDropboxPromptDialerMode
 call :banner
@@ -129237,8 +130816,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startDropboxPromptDialerMode
 :menuDropboxPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129280,8 +130859,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEnteAuthAndFLuxPrompt
 :startEnteAuthAndFLuxPromptDialerMode
 call :banner
@@ -129294,8 +130873,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEnteAuthAndFLuxPromptDialerMode
 :menuEnteAuthAndFLuxPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129341,8 +130920,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEnteAuthPrompt1
 :startEnteAuthPrompt2
 call :banner
@@ -129353,8 +130932,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEnteAuthPrompt2
 :startEnteAuthPromptSubDialerMode
 call :banner
@@ -129365,8 +130944,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEnteAuthPromptSubDialerMode
 :startEnteAuthPromptDialerMode
 call :banner
@@ -129377,8 +130956,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startEnteAuthPromptDialerMode
 :menuEnteAuthPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129418,8 +130997,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFLuxPrompt1
 :startFLuxPrompt2
 call :banner
@@ -129430,8 +131009,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFLuxPrompt2
 :startFLuxPromptSubDialerMode
 call :banner
@@ -129442,8 +131021,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFLuxPromptSubDialerMode
 :startFLuxPromptDialerMode
 call :banner
@@ -129454,8 +131033,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startFLuxPromptDialerMode
 :menuFLuxPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129495,8 +131074,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPolicyPlusPrompt
 :startPolicyPlusPromptDialerMode
 call :banner
@@ -129507,8 +131086,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startPolicyPlusPromptDialerMode
 :menuPolicyPlusPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129546,8 +131125,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startGlazeWMprompt
 :startGlazeWMpromptDialerMode
 call :banner
@@ -129558,8 +131137,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startGlazeWMpromptDialerMode
 :menuGlazeWMprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129601,8 +131180,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHugoAndTailscalePrompt
 :startHugoAndTailscalePromptDialerMode
 call :banner
@@ -129615,8 +131194,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHugoAndTailscalePromptDialerMode
 :menuHugoAndTailscalePrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129660,8 +131239,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHugoPrompt1
 :startHugoPrompt2
 call :banner
@@ -129672,8 +131251,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHugoPrompt2
 :startHugoPromptSubDialerMode
 call :banner
@@ -129684,8 +131263,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHugoPromptSubDialerMode
 :startHugoPromptDialerMode
 call :banner
@@ -129696,8 +131275,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startHugoPromptDialerMode
 :menuHugoPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129735,8 +131314,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startTailscalePrompt1
 :startTailscalePrompt2
 call :banner
@@ -129747,8 +131326,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startTailscalePrompt2
 :startTailscalePromptSubDialerMode
 call :banner
@@ -129759,8 +131338,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startTailscalePromptSubDialerMode
 :startTailscalePromptDialerMode
 call :banner
@@ -129771,8 +131350,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startTailscalePromptDialerMode
 :menuTailscalePrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129814,8 +131393,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMiniToolPartitionWizardAndRufusImagerPrompt
 :startMiniToolPartitionWizardAndRufusImagerPromptDialerMode
 call :banner
@@ -129828,8 +131407,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMiniToolPartitionWizardAndRufusImagerPromptDialerMode
 :menuMiniToolPartitionWizardAndRufusImagerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129873,8 +131452,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMiniToolPartitionWizardPrompt1
 :startMiniToolPartitionWizardPrompt2
 call :banner
@@ -129885,8 +131464,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMiniToolPartitionWizardPrompt2
 :startMiniToolPartitionWizardPromptSubDialerMode
 call :banner
@@ -129897,8 +131476,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMiniToolPartitionWizardPromptSubDialerMode
 :startMiniToolPartitionWizardPromptDialerMode
 call :banner
@@ -129909,8 +131488,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startMiniToolPartitionWizardPromptDialerMode
 :menuMiniToolPartitionWizardPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -129950,8 +131529,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRufusImagerPrompt1
 :startRufusImagerPrompt2
 call :banner
@@ -129962,8 +131541,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRufusImagerPrompt2
 :startRufusImagerPromptSubDialerMode
 call :banner
@@ -129974,8 +131553,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRufusImagerPromptSubDialerMode
 :startRufusImagerPromptDialerMode
 call :banner
@@ -129986,8 +131565,8 @@ if /I %input% EQU -+ cls&goto startSectionH
 if /I %input% EQU +- cls&goto startSectionH
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startRufusImagerPromptDialerMode
 :menuRufusImagerPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130231,8 +131810,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startJPEGviewPrompt
 :startJPEGviewPromptDialerMode
 call :banner
@@ -130243,8 +131822,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startJPEGviewPromptDialerMode
 :menuJPEGviewPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130284,8 +131863,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNilesoftShellPrompt
 :startNilesoftShellPromptDialerMode
 call :banner
@@ -130296,8 +131875,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNilesoftShellPromptDialerMode
 :menuNilesoftShellPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130337,8 +131916,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNVCleanstallPrompt
 :startNVCleanstallPromptDialerMode
 call :banner
@@ -130349,8 +131928,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startNVCleanstallPromptDialerMode
 :menuNVCleanstallPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130392,8 +131971,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOFGBandStartAllBackPrompt
 :startOFGBandStartAllBackPromptDialerMode
 call :banner
@@ -130406,8 +131985,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOFGBandStartAllBackPromptDialerMode
 :menuOFGBandStartAllBackPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130451,8 +132030,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOFGBprompt1
 :startOFGBprompt2
 call :banner
@@ -130463,8 +132042,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOFGBprompt2
 :startOFGBpromptSubDialerMode
 call :banner
@@ -130475,8 +132054,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOFGBpromptSubDialerMode
 :startOFGBpromptDialerMode
 call :banner
@@ -130487,8 +132066,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOFGBpromptDialerMode
 :menuOFGBprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130526,8 +132105,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startStartAllBackPrompt1
 :startStartAllBackPrompt2
 call :banner
@@ -130538,8 +132117,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startStartAllBackPrompt2
 :startStartAllBackPromptSubDialerMode
 call :banner
@@ -130550,8 +132129,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startStartAllBackPromptSubDialerMode
 :startStartAllBackPromptDialerMode
 call :banner
@@ -130562,8 +132141,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startStartAllBackPromptDialerMode
 :menuStartAllBackPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130605,8 +132184,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOpenRGBandSignalRGBprompt
 :startOpenRGBandSignalRGBpromptDialerMode
 call :banner
@@ -130619,8 +132198,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOpenRGBandSignalRGBpromptDialerMode
 :menuOpenRGBandSignalRGBprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130666,8 +132245,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOpenRGBprompt1
 :startOpenRGBprompt2
 call :banner
@@ -130678,8 +132257,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOpenRGBprompt2
 :startOpenRGBpromptSubDialerMode
 call :banner
@@ -130690,8 +132269,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOpenRGBpromptSubDialerMode
 :startOpenRGBpromptDialerMode
 call :banner
@@ -130702,8 +132281,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startOpenRGBpromptDialerMode
 :menuOpenRGBprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130743,8 +132322,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startSignalRGBprompt1
 :startSignalRGBprompt2
 call :banner
@@ -130755,8 +132334,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startSignalRGBprompt2
 :startSignalRGBpromptSubDialerMode
 call :banner
@@ -130767,8 +132346,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startSignalRGBpromptSubDialerMode
 :startSignalRGBpromptDialerMode
 call :banner
@@ -130779,8 +132358,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startSignalRGBpromptDialerMode
 :menuSignalRGBprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130820,8 +132399,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startProcessLassoPrompt
 :startProcessLassoPromptDialerMode
 call :banner
@@ -130832,8 +132411,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startProcessLassoPromptDialerMode
 :menuProcessLassoPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130873,8 +132452,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startTranslucentTBprompt
 :startTranslucentTBpromptDialerMode
 call :banner
@@ -130885,8 +132464,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startTranslucentTBpromptDialerMode
 :menuTranslucentTBprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130924,8 +132503,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startUniGetUIprompt
 :startUniGetUIpromptDialerMode
 call :banner
@@ -130936,8 +132515,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startUniGetUIpromptDialerMode
 :menuUniGetUIprompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -130981,8 +132560,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuitePrompt
 :startWiseCleanerSuitePromptDialerMode
 call :banner
@@ -130997,8 +132576,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuitePromptDialerMode
 :menuWiseCleanerSuitePrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -131146,8 +132725,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteRunAdminPrompt1
 :startWiseCleanerSuiteRunAdminPrompt2
 call :banner
@@ -131158,8 +132737,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteRunAdminPrompt2
 :startWiseCleanerSuiteRunAdminPromptSubDialerMode
 call :banner
@@ -131170,8 +132749,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteRunAdminPromptSubDialerMode
 :startWiseCleanerSuiteRunAdminPromptDialerMode
 call :banner
@@ -131182,8 +132761,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteRunAdminPromptDialerMode
 :menuWiseCleanerSuiteRunAdminPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -131277,8 +132856,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteRunPrompt1
 :startWiseCleanerSuiteRunPrompt2
 call :banner
@@ -131289,8 +132868,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteRunPrompt2
 :startWiseCleanerSuiteRunPromptSubDialerMode
 call :banner
@@ -131301,8 +132880,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteRunPromptSubDialerMode
 :startWiseCleanerSuiteRunPromptDialerMode
 call :banner
@@ -131313,8 +132892,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteRunPromptDialerMode
 :menuWiseCleanerSuiteRunPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -131408,8 +132987,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteInstallPrompt1
 :startWiseCleanerSuiteInstallPrompt2
 call :banner
@@ -131420,8 +132999,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteInstallPrompt2
 :startWiseCleanerSuiteInstallPromptSubDialerMode
 call :banner
@@ -131432,8 +133011,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteInstallPromptSubDialerMode
 :startWiseCleanerSuiteInstallPromptDialerMode
 call :banner
@@ -131444,8 +133023,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteInstallPromptDialerMode
 :menuWiseCleanerSuiteInstallPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -131539,8 +133118,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteUninstallPrompt1
 :startWiseCleanerSuiteUninstallPrompt2
 call :banner
@@ -131551,8 +133130,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteUninstallPrompt2
 :startWiseCleanerSuiteUninstallPromptSubDialerMode
 call :banner
@@ -131563,8 +133142,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteUninstallPromptSubDialerMode
 :startWiseCleanerSuiteUninstallPromptDialerMode
 call :banner
@@ -131575,8 +133154,8 @@ if /I %input% EQU -+ cls&goto startSectionI
 if /I %input% EQU +- cls&goto startSectionI
 call :menuAuxiliaryCommands
 call :menuAuxiliaryFragments
-call :menuSearchEngine
-call :menuSearchEngineFragments
+call :menuSearchEngineAlphabetized1
+call :menuSearchEngineAlphabetized1Fragments
 cls&goto startWiseCleanerSuiteUninstallPromptDialerMode
 :menuWiseCleanerSuiteUninstallPrompt
 echo ------------------------------------------------------------------------------------------------------------------------
@@ -133601,6 +135180,7 @@ if /I %input% EQU compari cls&set input=Comparisons&goto startComparisonsSample
 if /I %input% EQU compar cls&set input=Comparisons&goto startComparisonsSample
 if /I %input% EQU compa cls&set input=Comparisons&goto startComparisonsSample
 if /I %input% EQU comp cls&set input=Comparisons&goto startComparisonsSample
+if /I %input% EQU com cls&set input=Comparisons&goto startComparisonsSample
 if /I %input% EQU copyta cls&set input=Copy&goto startCopySample
 if /I %input% EQU copyt cls&set input=Copy&goto startCopySample
 if /I %input% EQU cop cls&set input=Copy&goto startCopySample
@@ -133996,6 +135576,7 @@ if /I %input% EQU compari cls&set input=Comparisons&goto startComparisonsInstrea
 if /I %input% EQU compar cls&set input=Comparisons&goto startComparisonsInstreamSample
 if /I %input% EQU compa cls&set input=Comparisons&goto startComparisonsInstreamSample
 if /I %input% EQU comp cls&set input=Comparisons&goto startComparisonsInstreamSample
+if /I %input% EQU com cls&set input=Comparisons&goto startComparisonsInstreamSample
 if /I %input% EQU copyta cls&set input=Copy&goto startCopyInstreamSample
 if /I %input% EQU copyt cls&set input=Copy&goto startCopyInstreamSample
 if /I %input% EQU cop cls&set input=Copy&goto startCopyInstreamSample
@@ -139214,10 +140795,10 @@ if /I %input% EQU F2 cls&goto startCinebenchPromptDialerMode
 if /I %input% EQU F3 cls&goto startCPUZandHWMonitorPromptDialerMode
 if /I %input% EQU F4 cls&goto startGPUZPromptDialerMode
 if /I %input% EQU F5 cls&goto startHWiNFOpromptDialerMode
-if /I %input% EQU F6 cls&goto startGSUDOpromptDialerMode
+if /I %input% EQU F6 cls&goto startGSUDOchiselDalfoxAndHTTPXpromptDialerMode
 if /I %input% EQU F7 cls&goto startDisplayDriverUninstallerPromptDialerMode
-if /I %input% EQU F8 cls&goto startVentoyPromptDialerMode
-if /I %input% EQU F9 cls&goto startWinSCPpromptDialerMode
+if /I %input% EQU F8 cls&goto startVentoyGowitnessKatanaMitmproxyAndNucleiPromptDialerMode
+if /I %input% EQU F9 cls&goto startWinSCPsubfinderTrivyWazuhAndYaraPromptDialerMode
 if /I %input% EQU F1A set input=F1A&if exist Angry_IP_Scanner_A.lnk (start Angry_IP_Scanner_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU F1R set input=F1R&if exist Angry_IP_Scanner_R.lnk (start Angry_IP_Scanner_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU F1I set input=F1I&if exist Angry_IP_Scanner_I.exe (start Angry_IP_Scanner_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -139234,20 +140815,24 @@ if /I %input% EQU F5A set input=F5A&if exist HWiNFO_A.lnk (start HWiNFO_A.lnk&go
 if /I %input% EQU F5R set input=F5R&if exist HWiNFO_R.lnk (start HWiNFO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU F5I set input=F5I&if exist HWiNFO_I.exe (start HWiNFO_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU F5O set input=F5O&if exist HWiNFO_O.lnk (start HWiNFO_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU F6A set input=F6A&if exist GSUDO_A.lnk (start GSUDO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU F6R set input=F6R&if exist GSUDO_R.lnk (start GSUDO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU F6I set input=F6I&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU F6O set input=F6O&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F6G cls&goto startGSUDOpromptDialerMode
+if /I %input% EQU F6C cls&goto startChiselPromptDialerMode
+if /I %input% EQU F6D cls&goto startDalfoxPromptDialerMode
+if /I %input% EQU F6H cls&goto startHTTPXpromptDialerMode
 if /I %input% EQU F7A set input=F7A&if exist DDU_A.lnk (start DDU_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU F7R set input=F7R&if exist DDU_R.lnk (start DDU_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU F7I set input=F7I&if exist DDU_I.exe (start DDU_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU F7O set input=F7O&if exist DDU_O.lnk (start DDU_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU F8A set input=F8A&if exist Ventoy_A.lnk (start Ventoy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU F8R set input=F8R&if exist Ventoy_R.lnk (start Ventoy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU F9A set input=F9A&if exist WinSCP_A.lnk (start WinSCP_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU F9R set input=F9R&if exist WinSCP_R.lnk (start WinSCP_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU F9I set input=F9I&if exist WinSCP_I.exe (start WinSCP_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU F9O set input=F9O&if exist WinSCP_O.lnk (start WinSCP_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F8V cls&goto startVentoyPromptDialerMode
+if /I %input% EQU F8G cls&goto startGowitnessPromptDialerMode
+if /I %input% EQU F8K cls&goto startKatanaPromptDialerMode
+if /I %input% EQU F8M cls&goto startMitmproxyPromptDialerMode
+if /I %input% EQU F8N cls&goto startNucleiPromptDialerMode
+if /I %input% EQU F9N cls&goto startWinSCPpromptDialerMode
+if /I %input% EQU F9S cls&goto startSubfinderPromptDialerMode
+if /I %input% EQU F9T cls&goto startTrivyPromptDialerMode
+if /I %input% EQU F9W cls&goto startWazuhPromptDialerMode
+if /I %input% EQU F9Y cls&goto startYaraPromptDialerMode
 if /I %input% EQU F3CA set input=F3CA&if exist CPU-Z_A.lnk (start CPU-Z_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU F3CR set input=F3CR&if exist CPU-Z_R.lnk (start CPU-Z_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU F3CI set input=F3CI&if exist CPU-Z_I.exe (start CPU-Z_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -139256,6 +140841,41 @@ if /I %input% EQU F3HA set input=F3HA&if exist HWMonitor_A.lnk (start HWMonitor_
 if /I %input% EQU F3HR set input=F3HR&if exist HWMonitor_R.lnk (start HWMonitor_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU F3HI set input=F3HI&if exist HWMonitor_I.exe (start HWMonitor_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU F3HO set input=F3HO&if exist HWMonitor_O.lnk (start HWMonitor_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F6GA set input=F6GA&if exist GSUDO_A.lnk (start GSUDO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F6GR set input=F6GR&if exist GSUDO_R.lnk (start GSUDO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F6GI set input=F6GI&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F6GO set input=F6GO&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F6CA set input=F6CA&if exist chisel_A.lnk (start chisel_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F6CR set input=F6CR&if exist chisel_R.lnk (start chisel_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F6DA set input=F6DA&if exist dalfox_A.lnk (start dalfox_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F6DR set input=F6DR&if exist dalfox_R.lnk (start dalfox_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F6HA set input=F6HA&if exist httpx_A.lnk (start httpx_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F6HR set input=F6HR&if exist httpx_R.lnk (start httpx_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F8VA set input=F8VA&if exist Ventoy_A.lnk (start Ventoy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F8VR set input=F8VR&if exist Ventoy_R.lnk (start Ventoy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F8GA set input=F8GA&if exist gowitness_A.lnk (start gowitness_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F8GR set input=F8GR&if exist gowitness_R.lnk (start gowitness_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F8KA set input=F8KA&if exist katana_A.lnk (start katana_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F8KR set input=F8KR&if exist katana_R.lnk (start katana_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F8MA set input=F8MA&if exist mitmproxy_A.lnk (start mitmproxy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F8MR set input=F8MR&if exist mitmproxy_R.lnk (start mitmproxy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F8NA set input=F8NA&if exist nuclei_A.lnk (start nuclei_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F8NR set input=F8NR&if exist nuclei_R.lnk (start nuclei_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9NA set input=F9NA&if exist WinSCP_A.lnk (start WinSCP_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9NR set input=F9NR&if exist WinSCP_R.lnk (start WinSCP_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9NI set input=F9NI&if exist WinSCP_I.exe (start WinSCP_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9NO set input=F9NO&if exist WinSCP_O.lnk (start WinSCP_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9SA set input=F9SA&if exist subfinder_A.lnk (start subfinder_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9SR set input=F9SR&if exist subfinder_R.lnk (start subfinder_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9TA set input=F9TA&if exist trivy_A.lnk (start trivy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9TR set input=F9TR&if exist trivy_R.lnk (start trivy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9WA set input=F9WA&if exist wazuh_A.lnk (start wazuh_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9WR set input=F9WR&if exist wazuh_R.lnk (start wazuh_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9WI set input=F9WI&if exist wazuh_I.msi (start wazuh_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9WO set input=F9WO&if exist wazuh_I.msi (start wazuh_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9WS set input=F9WS&if exist wazuh_S.lnk (start wazuh_S.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9YA set input=F9YA&if exist yara_A.lnk (start yara_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU F9YR set input=F9YR&if exist yara_R.lnk (start yara_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
 ::# Main Menu Alphabetized Part 1 Dialer Functions Start With G
 :menuMainAlphabetized1DialerStartWithG
@@ -140326,7 +141946,7 @@ goto :eof
 :menuAuxiliaryPassC
 if /I %input% EQU CLI cls&goto startCLI
 if /I %input% EQU CLI- cls&goto startCLI
-if /I %input% EQU CLI-1 cls&goto startGitHubCLIandCMakePromptDialerMode
+if /I %input% EQU CLI-1 cls&goto startGitHubCLICMakeAndDynamoRIOpromptDialerMode
 if /I %input% EQU CLI-2 cls&goto startPasswordCrackerPromptDialerMode
 if /I %input% EQU CLI-3 cls&goto startRainbowCrackAndTHChydraPromptDialerMode
 if /I %input% EQU CLI-4 cls&goto startClamAVandRustScanPromptDialerMode
@@ -140337,6 +141957,7 @@ if /I %input% EQU CLI-8 cls&goto startXZandTheUnarchiverPromptDialerMode
 if /I %input% EQU CLI-9 cls&goto startMoreCLI
 if /I %input% EQU CLI-1G cls&goto startGitHubCLIpromptDialerMode
 if /I %input% EQU CLI-1C cls&goto startCMakePromptDialerMode
+if /I %input% EQU CLI-1D cls&goto startDynamoRIOpromptDialerMode
 if /I %input% EQU CLI-2J cls&goto startJohnTheRipperPromptDialerMode
 if /I %input% EQU CLI-2H cls&goto startHashcatPromptDialerMode
 if /I %input% EQU CLI-3R cls&goto startRainbowCrackPromptDialerMode
@@ -140356,9 +141977,9 @@ if /I %input% EQU CLI-7Z cls&goto startRizinPromptDialerMode
 if /I %input% EQU CLI-8X cls&goto startXZpromptDialerMode
 if /I %input% EQU CLI-8U cls&goto startTheUnarchiverPromptDialerMode
 if /I %input% EQU CLI-91 cls&goto startAircrackNGpeassNGandWifadePromptDialerMode
-if /I %input% EQU CLI-92 cls&goto startCpp2ILandApktoolPromptDialerMode
+if /I %input% EQU CLI-92 cls&goto startCpp2ILapktoolAndTinyInstPromptDialerMode
 if /I %input% EQU CLI-93 cls&goto startSnortGophishAndMimikatzPromptDialerMode
-if /I %input% EQU CLI-94 cls&goto startFFUFgitleaksGitRobAndTruffleHogPromptDialerMode
+if /I %input% EQU CLI-94 cls&goto startFFUFferoxbusterGitleaksGitRobTruffleHogAndWinAFLpromptDialerMode
 if /I %input% EQU CLI-95 cls&goto startMobatekFileZillaAndSmartFTPpromptDialerMode
 if /I %input% EQU CLI-96 cls&goto startCmderAndConEmuPromptDialerMode
 if /I %input% EQU CLI-97 cls&goto startMBINhexAlterJDiffJPtchNirCmdSFKandModMiiPromptDialerMode
@@ -140372,6 +141993,8 @@ if /I %input% EQU CLI-1CA cls&goto startCMakeRunAdminPromptDialerMode
 if /I %input% EQU CLI-1CR cls&goto startCMakeRunPromptDialerMode
 if /I %input% EQU CLI-1CI cls&goto startCMakeInstallPromptDialerMode
 if /I %input% EQU CLI-1CO cls&goto startCMakeUninstallPromptDialerMode
+if /I %input% EQU CLI-1DA set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CLI-1DR set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-2JA set input=CLI-2JA&if exist John_the_Ripper_A.lnk (start John_the_Ripper_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-2JR set input=CLI-2JR&if exist John_the_Ripper_R.lnk (start John_the_Ripper_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-2HA set input=CLI-2HA&if exist Hashcat_A.lnk (start Hashcat_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -140424,15 +142047,18 @@ if /I %input% EQU CLI-8UR set input=CLI-8UR&if exist The_Unarchiver_R.lnk (start
 if /I %input% EQU CLI-91C cls&goto startAircrackNGpromptDialerMode
 if /I %input% EQU CLI-91P cls&goto startPeassNGpromptDialerMode
 if /I %input% EQU CLI-91F cls&goto startWifadePromptDialerMode
-if /I %input% EQU CLI-92C cls&goto startCpp2ILPromptDialerMode
+if /I %input% EQU CLI-92C cls&goto startCpp2ILpromptDialerMode
 if /I %input% EQU CLI-92A cls&goto startApktoolPromptDialerMode
+if /I %input% EQU CLI-92T cls&goto startTinyInstPromptDialerMode
 if /I %input% EQU CLI-93S cls&goto startSnortPromptDialerMode
 if /I %input% EQU CLI-93P cls&goto startGophishPromptDialerMode
 if /I %input% EQU CLI-93M cls&goto startMimikatzPromptDialerMode
 if /I %input% EQU CLI-94F cls&goto startFFUFpromptDialerMode
+if /I %input% EQU CLI-94B cls&goto startFeroxbusterPromptDialerMode
 if /I %input% EQU CLI-94L cls&goto startGitleaksPromptDialerMode
 if /I %input% EQU CLI-94R cls&goto startGitRobPromptDialerMode
 if /I %input% EQU CLI-94T cls&goto startTruffleHogPromptDialerMode
+if /I %input% EQU CLI-94A cls&goto startWinAFLpromptDialerMode
 if /I %input% EQU CLI-95M cls&goto startMobatekPromptDialerMode
 if /I %input% EQU CLI-95F cls&goto startFileZillaPromptDialerMode
 if /I %input% EQU CLI-95S cls&goto startSmartFTPpromptDialerMode
@@ -140470,6 +142096,8 @@ if /I %input% EQU CLI-92CA set input=CLI-92CA&if exist Cpp2IL_A.lnk (start Cpp2I
 if /I %input% EQU CLI-92CR set input=CLI-92CR&if exist Cpp2IL_R.lnk (start Cpp2IL_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-92AA set input=CLI-92AA&if exist Apktool_A.lnk (start Apktool_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-92AR set input=CLI-92AR&if exist Apktool_R.lnk (start Apktool_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CLI-92TA set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CLI-92TR set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-93SA set input=CLI-93SA&if exist Snort_A.lnk (start Snort_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-93SR set input=CLI-93SR&if exist Snort_R.lnk (start Snort_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-93SI set input=CLI-93SI&if exist Snort_I.exe (start Snort_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -140480,12 +142108,16 @@ if /I %input% EQU CLI-93MA set input=CLI-93MA&if exist Mimikatz_A.lnk (start Mim
 if /I %input% EQU CLI-93MR set input=CLI-93MR&if exist Mimikatz_R.lnk (start Mimikatz_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-94FA set input=CLI-94FA&if exist ffuf_A.lnk (start ffuf_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-94FR set input=CLI-94FR&if exist ffuf_R.lnk (start ffuf_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CLI-94BA set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CLI-94BR set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-94LA set input=CLI-94LA&if exist Gitleaks_A.lnk (start Gitleaks_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-94LR set input=CLI-94LR&if exist Gitleaks_R.lnk (start Gitleaks_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-94RA set input=CLI-94RA&if exist GitRob_A.lnk (start GitRob_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-94RR set input=CLI-94RR&if exist GitRob_R.lnk (start GitRob_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-94TA set input=CLI-94TA&if exist TruffleHog_A.lnk (start TruffleHog_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-94TR set input=CLI-94TR&if exist TruffleHog_R.lnk (start TruffleHog_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CLI-94AA set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU CLI-94AR set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU CLI-95MS cls&goto startMobaSSHpromptDialerMode
 if /I %input% EQU CLI-95MT cls&goto startMobaXtermPromptDialerMode
 if /I %input% EQU CLI-95FC cls&goto startFileZillaClientPromptDialerMode
@@ -142756,6 +144388,7 @@ if /I %input% EQU compari cls&set input=Comparisons&goto startComparisons
 if /I %input% EQU compar cls&set input=Comparisons&goto startComparisons
 if /I %input% EQU compa cls&set input=Comparisons&goto startComparisons
 if /I %input% EQU comp cls&set input=Comparisons&goto startComparisons
+if /I %input% EQU com cls&set input=Comparisons&goto startComparisons
 if /I %input% EQU copyta cls&set input=Copy&goto startCopy
 if /I %input% EQU copyt cls&set input=Copy&goto startCopy
 if /I %input% EQU cop cls&set input=Copy&goto startCopy
@@ -143919,6 +145552,10 @@ if /I %input% EQU Affinity-IA set input=54AIA&if exist Affinity_Designer_I.exe (
 if /I %input% EQU Affinity-IB set input=54AIB&if exist Affinity_Photo_I.exe (start Affinity_Photo_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Affinity-IC set input=54AIC&if exist Affinity_Publisher_I.exe (start Affinity_Publisher_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Affinity-O cls&set input=54AO&goto startUninstallationInstructions
+if /I %input% EQU AFL cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU AFL- cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU AFL-A set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU AFL-R set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Afterburner cls&goto startMSIafterburnerPromptDialerMode
 if /I %input% EQU Afterburner- cls&goto startMSIafterburnerPromptDialerMode
 if /I %input% EQU Afterburner-A set input=67MA&if exist MSI_Afterburner_A.lnk (start MSI_Afterburner_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -145794,6 +147431,14 @@ if /I %input% EQU Dynacord-SoniCUE-A set input=59UA&if exist Dynacord_SoniCUE_A.
 if /I %input% EQU Dynacord-SoniCUE-R set input=59UR&if exist Dynacord_SoniCUE_R.lnk (start Dynacord_SoniCUE_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Dynacord-SoniCUE-I set input=59UI&if exist Dynacord_SoniCUE_I.msi (start Dynacord_SoniCUE_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Dynacord-SoniCUE-O set input=59UO&if exist Dynacord_SoniCUE_I.msi (start Dynacord_SoniCUE_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Dynamo cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynamo- cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynamo-A set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Dynamo-R set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DynamoRIO cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoRIO- cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoRIO-A set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU DynamoRIO-R set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 goto :eof
 ::# Search Engine Start With E
 :menuSearchEngineStartWithE
@@ -146221,6 +147866,14 @@ if /I %input% EQU FDM-A set input=11FA&if exist Free_Download_Manager_A.lnk (sta
 if /I %input% EQU FDM-R set input=11FR&if exist Free_Download_Manager_R.lnk (start Free_Download_Manager_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU FDM-I set input=11FI&if exist Free_Download_Manager_I.exe (start Free_Download_Manager_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU FDM-O set input=11FO&if exist Free_Download_Manager_O.lnk (start Free_Download_Manager_O.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ferox cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU ferox- cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU ferox-A set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU ferox-R set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU feroxbuster cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbuster- cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbuster-A set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU feroxbuster-R set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU ffuf cls&goto startFFUFpromptDialerMode
 if /I %input% EQU ffuf- cls&goto startFFUFpromptDialerMode
 if /I %input% EQU ffuf-A set input=CLI-94FA&if exist ffuf_A.lnk (start ffuf_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -151922,6 +153575,14 @@ if /I %input% EQU TightVNC-A set input=Workspace-97TA&if exist TightVNC_A.lnk (s
 if /I %input% EQU TightVNC-R set input=Workspace-97TR&if exist TightVNC_R.lnk (start TightVNC_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU TightVNC-I set input=Workspace-97TI&if exist TightVNC_I.msi (start TightVNC_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU TightVNC-O set input=Workspace-97TO&if exist TightVNC_I.msi (start TightVNC_I.msi&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Tiny cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU Tiny- cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU Tiny-A set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU Tiny-R set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU TinyInst cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyInst- cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyInst-A set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU TinyInst-R set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU TI-Nspire-CX-P cls&goto startTI-Nspire_CX_PremiumTeacherSoftwarePromptDialerMode
 if /I %input% EQU TI-Nspire-CX-P- cls&goto startTI-Nspire_CX_PremiumTeacherSoftwarePromptDialerMode
 if /I %input% EQU TI-Nspire-CX-P-A set input=982XA&if exist TI-Nspire_CX_Premium_Teacher_Software_A.lnk (start TI-Nspire_CX_Premium_Teacher_Software_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -152571,6 +154232,10 @@ if /I %input% EQU WinAce-A set input=87A&if exist WinAce_A.lnk (start WinAce_A.l
 if /I %input% EQU WinAce-R set input=87R&if exist WinAce_R.lnk (start WinAce_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU WinAce-I set input=87I&if exist WinAce_I.exe (start WinAce_I.exe&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU WinAce-O cls&set input=87O&goto startUninstallationInstructions
+if /I %input% EQU WinAFL cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU WinAFL- cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU WinAFL-A set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
+if /I %input% EQU WinAFL-R set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
 if /I %input% EQU Winamp cls&goto startWinampPromptDialerMode
 if /I %input% EQU Winamp- cls&goto startWinampPromptDialerMode
 if /I %input% EQU Winamp-A set input=57WA&if exist Winamp_A.lnk (start Winamp_A.lnk&goto startPreExitPrompt) else goto startFailedExitPrompt
@@ -153091,6 +154756,7 @@ if /I %input% EQU Wifade-C cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifad cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifa cls&goto startWifadePromptDialerMode
 if /I %input% EQU WinAc cls&goto startWinAcePromptDialerMode
+if /I %input% EQU WinAF cls&goto startWinAFLpromptDialerMode
 if /I %input% EQU Winam cls&goto startWinampPromptDialerMode
 if /I %input% EQU WinA cls&goto startSpecificationPrompt
 if /I %input% EQU WinBoar cls&goto startWinBoardPromptDialerMode
@@ -153468,6 +155134,9 @@ if /I %input% EQU TightVN cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU TightV cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU Tight cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU Tigh cls&goto startTightVNCpromptDialerMode
+if /I %input% EQU TinyIns cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyIn cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyI cls&goto startTinyInstPromptDialerMode
 if /I %input% EQU TI-Nspire-CX-Premium-Teacher-Softwar cls&goto startTI-Nspire_CX_PremiumTeacherSoftwarePromptDialerMode
 if /I %input% EQU TI-Nspire-CX-Premium-Teacher-Softwa cls&goto startTI-Nspire_CX_PremiumTeacherSoftwarePromptDialerMode
 if /I %input% EQU TI-Nspire-CX-Premium-Teacher-Softw cls&goto startTI-Nspire_CX_PremiumTeacherSoftwarePromptDialerMode
@@ -155468,6 +157137,12 @@ if /I %input% EQU FadCryp cls&goto startFadCryptPromptDialerMode
 if /I %input% EQU FadCry cls&goto startFadCryptPromptDialerMode
 if /I %input% EQU FadCr cls&goto startFadCryptPromptDialerMode
 if /I %input% EQU FadC cls&goto startFadCryptPromptDialerMode
+if /I %input% EQU feroxbuste cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbust cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbus cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbu cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxb cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU fero cls&goto startFeroxbusterPromptDialerMode
 if /I %input% EQU FileZilla-Clien cls&goto startFileZillaClientPromptDialerMode
 if /I %input% EQU FileZilla-Clie cls&goto startFileZillaClientPromptDialerMode
 if /I %input% EQU FileZilla-CL cls&goto startFileZillaCLIpromptDialerMode
@@ -155947,6 +157622,9 @@ if /I %input% EQU Dynacord-S cls&goto startDynacordSoniCUEpromptDialerMode
 if /I %input% EQU Dynacor cls&goto startDynacordSoniCUEpromptDialerMode
 if /I %input% EQU Dynaco cls&goto startDynacordSoniCUEpromptDialerMode
 if /I %input% EQU Dynac cls&goto startDynacordSoniCUEpromptDialerMode
+if /I %input% EQU DynamoRI cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoR cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynam cls&goto startDynamoRIOpromptDialerMode
 if /I %input% EQU Dyna cls&goto startDynacordSoniCUEpromptDialerMode
 goto :eof
 ::# Search Engine Fragments Start With C
@@ -156903,6 +158581,10 @@ if /I %input% EQU ADWcleaner cls&goto startMWBadwCleanerPromptDialerMode
 if /I %input% EQU ADWcleaner- cls&goto startMWBadwCleanerPromptDialerMode
 if /I %input% EQU ADWcleaner-A set input=Alert-3A&if exist MWB_ADWcleaner_A.lnk (start MWB_ADWcleaner_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU ADWcleaner-R set input=Alert-3R&if exist MWB_ADWcleaner_R.lnk (start MWB_ADWcleaner_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU AFL cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU AFL- cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU AFL-A set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU AFL-R set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Afterburner cls&goto startMSIafterburnerPromptDialerMode
 if /I %input% EQU Afterburner- cls&goto startMSIafterburnerPromptDialerMode
 if /I %input% EQU Afterburner-A set input=67MA&if exist MSI_Afterburner_A.lnk (start MSI_Afterburner_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -157388,6 +159070,10 @@ if /I %input% EQU ChimeraX-A set input=Omega-7HA&if exist ChimeraX_A.lnk (start 
 if /I %input% EQU ChimeraX-R set input=Omega-7HR&if exist ChimeraX_R.lnk (start ChimeraX_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU ChimeraX-I set input=Omega-7HI&if exist ChimeraX_I.exe (start ChimeraX_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU ChimeraX-O set input=Omega-7HO&if exist ChimeraX_O.lnk (start ChimeraX_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU chisel cls&goto startChiselPromptDialerMode
+if /I %input% EQU chisel- cls&goto startChiselPromptDialerMode
+if /I %input% EQU chisel-A set input=F6CA&if exist chisel_A.lnk (start chisel_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU chisel-R set input=F6CR&if exist chisel_R.lnk (start chisel_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Cinebench cls&goto startCinebenchPromptDialerMode
 if /I %input% EQU Cinebench- cls&goto startCinebenchPromptDialerMode
 if /I %input% EQU Cinebench-A set input=F2A&if exist Cinebench_A.lnk (start Cinebench_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -157591,6 +159277,10 @@ if /I %input% EQU Cytoscape-O set input=Omega-7CO&if exist Cytoscape_O.lnk (star
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With D
 :menuSearchEngineAlphabetized1StartWithD
+if /I %input% EQU dalfox cls&goto startDalfoxPromptDialerMode
+if /I %input% EQU dalfox- cls&goto startDalfoxPromptDialerMode
+if /I %input% EQU dalfox-A set input=F6DA&if exist dalfox_A.lnk (start dalfox_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU dalfox-R set input=F6DR&if exist dalfox_R.lnk (start dalfox_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Dash cls&goto startDashcamViewerPromptDialerMode
 if /I %input% EQU Dash- cls&goto startDashcamViewerPromptDialerMode
 if /I %input% EQU Dash-A set input=Omega-5A&if exist Dashcam_Viewer_A.lnk (start Dashcam_Viewer_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -157745,6 +159435,14 @@ if /I %input% EQU DWISM cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM- cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM-A set input=Omega-3DA&if exist DWISM_A.lnk (start DWISM_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU DWISM-R set input=Omega-3DR&if exist DWISM_R.lnk (start DWISM_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Dynamo cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynamo- cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynamo-A set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Dynamo-R set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DynamoRIO cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoRIO- cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoRIO-A set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU DynamoRIO-R set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With E
 :menuSearchEngineAlphabetized1StartWithE
@@ -157910,6 +159608,14 @@ if /I %input% EQU Fast-Node-Manager cls&goto startFastNodeManagerPromptDialerMod
 if /I %input% EQU Fast-Node-Manager- cls&goto startFastNodeManagerPromptDialerMode
 if /I %input% EQU Fast-Node-Manager-A set input=B3FA&if exist FNM_A.lnk (start FNM_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Fast-Node-Manager-R set input=B3FR&if exist FNM_R.lnk (start FNM_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ferox cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU ferox- cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU ferox-A set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU ferox-R set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU feroxbuster cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbuster- cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbuster-A set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU feroxbuster-R set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU ffuf cls&goto startFFUFpromptDialerMode
 if /I %input% EQU ffuf- cls&goto startFFUFpromptDialerMode
 if /I %input% EQU ffuf-A set input=CLI-94FA&if exist ffuf_A.lnk (start ffuf_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -158262,6 +159968,10 @@ if /I %input% EQU Gophish cls&goto startGophishPromptDialerMode
 if /I %input% EQU Gophish- cls&goto startGophishPromptDialerMode
 if /I %input% EQU Gophish-A set input=CLI-93PA&if exist Gophish_A.lnk (start Gophish_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Gophish-R set input=CLI-93PR&if exist Gophish_R.lnk (start Gophish_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU gowitness cls&goto startGowitnessPromptDialerMode
+if /I %input% EQU gowitness- cls&goto startGowitnessPromptDialerMode
+if /I %input% EQU gowitness-A set input=F8GA&if exist gowitness_A.lnk (start gowitness_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU gowitness-R set input=F8GR&if exist gowitness_R.lnk (start gowitness_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU GPT cls&goto startGPT4AllPromptDialerMode
 if /I %input% EQU GPT- cls&goto startGPT4AllPromptDialerMode
 if /I %input% EQU GPT-A set input=Workspace-99GA&if exist GPT4All_A.lnk (start GPT4All_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -158286,10 +159996,10 @@ if /I %input% EQU GPU-Z-I set input=F4I&if exist GPU-Z_I.exe (start GPU-Z_I.exe&
 if /I %input% EQU GPU-Z-O set input=F4O&if exist GPU-Z_O.lnk (start GPU-Z_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU GSUDO cls&goto startGSUDOpromptDialerMode
 if /I %input% EQU GSUDO- cls&goto startGSUDOpromptDialerMode
-if /I %input% EQU GSUDO-A set input=F6A&if exist GSUDO_A.lnk (start GSUDO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU GSUDO-R set input=F6R&if exist GSUDO_R.lnk (start GSUDO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU GSUDO-I set input=F6I&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU GSUDO-O set input=F6O&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU GSUDO-A set input=F6GA&if exist GSUDO_A.lnk (start GSUDO_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU GSUDO-R set input=F6GR&if exist GSUDO_R.lnk (start GSUDO_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU GSUDO-I set input=F6GI&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU GSUDO-O set input=F6GO&if exist GSUDO_I.msi (start GSUDO_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Gzip cls&goto startGzipPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With H
@@ -158430,6 +160140,14 @@ if /I %input% EQU Hound cls&goto startBloodHoundPromptDialerMode
 if /I %input% EQU Hound- cls&goto startBloodHoundPromptDialerMode
 if /I %input% EQU Hound-A set input=Network-3BA&if exist BloodHound_A.lnk (start BloodHound_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Hound-R set input=Network-3BR&if exist BloodHound_R.lnk (start BloodHound_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU http cls&goto startHTTPXpromptDialerMode
+if /I %input% EQU http- cls&goto startHTTPXpromptDialerMode
+if /I %input% EQU http-A set input=F6HA&if exist httpx_A.lnk (start httpx_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU http-R set input=F6HR&if exist httpx_R.lnk (start httpx_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU httpx cls&goto startHTTPXpromptDialerMode
+if /I %input% EQU httpx- cls&goto startHTTPXpromptDialerMode
+if /I %input% EQU httpx-A set input=F6HA&if exist httpx_A.lnk (start httpx_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU httpx-R set input=F6HR&if exist httpx_R.lnk (start httpx_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Hugo cls&goto startHugoPromptDialerMode
 if /I %input% EQU Hugo- cls&goto startHugoPromptDialerMode
 if /I %input% EQU Hugo-A set input=H8HA&if exist Hugo_A.lnk (start Hugo_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -158756,6 +160474,10 @@ if /I %input% EQU Kaspersky-Virus-Removal-Tool-A set input=Alert-6VA&if exist KV
 if /I %input% EQU Kaspersky-Virus-Removal-Tool-R set input=Alert-6VR&if exist KVRT_R.lnk (start KVRT_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Kaspersky-Virus-Removal-Tool-I set input=Alert-6VI&if exist KVRT_I.exe (start KVRT_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Kaspersky-Virus-Removal-Tool-O cls&set input=Alert-6VO&goto startUninstallationAlphabetized1Instructions
+if /I %input% EQU katana cls&goto startKatanaPromptDialerMode
+if /I %input% EQU katana- cls&goto startKatanaPromptDialerMode
+if /I %input% EQU katana-A set input=F8KA&if exist katana_A.lnk (start katana_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU katana-R set input=F8KR&if exist katana_R.lnk (start katana_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Key-R cls&goto startKeyRemapperPromptDialerMode
 if /I %input% EQU Key-R- cls&goto startKeyRemapperPromptDialerMode
 if /I %input% EQU Key-R-A set input=Background-5KA&if exist Key_Remapper_A.lnk (start Key_Remapper_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -159021,6 +160743,14 @@ if /I %input% EQU MiniTool-Partition-Wizard-A set input=H9MA&if exist MiniTool_P
 if /I %input% EQU MiniTool-Partition-Wizard-R set input=H9MR&if exist MiniTool_Partition_Wizard_R.lnk (start MiniTool_Partition_Wizard_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU MiniTool-Partition-Wizard-I set input=H9MI&if exist MiniTool_Partition_Wizard_I.exe (start MiniTool_Partition_Wizard_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU MiniTool-Partition-Wizard-O set input=H9MO&if exist MiniTool_Partition_Wizard_O.lnk (start MiniTool_Partition_Wizard_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU mitm cls&goto startMitmproxyPromptDialerMode
+if /I %input% EQU mitm- cls&goto startMitmproxyPromptDialerMode
+if /I %input% EQU mitm-A set input=F8MA&if exist mitmproxy_A.lnk (start mitmproxy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU mitm-R set input=F8MR&if exist mitmproxy_R.lnk (start mitmproxy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU mitmproxy cls&goto startMitmproxyPromptDialerMode
+if /I %input% EQU mitmproxy- cls&goto startMitmproxyPromptDialerMode
+if /I %input% EQU mitmproxy-A set input=F8MA&if exist mitmproxy_A.lnk (start mitmproxy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU mitmproxy-R set input=F8MR&if exist mitmproxy_R.lnk (start mitmproxy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU MobaSSH cls&goto startMobaSSHPromptDialerMode
 if /I %input% EQU MobaSSH- cls&goto startMobaSSHPromptDialerMode
 if /I %input% EQU MobaSSH-I set input=CLI-95MSI&if exist MobaSSH_I.exe (start MobaSSH_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -159275,6 +161005,10 @@ if /I %input% EQU NSIS-A set input=Installer-4A&if exist NSIS_A.lnk (start NSIS_
 if /I %input% EQU NSIS-R set input=Installer-4R&if exist NSIS_R.lnk (start NSIS_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU NSIS-I set input=Installer-4I&if exist NSIS_I.exe (start NSIS_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU NSIS-O set input=Installer-4O&if exist NSIS_O.lnk (start NSIS_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU nuclei cls&goto startNucleiPromptDialerMode
+if /I %input% EQU nuclei- cls&goto startNucleiPromptDialerMode
+if /I %input% EQU nuclei-A set input=F8NA&if exist nuclei_A.lnk (start nuclei_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU nuclei-R set input=F8NR&if exist nuclei_R.lnk (start nuclei_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU NuGet cls&goto startNuGetPromptDialerMode
 if /I %input% EQU NuGet- cls&goto startNuGetPromptDialerMode
 if /I %input% EQU NuGet-A set input=C9A&if exist NuGet_A.lnk (start NuGet_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -160437,6 +162171,10 @@ if /I %input% EQU Strawberry-Perl-A set input=CLI-5PA&if exist Strawberry_Perl_A
 if /I %input% EQU Strawberry-Perl-R set input=CLI-5PR&if exist Strawberry_Perl_R.lnk (start Strawberry_Perl_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Strawberry-Perl-I set input=CLI-5PI&if exist Strawberry_Perl_I.msi (start Strawberry_Perl_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Strawberry-Perl-O set input=CLI-5PO&if exist Strawberry_Perl_I.msi (start Strawberry_Perl_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU subfinder cls&goto startSubfinderPromptDialerMode
+if /I %input% EQU subfinder- cls&goto startSubfinderPromptDialerMode
+if /I %input% EQU subfinder-A set input=F9SA&if exist subfinder_A.lnk (start subfinder_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU subfinder-R set input=F9SR&if exist subfinder_R.lnk (start subfinder_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Sumatra cls&goto startSumatraPDFreaderPromptDialerMode
 if /I %input% EQU Sumatra- cls&goto startSumatraPDFreaderPromptDialerMode
 if /I %input% EQU Sumatra-A set input=C1SA&if exist Sumatra_PDF_Reader_A.lnk (start Sumatra_PDF_Reader_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -160629,6 +162367,14 @@ if /I %input% EQU TightVNC-A set input=Workspace-97TA&if exist TightVNC_A.lnk (s
 if /I %input% EQU TightVNC-R set input=Workspace-97TR&if exist TightVNC_R.lnk (start TightVNC_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU TightVNC-I set input=Workspace-97TI&if exist TightVNC_I.msi (start TightVNC_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU TightVNC-O set input=Workspace-97TO&if exist TightVNC_I.msi (start TightVNC_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Tiny cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU Tiny- cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU Tiny-A set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Tiny-R set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU TinyInst cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyInst- cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyInst-A set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU TinyInst-R set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Tortoise cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU Tortoise- cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU Tortoise-A cls&goto startTortoiseSVNrunAdminPromptDialerMode
@@ -160720,6 +162466,10 @@ if /I %input% EQU TranslucentTB cls&goto startTranslucentTBpromptDialerMode
 if /I %input% EQU TranslucentTB- cls&goto startTranslucentTBpromptDialerMode
 if /I %input% EQU TranslucentTB-A set input=I7A&if exist TranslucentTB_A.lnk (start TranslucentTB_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU TranslucentTB-R set input=I7R&if exist TranslucentTB_R.lnk (start TranslucentTB_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU trivy cls&goto startTrivyPromptDialerMode
+if /I %input% EQU trivy- cls&goto startTrivyPromptDialerMode
+if /I %input% EQU trivy-A set input=F9TA&if exist trivy_A.lnk (start trivy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU trivy-R set input=F9TR&if exist trivy_R.lnk (start trivy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Truffle cls&goto startTruffleHogPromptDialerMode
 if /I %input% EQU Truffle- cls&goto startTruffleHogPromptDialerMode
 if /I %input% EQU Truffle-A set input=CLI-94TA&if exist TruffleHog_A.lnk (start TruffleHog_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -160828,8 +162578,8 @@ if /I %input% EQU Velociraptor-A set input=CLI-6VA&if exist Velociraptor_A.lnk (
 if /I %input% EQU Velociraptor-R set input=CLI-6VR&if exist Velociraptor_R.lnk (start Velociraptor_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Ventoy cls&goto startVentoyPromptDialerMode
 if /I %input% EQU Ventoy- cls&goto startVentoyPromptDialerMode
-if /I %input% EQU Ventoy-A set input=F8A&if exist Ventoy_A.lnk (start Ventoy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU Ventoy-R set input=F8R&if exist Ventoy_R.lnk (start Ventoy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Ventoy-A set input=F8VA&if exist Ventoy_A.lnk (start Ventoy_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU Ventoy-R set input=F8VR&if exist Ventoy_R.lnk (start Ventoy_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Vesktop cls&goto startVesktopPromptDialerMode
 if /I %input% EQU Vesktop- cls&goto startVesktopPromptDialerMode
 if /I %input% EQU Vesktop-A set input=A8A&if exist Vesktop_A.lnk (start Vesktop_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -160905,6 +162655,13 @@ if /I %input% EQU Waterfox-Browser-A set input=A3A&if exist Waterfox_Browser_A.l
 if /I %input% EQU Waterfox-Browser-R set input=A3R&if exist Waterfox_Browser_R.lnk (start Waterfox_Browser_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Waterfox-Browser-I set input=A3I&if exist Waterfox_Browser_I.exe (start Waterfox_Browser_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Waterfox-Browser-O set input=A3O&if exist Waterfox_Browser_O.lnk (start Waterfox_Browser_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU wazuh cls&goto startWazuhPromptDialerMode
+if /I %input% EQU wazuh- cls&goto startWazuhPromptDialerMode
+if /I %input% EQU wazuh-A set input=F9WA&if exist wazuh_A.lnk (start wazuh_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU wazuh-R set input=F9WR&if exist wazuh_R.lnk (start wazuh_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU wazuh-I set input=F9WI&if exist wazuh_I.msi (start wazuh_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU wazuh-O set input=F9WO&if exist wazuh_I.msi (start wazuh_I.msi&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU wazuh-S set input=F9WS&if exist wazuh_S.lnk (start wazuh_S.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Whats cls&goto startWhatsAppPromptDialerMode
 if /I %input% EQU Whats- cls&goto startWhatsAppPromptDialerMode
 if /I %input% EQU Whats-A set input=Workspace-2WA&if exist WhatsApp_A.lnk (start WhatsApp_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -160929,6 +162686,10 @@ if /I %input% EQU Wifade-Core-A set input=CLI-91FA2&if exist Wifade_Core_A.lnk (
 if /I %input% EQU Wifade-Core-R set input=CLI-91FR2&if exist Wifade_Core_R.lnk (start Wifade_Core_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Wifade-Core-I set input=CLI-91FI&if exist Wifade_I.exe (start Wifade_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Wifade-Core-O set input=CLI-91FO&if exist Wifade_O.lnk (start Wifade_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU WinAFL cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU WinAFL- cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU WinAFL-A set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU WinAFL-R set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU WinCompose cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinCompose- cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinCompose-A set input=Background-3CA&if exist WinCompose_A.lnk (start WinCompose_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -160945,10 +162706,10 @@ if /I %input% EQU Windows-Maintenance-Tool-A set input=Network-3WA&if exist WMT_
 if /I %input% EQU Windows-Maintenance-Tool-R set input=Network-3WR&if exist WMT_R.lnk (start WMT_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU WinSCP cls&goto startWinSCPpromptDialerMode
 if /I %input% EQU WinSCP- cls&goto startWinSCPpromptDialerMode
-if /I %input% EQU WinSCP-A set input=F9A&if exist WinSCP_A.lnk (start WinSCP_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU WinSCP-R set input=F9R&if exist WinSCP_R.lnk (start WinSCP_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU WinSCP-I set input=F9I&if exist WinSCP_I.exe (start WinSCP_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
-if /I %input% EQU WinSCP-O set input=F9O&if exist WinSCP_O.lnk (start WinSCP_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU WinSCP-A set input=F9NA&if exist WinSCP_A.lnk (start WinSCP_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU WinSCP-R set input=F9NR&if exist WinSCP_R.lnk (start WinSCP_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU WinSCP-I set input=F9NI&if exist WinSCP_I.exe (start WinSCP_I.exe&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU WinSCP-O set input=F9NO&if exist WinSCP_O.lnk (start WinSCP_O.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU WinUtil cls&goto startWinUtilPromptDialerMode
 if /I %input% EQU WinUtil- cls&goto startWinUtilPromptDialerMode
 if /I %input% EQU WinUtil-A set input=Network-3UA&if exist WinUtil_A.lnk (start /min WinUtil_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -161314,6 +163075,10 @@ if /I %input% EQU XZ-R set input=CLI-8XR&if exist XZ_R.lnk (start XZ_R.lnk&goto 
 goto :eof
 ::# Search Engine Alphabetized Part 1 Start With Y
 :menuSearchEngineAlphabetized1StartWithY
+if /I %input% EQU yara cls&goto startYaraPromptDialerMode
+if /I %input% EQU yara- cls&goto startYaraPromptDialerMode
+if /I %input% EQU yara-A set input=F9YA&if exist yara_A.lnk (start yara_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
+if /I %input% EQU yara-R set input=F9YR&if exist yara_R.lnk (start yara_R.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
 if /I %input% EQU Yarn cls&goto startYarnPromptDialerMode
 if /I %input% EQU Yarn- cls&goto startYarnPromptDialerMode
 if /I %input% EQU Yarn-A set input=B8A&if exist Yarn_A.lnk (start Yarn_A.lnk&goto startPreExitAlphabetized1Prompt) else goto startFailedExitAlphabetized1Prompt
@@ -161527,6 +163292,7 @@ if /I %input% EQU Waterfo cls&goto startWaterfoxPromptDialerMode
 if /I %input% EQU Waterf cls&goto startWaterfoxPromptDialerMode
 if /I %input% EQU Water cls&goto startWaterfoxPromptDialerMode
 if /I %input% EQU Wate cls&goto startWaterfoxPromptDialerMode
+if /I %input% EQU wazu cls&goto startWazuhPromptDialerMode
 if /I %input% EQU WhatsAp cls&goto startWhatsAppPromptDialerMode
 if /I %input% EQU WhatsA cls&goto startWhatsAppPromptDialerMode
 if /I %input% EQU What cls&goto startWhatsAppPromptDialerMode
@@ -161535,6 +163301,7 @@ if /I %input% EQU Wifade-Co cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifade-C cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifad cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifa cls&goto startWifadePromptDialerMode
+if /I %input% EQU WinAF cls&goto startWinAFLpromptDialerMode
 if /I %input% EQU WinCompos cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinCompo cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinComp cls&goto startWinComposePromptDialerMode
@@ -161713,6 +163480,9 @@ if /I %input% EQU TightVN cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU TightV cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU Tight cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU Tigh cls&goto startTightVNCpromptDialerMode
+if /I %input% EQU TinyIns cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyIn cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyI cls&goto startTinyInstPromptDialerMode
 if /I %input% EQU TortoiseSV cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU TortoiseS cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU Tortois cls&goto startTortoiseSVNPromptDialerMode
@@ -161736,6 +163506,7 @@ if /I %input% EQU Translu cls&goto startTranslucentTBpromptDialerMode
 if /I %input% EQU Transl cls&goto startTranslucentTBpromptDialerMode
 if /I %input% EQU Trans cls&goto startTranslucentTBpromptDialerMode
 if /I %input% EQU Tran cls&goto startTranslucentTBpromptDialerMode
+if /I %input% EQU triv cls&goto startTrivyPromptDialerMode
 if /I %input% EQU TruffleHo cls&goto startTruffleHogPromptDialerMode
 if /I %input% EQU TruffleH cls&goto startTruffleHogPromptDialerMode
 if /I %input% EQU Truffl cls&goto startTruffleHogPromptDialerMode
@@ -161899,6 +163670,11 @@ if /I %input% EQU Strawbe cls&goto startPerlPromptDialerMode
 if /I %input% EQU Strawb cls&goto startPerlPromptDialerMode
 if /I %input% EQU Straw cls&goto startPerlPromptDialerMode
 if /I %input% EQU Stra cls&goto startPerlPromptDialerMode
+if /I %input% EQU subfinde cls&goto startSubfinderPromptDialerMode
+if /I %input% EQU subfind cls&goto startSubfinderPromptDialerMode
+if /I %input% EQU subfin cls&goto startSubfinderPromptDialerMode
+if /I %input% EQU subfi cls&goto startSubfinderPromptDialerMode
+if /I %input% EQU subf cls&goto startSubfinderPromptDialerMode
 if /I %input% EQU Sumatra-PDF-Reade cls&goto startSumatraPDFreaderPromptDialerMode
 if /I %input% EQU Sumatra-PDF-Read cls&goto startSumatraPDFreaderPromptDialerMode
 if /I %input% EQU Sumatra-PDF-Rea cls&goto startSumatraPDFreaderPromptDialerMode
@@ -162322,6 +164098,8 @@ if /I %input% EQU NotepadP cls&goto startNotepadPlusPlusPromptDialerMode
 if /I %input% EQU Notepad+ cls&goto startNotepadPlusPlusPromptDialerMode
 if /I %input% EQU Notepa cls&goto startNotepadPromptDialerMode
 if /I %input% EQU Notep cls&goto startNotepadPromptDialerMode
+if /I %input% EQU nucle cls&goto startNucleiPromptDialerMode
+if /I %input% EQU nucl cls&goto startNucleiPromptDialerMode
 if /I %input% EQU NuGe cls&goto startNuGetPromptDialerMode
 if /I %input% EQU NVCleanstal cls&goto startNVCleanstallPromptDialerMode
 if /I %input% EQU NVCleansta cls&goto startNVCleanstallPromptDialerMode
@@ -162429,6 +164207,10 @@ if /I %input% EQU MiniTool-Pa cls&goto startMiniToolPartitionWizardPromptDialerM
 if /I %input% EQU MiniTool-P cls&goto startMiniToolPartitionWizardPromptDialerMode
 if /I %input% EQU MiniToo cls&goto startMiniToolPartitionWizardPromptDialerMode
 if /I %input% EQU MiniTo cls&goto startMiniToolPartitionWizardPromptDialerMode
+if /I %input% EQU mitmprox cls&goto startMitmproxyPromptDialerMode
+if /I %input% EQU mitmpro cls&goto startMitmproxyPromptDialerMode
+if /I %input% EQU mitmpr cls&goto startMitmproxyPromptDialerMode
+if /I %input% EQU mitmp cls&goto startMitmproxyPromptDialerMode
 if /I %input% EQU MobaSS cls&goto startMobaSSHPromptDialerMode
 if /I %input% EQU MobaS cls&goto startMobaSSHPromptDialerMode
 if /I %input% EQU Mobate cls&goto startMobatekPromptDialerMode
@@ -162566,6 +164348,8 @@ if /I %input% EQU Kaspers cls&goto startSpecificationAlphabetized1Prompt
 if /I %input% EQU Kasper cls&goto startSpecificationAlphabetized1Prompt
 if /I %input% EQU Kaspe cls&goto startSpecificationAlphabetized1Prompt
 if /I %input% EQU Kasp cls&goto startSpecificationAlphabetized1Prompt
+if /I %input% EQU katan cls&goto startKatanaPromptDialerMode
+if /I %input% EQU kata cls&goto startKatanaPromptDialerMode
 if /I %input% EQU Key-Remappe cls&goto startKeyRemapperPromptDialerMode
 if /I %input% EQU Key-Remapp cls&goto startKeyRemapperPromptDialerMode
 if /I %input% EQU Key-Remap cls&goto startKeyRemapperPromptDialerMode
@@ -162863,6 +164647,12 @@ if /I %input% EQU Gophis cls&goto startGophishPromptDialerMode
 if /I %input% EQU Gophi cls&goto startGophishPromptDialerMode
 if /I %input% EQU Goph cls&goto startGophishPromptDialerMode
 if /I %input% EQU Gop cls&goto startGophishPromptDialerMode
+if /I %input% EQU gowitnes cls&goto startGowitnessPromptDialerMode
+if /I %input% EQU gowitne cls&goto startGowitnessPromptDialerMode
+if /I %input% EQU gowitn cls&goto startGowitnessPromptDialerMode
+if /I %input% EQU gowit cls&goto startGowitnessPromptDialerMode
+if /I %input% EQU gowi cls&goto startGowitnessPromptDialerMode
+if /I %input% EQU gow cls&goto startGowitnessPromptDialerMode
 if /I %input% EQU GPT4Al cls&goto startGPT4AllPromptDialerMode
 if /I %input% EQU GPT4A cls&goto startGPT4AllPromptDialerMode
 if /I %input% EQU GPT4 cls&goto startGPT4AllPromptDialerMode
@@ -162879,6 +164669,12 @@ if /I %input% EQU Fast-Node-M cls&goto startFastNodeManagerPromptDialerMode
 if /I %input% EQU Fast-Nod cls&goto startFastNodeManagerPromptDialerMode
 if /I %input% EQU Fast-No cls&goto startFastNodeManagerPromptDialerMode
 if /I %input% EQU Fast-N cls&goto startFastNodeManagerPromptDialerMode
+if /I %input% EQU feroxbuste cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbust cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbus cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbu cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxb cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU fero cls&goto startFeroxbusterPromptDialerMode
 if /I %input% EQU FileZilla-Clien cls&goto startFileZillaClientPromptDialerMode
 if /I %input% EQU FileZilla-Clie cls&goto startFileZillaClientPromptDialerMode
 if /I %input% EQU FileZilla-CL cls&goto startFileZillaCLIpromptDialerMode
@@ -163033,6 +164829,8 @@ if /I %input% EQU Ever cls&goto startEverythingPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Fragments Start With D
 :menuSearchEngineAlphabetized1FragmentsStartWithD
+if /I %input% EQU dalfo cls&goto startDalfoxPromptDialerMode
+if /I %input% EQU dalf cls&goto startDalfoxPromptDialerMode
 if /I %input% EQU Dashcam-Viewe cls&goto startDashcamViewerPromptDialerMode
 if /I %input% EQU Dashcam-View cls&goto startDashcamViewerPromptDialerMode
 if /I %input% EQU Dashcam-Vie cls&goto startDashcamViewerPromptDialerMode
@@ -163143,6 +164941,9 @@ if /I %input% EQU Dropbo cls&goto startDropboxPromptDialerMode
 if /I %input% EQU Dropb cls&goto startDropboxPromptDialerMode
 if /I %input% EQU Drop cls&goto startDropboxPromptDialerMode
 if /I %input% EQU DWIS cls&goto startDWISMPromptDialerMode
+if /I %input% EQU DynamoRI cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoR cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynam cls&goto startDynamoRIOpromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 1 Fragments Start With C
 :menuSearchEngineAlphabetized1FragmentsStartWithC
@@ -163215,6 +165016,8 @@ if /I %input% EQU Chem cls&goto startChemDrawSuitePromptDialerMode
 if /I %input% EQU Chimer cls&goto startChimeraXPromptDialerMode
 if /I %input% EQU Chime cls&goto startChimeraXPromptDialerMode
 if /I %input% EQU Chim cls&goto startChimeraXPromptDialerMode
+if /I %input% EQU chise cls&goto startChiselPromptDialerMode
+if /I %input% EQU chis cls&goto startChiselPromptDialerMode
 if /I %input% EQU Cinebenc cls&goto startCinebenchPromptDialerMode
 if /I %input% EQU Cineben cls&goto startCinebenchPromptDialerMode
 if /I %input% EQU Cinebe cls&goto startCinebenchPromptDialerMode
@@ -163730,6 +165533,10 @@ if /I %input% EQU ADWcleaner cls&goto startMWBadwCleanerPromptDialerMode
 if /I %input% EQU ADWcleaner- cls&goto startMWBadwCleanerPromptDialerMode
 if /I %input% EQU ADWcleaner-A set input=Alert-3A&if exist MWB_ADWcleaner_A.lnk (start MWB_ADWcleaner_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU ADWcleaner-R set input=Alert-3R&if exist MWB_ADWcleaner_R.lnk (start MWB_ADWcleaner_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU AFL cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU AFL- cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU AFL-A set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU AFL-R set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Afterburner cls&goto startMSIafterburnerPromptDialerMode
 if /I %input% EQU Afterburner- cls&goto startMSIafterburnerPromptDialerMode
 if /I %input% EQU Afterburner-A set input=67MA&if exist MSI_Afterburner_A.lnk (start MSI_Afterburner_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -164374,6 +166181,14 @@ if /I %input% EQU DWISM cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM- cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM-A set input=Omega-3DA&if exist DWISM_A.lnk (start DWISM_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU DWISM-R set input=Omega-3DR&if exist DWISM_R.lnk (start DWISM_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Dynamo cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynamo- cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynamo-A set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Dynamo-R set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DynamoRIO cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoRIO- cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoRIO-A set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU DynamoRIO-R set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With E
 :menuSearchEngineAlphabetized2StartWithE
@@ -164485,6 +166300,14 @@ if /I %input% EQU Everything-O set input=Background-7EO&if exist Everything_O.ln
 goto :eof
 ::# Search Engine Alphabetized Part 2 Start With F
 :menuSearchEngineAlphabetized2StartWithF
+if /I %input% EQU ferox cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU ferox- cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU ferox-A set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU ferox-R set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU feroxbuster cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbuster- cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbuster-A set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU feroxbuster-R set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU ffuf cls&goto startFFUFpromptDialerMode
 if /I %input% EQU ffuf- cls&goto startFFUFpromptDialerMode
 if /I %input% EQU ffuf-A set input=CLI-94FA&if exist ffuf_A.lnk (start ffuf_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -166438,6 +168261,14 @@ if /I %input% EQU TightVNC-A set input=Workspace-97TA&if exist TightVNC_A.lnk (s
 if /I %input% EQU TightVNC-R set input=Workspace-97TR&if exist TightVNC_R.lnk (start TightVNC_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU TightVNC-I set input=Workspace-97TI&if exist TightVNC_I.msi (start TightVNC_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU TightVNC-O set input=Workspace-97TO&if exist TightVNC_I.msi (start TightVNC_I.msi&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Tiny cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU Tiny- cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU Tiny-A set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU Tiny-R set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU TinyInst cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyInst- cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyInst-A set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU TinyInst-R set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Tortoise cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU Tortoise- cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU Tortoise-A cls&goto startTortoiseSVNrunAdminPromptDialerMode
@@ -166644,6 +168475,10 @@ if /I %input% EQU Wifade-Core-A set input=CLI-91FA2&if exist Wifade_Core_A.lnk (
 if /I %input% EQU Wifade-Core-R set input=CLI-91FR2&if exist Wifade_Core_R.lnk (start Wifade_Core_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Wifade-Core-I set input=CLI-91FI&if exist Wifade_I.exe (start Wifade_I.exe&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU Wifade-Core-O set input=CLI-91FO&if exist Wifade_O.lnk (start Wifade_O.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU WinAFL cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU WinAFL- cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU WinAFL-A set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
+if /I %input% EQU WinAFL-R set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
 if /I %input% EQU WinCompose cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinCompose- cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinCompose-A set input=Background-3CA&if exist WinCompose_A.lnk (start WinCompose_A.lnk&goto startPreExitAlphabetized2Prompt) else goto startFailedExitAlphabetized2Prompt
@@ -166935,6 +168770,7 @@ if /I %input% EQU Wifade-Co cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifade-C cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifad cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifa cls&goto startWifadePromptDialerMode
+if /I %input% EQU WinAF cls&goto startWinAFLpromptDialerMode
 if /I %input% EQU WinCompos cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinCompo cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinComp cls&goto startWinComposePromptDialerMode
@@ -167061,6 +168897,9 @@ if /I %input% EQU TightVN cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU TightV cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU Tight cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU Tigh cls&goto startTightVNCpromptDialerMode
+if /I %input% EQU TinyIns cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyIn cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyI cls&goto startTinyInstPromptDialerMode
 if /I %input% EQU TortoiseSV cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU TortoiseS cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU Tortois cls&goto startTortoiseSVNPromptDialerMode
@@ -167928,6 +169767,12 @@ if /I %input% EQU GPT4 cls&goto startGPT4AllPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Fragments Start With F
 :menuSearchEngineAlphabetized2FragmentsStartWithF
+if /I %input% EQU feroxbuste cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbust cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbus cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbu cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxb cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU fero cls&goto startFeroxbusterPromptDialerMode
 if /I %input% EQU FileZilla-Clien cls&goto startFileZillaClientPromptDialerMode
 if /I %input% EQU FileZilla-Clie cls&goto startFileZillaClientPromptDialerMode
 if /I %input% EQU FileZilla-CL cls&goto startFileZillaCLIpromptDialerMode
@@ -168146,6 +169991,9 @@ if /I %input% EQU dotNET- cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotNE cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU Dril cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU DWIS cls&goto startDWISMPromptDialerMode
+if /I %input% EQU DynamoRI cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoR cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynam cls&goto startDynamoRIOpromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 2 Fragments Start With C
 :menuSearchEngineAlphabetized2FragmentsStartWithC
@@ -168664,6 +170512,10 @@ if /I %input% EQU ADWcleaner cls&goto startMWBadwCleanerPromptDialerMode
 if /I %input% EQU ADWcleaner- cls&goto startMWBadwCleanerPromptDialerMode
 if /I %input% EQU ADWcleaner-A set input=Alert-3A&if exist MWB_ADWcleaner_A.lnk (start MWB_ADWcleaner_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU ADWcleaner-R set input=Alert-3R&if exist MWB_ADWcleaner_R.lnk (start MWB_ADWcleaner_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU AFL cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU AFL- cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU AFL-A set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU AFL-R set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Afterburner cls&goto startMSIafterburnerPromptDialerMode
 if /I %input% EQU Afterburner- cls&goto startMSIafterburnerPromptDialerMode
 if /I %input% EQU Afterburner-A set input=67MA&if exist MSI_Afterburner_A.lnk (start MSI_Afterburner_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -169308,6 +171160,14 @@ if /I %input% EQU DWISM cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM- cls&goto startDWISMPromptDialerMode
 if /I %input% EQU DWISM-A set input=Omega-3DA&if exist DWISM_A.lnk (start DWISM_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU DWISM-R set input=Omega-3DR&if exist DWISM_R.lnk (start DWISM_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Dynamo cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynamo- cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynamo-A set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Dynamo-R set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DynamoRIO cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoRIO- cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoRIO-A set input=CLI-1DA&if exist DynamoRIO_A.lnk (start DynamoRIO_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU DynamoRIO-R set input=CLI-1DR&if exist DynamoRIO_R.lnk (start DynamoRIO_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With E
 :menuSearchEngineAlphabetized3StartWithE
@@ -169419,6 +171279,14 @@ if /I %input% EQU Everything-O set input=Background-7EO&if exist Everything_O.ln
 goto :eof
 ::# Search Engine Alphabetized Part 3 Start With F
 :menuSearchEngineAlphabetized3StartWithF
+if /I %input% EQU ferox cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU ferox- cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU ferox-A set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU ferox-R set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU feroxbuster cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbuster- cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbuster-A set input=CLI-94BA&if exist feroxbuster_A.lnk (start feroxbuster_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU feroxbuster-R set input=CLI-94BR&if exist feroxbuster_R.lnk (start feroxbuster_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU ffuf cls&goto startFFUFpromptDialerMode
 if /I %input% EQU ffuf- cls&goto startFFUFpromptDialerMode
 if /I %input% EQU ffuf-A set input=CLI-94FA&if exist ffuf_A.lnk (start ffuf_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -171372,6 +173240,14 @@ if /I %input% EQU TightVNC-A set input=Workspace-97TA&if exist TightVNC_A.lnk (s
 if /I %input% EQU TightVNC-R set input=Workspace-97TR&if exist TightVNC_R.lnk (start TightVNC_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU TightVNC-I set input=Workspace-97TI&if exist TightVNC_I.msi (start TightVNC_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU TightVNC-O set input=Workspace-97TO&if exist TightVNC_I.msi (start TightVNC_I.msi&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Tiny cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU Tiny- cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU Tiny-A set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU Tiny-R set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU TinyInst cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyInst- cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyInst-A set input=CLI-92TA&if exist TinyInst_A.lnk (start TinyInst_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU TinyInst-R set input=CLI-92TR&if exist TinyInst_R.lnk (start TinyInst_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Tortoise cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU Tortoise- cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU Tortoise-A cls&goto startTortoiseSVNrunAdminPromptDialerMode
@@ -171578,6 +173454,10 @@ if /I %input% EQU Wifade-Core-A set input=CLI-91FA2&if exist Wifade_Core_A.lnk (
 if /I %input% EQU Wifade-Core-R set input=CLI-91FR2&if exist Wifade_Core_R.lnk (start Wifade_Core_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Wifade-Core-I set input=CLI-91FI&if exist Wifade_I.exe (start Wifade_I.exe&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU Wifade-Core-O set input=CLI-91FO&if exist Wifade_O.lnk (start Wifade_O.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU WinAFL cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU WinAFL- cls&goto startWinAFLpromptDialerMode
+if /I %input% EQU WinAFL-A set input=CLI-94AA&if exist WinAFL_A.lnk (start WinAFL_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
+if /I %input% EQU WinAFL-R set input=CLI-94AR&if exist WinAFL_R.lnk (start WinAFL_R.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
 if /I %input% EQU WinCompose cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinCompose- cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinCompose-A set input=Background-3CA&if exist WinCompose_A.lnk (start WinCompose_A.lnk&goto startPreExitAlphabetized3Prompt) else goto startFailedExitAlphabetized3Prompt
@@ -171869,6 +173749,7 @@ if /I %input% EQU Wifade-Co cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifade-C cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifad cls&goto startWifadePromptDialerMode
 if /I %input% EQU Wifa cls&goto startWifadePromptDialerMode
+if /I %input% EQU WinAF cls&goto startWinAFLpromptDialerMode
 if /I %input% EQU WinCompos cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinCompo cls&goto startWinComposePromptDialerMode
 if /I %input% EQU WinComp cls&goto startWinComposePromptDialerMode
@@ -171995,6 +173876,9 @@ if /I %input% EQU TightVN cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU TightV cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU Tight cls&goto startTightVNCpromptDialerMode
 if /I %input% EQU Tigh cls&goto startTightVNCpromptDialerMode
+if /I %input% EQU TinyIns cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyIn cls&goto startTinyInstPromptDialerMode
+if /I %input% EQU TinyI cls&goto startTinyInstPromptDialerMode
 if /I %input% EQU TortoiseSV cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU TortoiseS cls&goto startTortoiseSVNPromptDialerMode
 if /I %input% EQU Tortois cls&goto startTortoiseSVNPromptDialerMode
@@ -172862,6 +174746,12 @@ if /I %input% EQU GPT4 cls&goto startGPT4AllPromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Fragments Start With F
 :menuSearchEngineAlphabetized3FragmentsStartWithF
+if /I %input% EQU feroxbuste cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbust cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbus cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxbu cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU feroxb cls&goto startFeroxbusterPromptDialerMode
+if /I %input% EQU fero cls&goto startFeroxbusterPromptDialerMode
 if /I %input% EQU FileZilla-Clien cls&goto startFileZillaClientPromptDialerMode
 if /I %input% EQU FileZilla-Clie cls&goto startFileZillaClientPromptDialerMode
 if /I %input% EQU FileZilla-CL cls&goto startFileZillaCLIpromptDialerMode
@@ -173080,6 +174970,9 @@ if /I %input% EQU dotNET- cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU dotNE cls&goto startdotNETframeworkPromptDialerMode
 if /I %input% EQU Dril cls&goto startDiskDrillPromptDialerMode
 if /I %input% EQU DWIS cls&goto startDWISMPromptDialerMode
+if /I %input% EQU DynamoRI cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU DynamoR cls&goto startDynamoRIOpromptDialerMode
+if /I %input% EQU Dynam cls&goto startDynamoRIOpromptDialerMode
 goto :eof
 ::# Search Engine Alphabetized Part 3 Fragments Start With C
 :menuSearchEngineAlphabetized3FragmentsStartWithC
@@ -177993,6 +179886,7 @@ if /I %input% EQU compari cls&set input=Comparisons&goto startComparisonsInstrea
 if /I %input% EQU compar cls&set input=Comparisons&goto startComparisonsInstream
 if /I %input% EQU compa cls&set input=Comparisons&goto startComparisonsInstream
 if /I %input% EQU comp cls&set input=Comparisons&goto startComparisonsInstream
+if /I %input% EQU com cls&set input=Comparisons&goto startComparisonsInstream
 if /I %input% EQU copyta cls&set input=Copy&goto startCopyInstream
 if /I %input% EQU copyt cls&set input=Copy&goto startCopyInstream
 if /I %input% EQU cop cls&set input=Copy&goto startCopyInstream
@@ -178207,7 +180101,7 @@ echo  Founded/Released: 04/18/2025
 echo         Publicity: Public
 echo            Status: Inactive
 echo    Current Update: 2.0.0.1
-echo        Patch Date: 12/21/2026
+echo        Patch Date: 12/28/2026
 echo  Target Filenames: Applications.bat
 echo   Additional Info: Compatible with Windows 10 ^& 11. No administrator privilages required.
 echo                 +: Art Design taken from https://patorjk.com. Dot Art does not show for Windows 10.
@@ -178397,16 +180291,24 @@ echo.
 echo                       Complete List: 80 Best Ethical Hacking Tools for Kali Linux 2026
 echo                       URL:"https://www.youtube.com/watch?v=-0uCJaaLTYE"
 echo.
+echo                       This is What Real Hacking ACTUALLY Looks Like
+echo                       URL:"https://www.youtube.com/watch?v=mSMWZUJvDrA"(Part 1)
+echo                       URL:"https://www.youtube.com/watch?v=Z_r3it_eAEE"(Part 2)
+echo.
 echo.
 echo.
 echo Suggested List of Great Hacker Tools for Linux Distributions such as Kali Linux:
 echo.
 echo                       Ettercap
 echo                       Nikto
+echo                       SecLists
 echo                       Social-Engineering-Toolkit (SET)
 echo                       Empire
 echo                       Cobalt Strike
+echo                       Kiterunner
+echo                       MVT
 echo                       Sn1per
+echo                       Prowler
 echo                       Responder
 echo                       XSS Hunter
 echo.
@@ -178435,9 +180337,51 @@ echo                DriverPack:"https://driverpack.io/en"
 echo.
 echo.
 echo.
+echo Wireless Network Mapping:
+echo.
+echo                     WiGLE:"https://wigle.net/"
+echo.
+echo.
+echo.
 echo Universal Search Engine:
 echo.
 echo                    Shodan:"https://www.shodan.io/"
+echo.
+echo.
+echo.
+echo List of Unix-like Executables:
+echo.
+echo                  GTFOBins:"https://gtfobins.org/"
+echo.
+echo.
+echo.
+echo Browser-Based Web App:
+echo.
+echo                 CyberChef:"https://gchq.github.io/CyberChef/"
+echo.
+echo.
+echo.
+echo Certificate Search:
+echo.
+echo                    crt.sh:"https://crt.sh/"
+echo.
+echo.
+echo.
+echo Web-Based Directory of Open-Source Intelligence Tools:
+echo.
+echo           OSINT Framework:"https://osintframework.com/"
+echo.
+echo.
+echo.
+echo Password Hash Cracker:
+echo.
+echo              CrackStation:"https://crackstation.net/"
+echo.
+echo.
+echo.
+echo Website Compromise Checker:
+echo.
+echo         Have I Been Pwned:"https://haveibeenpwned.com/"
 echo.
 echo.
 echo.
@@ -192228,6 +194172,11 @@ if exist WinSCP_I.exe (
 ) else (
     echo "WinSCP_I.exe" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist wazuh_I.msi (
+    echo "wazuh_I.msi" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "wazuh_I.msi" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Cloudflare_WARP_I.msi (
     echo "Cloudflare_WARP_I.msi" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -192721,6 +194670,7 @@ echo [38;2;0;255;0mCharacter-Map[0m
 echo [38;2;0;255;0mChatterino[0m
 echo [38;2;0;255;0mCheat-Engine[0m
 echo [38;2;0;255;0mChess-Titans[0m
+echo [38;2;0;255;0mchisel[0m
 echo [38;2;0;255;0mChrome-Browser[0m
 echo [38;2;0;255;0mChrome-Browser-Beta[0m
 echo [38;2;0;255;0mChrome-Browser-Developer[0m
@@ -192747,6 +194697,7 @@ echo [38;2;0;255;0mCrystalDiskInfo[0m
 echo [38;2;0;255;0mCutter[0m
 echo [38;2;0;255;0mCygwin[0m
 echo [38;2;0;255;0mCytoscape[0m
+echo [38;2;0;255;0mdalfox[0m
 echo [38;2;0;255;0mDDU[0m
 echo [38;2;0;255;0mDependency-Walker[0m
 echo [38;2;0;255;0mDeskflow[0m
@@ -192764,6 +194715,7 @@ echo [38;2;0;255;0mdotPeek[0m
 echo [38;2;0;255;0mdotNET-Version[0m
 echo [38;2;0;255;0mDrive-Scanner[0m
 echo [38;2;0;255;0mDynacord-SoniCUE[0m
+echo [38;2;0;255;0mDynamoRIO[0m
 echo [38;2;0;255;0mE-Start[0m
 echo [38;2;0;255;0mEclipse-IDE-C-and-Cpp[0m
 echo [38;2;0;255;0mEclipse-IDE-Eclipse-Committers[0m
@@ -192794,6 +194746,7 @@ echo [38;2;0;255;0mExplorerPatcher[0m
 echo [38;2;0;255;0mF2KO-BAT2EXE[0m
 echo [38;2;0;255;0mFaceswap[0m
 echo [38;2;0;255;0mFadCrypt[0m
+echo [38;2;0;255;0mferoxbuster[0m
 echo [38;2;0;255;0mffuf[0m
 echo [38;2;0;255;0mFirefox-Browser-Classic[0m
 echo [38;2;0;255;0mFirefox-Browser-Nightly[0m
@@ -192819,6 +194772,7 @@ echo [38;2;0;255;0mGnuWin32[0m
 echo [38;2;0;255;0mGo[0m
 echo [38;2;0;255;0mGobuster[0m
 echo [38;2;0;255;0mGodot[0m
+echo [38;2;0;255;0mgowitness[0m
 echo [38;2;0;255;0mGoogle-Chrome-Browser[0m
 echo [38;2;0;255;0mGoogle-Chrome-Browser-Beta[0m
 echo [38;2;0;255;0mGoogle-Chrome-Browser-Developer[0m
@@ -192839,6 +194793,7 @@ echo [38;2;0;255;0mHelium-Browser[0m
 echo [38;2;0;255;0mHelpWire[0m
 echo [38;2;0;255;0mHexAlter[0m
 echo [38;2;0;255;0mHGPAKTool[0m
+echo [38;2;0;255;0mhttpx[0m
 echo [38;2;0;255;0mHugo[0m
 echo [38;2;0;255;0mHydra[0m
 echo [38;2;0;255;0miBioSim[0m
@@ -192868,6 +194823,7 @@ echo [38;2;0;255;0mJojoDiff[0m
 echo [38;2;0;255;0mJoplin[0m
 echo [38;2;0;255;0mJPEGView[0m
 echo [38;2;0;255;0mKART[0m
+echo [38;2;0;255;0mkatana[0m
 echo [38;2;0;255;0mKeePass[0m
 echo [38;2;0;255;0mKLite-Codec[0m
 echo [38;2;0;255;0mKodi-Media-Center[0m
@@ -192896,6 +194852,7 @@ echo [38;2;0;255;0mMinesweeper[0m
 echo [38;2;0;255;0mMinGW[0m
 echo [38;2;0;255;0mMiniforge[0m
 echo [38;2;0;255;0mMinipro[0m
+echo [38;2;0;255;0mmitmproxy[0m
 echo [38;2;0;255;0mModMii[0m
 echo [38;2;0;255;0mModrinth[0m
 echo [38;2;0;255;0mMongoDB[0m
@@ -192922,6 +194879,7 @@ echo [38;2;0;255;0mNotepad[0m
 echo [38;2;0;255;0mNotepad++[0m
 echo [38;2;0;255;0mNorton-Power-Eraser[0m
 echo [38;2;0;255;0mNSIS[0m
+echo [38;2;0;255;0mnuclei[0m
 echo [38;2;0;255;0mNuGet[0m
 echo [38;2;0;255;0mNVCleanstall[0m
 echo [38;2;0;255;0mNX-NoMachine[0m
@@ -193034,6 +194992,7 @@ echo [38;2;0;255;0mStarship[0m
 echo [38;2;0;255;0mStellarium[0m
 echo [38;2;0;255;0mStinger[0m
 echo [38;2;0;255;0mStrawberry-Perl[0m
+echo [38;2;0;255;0msubfinder[0m
 echo [38;2;0;255;0mSumatra-PDF-Reader[0m
 echo [38;2;0;255;0mSunshine[0m
 echo [38;2;0;255;0mSuperF4[0m
@@ -193052,6 +195011,7 @@ echo [38;2;0;255;0mThreadtear[0m
 echo [38;2;0;255;0mThunderbird[0m
 echo [38;2;0;255;0mTigerVNC[0m
 echo [38;2;0;255;0mTightVNC[0m
+echo [38;2;0;255;0mTinyInst[0m
 echo [38;2;0;255;0mToolbox[0m
 echo [38;2;0;255;0mTor-Browser[0m
 echo [38;2;0;255;0mTortoiseSVN[0m
@@ -193067,6 +195027,7 @@ echo [38;2;0;255;0mTortoiseSVN-ConnectVPN[0m
 echo [38;2;0;255;0mTortoiseSVN-RTFM[0m
 echo [38;2;0;255;0mTraceX[0m
 echo [38;2;0;255;0mTranslucentTB[0m
+echo [38;2;0;255;0mtrivy[0m
 echo [38;2;0;255;0mTruffleHog[0m
 echo [38;2;0;255;0mTurboVNC[0m
 echo [38;2;0;255;0mTURNt[0m
@@ -193088,8 +195049,10 @@ echo [38;2;0;255;0mVivaldi-Browser[0m
 echo [38;2;0;255;0mVLC-Media-Player[0m
 echo [38;2;0;255;0mVSCodium[0m
 echo [38;2;0;255;0mWaterfox-Browser[0m
+echo [38;2;0;255;0mwazuh[0m
 echo [38;2;0;255;0mWDK[0m
 echo [38;2;0;255;0mWhatsApp[0m
+echo [38;2;0;255;0mWinAFL[0m
 echo [38;2;0;255;0mWinBoard[0m
 echo [38;2;0;255;0mWinCompose[0m
 echo [38;2;0;255;0mWindhawk[0m
@@ -193111,6 +195074,7 @@ echo [38;2;0;255;0mXming (2007 ^& older)[0m
 echo [38;2;0;255;0mXournal++[0m
 echo [38;2;0;255;0mXpra[0m
 echo [38;2;0;255;0mXZ[0m
+echo [38;2;0;255;0myara[0m
 echo [38;2;0;255;0mYarn[0m
 echo [38;2;0;255;0myEd[0m
 echo [38;2;0;255;0mZed[0m
@@ -193468,7 +195432,7 @@ echo Opera Add-ons: "https://addons.opera.com/en/extensions"
 echo.
 echo.
 echo.
-echo More will follow...
+echo More will follow.....
 echo.
 powershell -command "& {Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^+{Home}');}"
 goto :eof
@@ -194417,6 +196381,16 @@ if exist CMake_CLI_R.lnk (
 ) else (
     echo "CMake_CLI_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist DynamoRIO_A.lnk (
+    echo "DynamoRIO_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "DynamoRIO_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist DynamoRIO_R.lnk (
+    echo "DynamoRIO_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "DynamoRIO_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist John_the_Ripper_A.lnk (
     echo "John_the_Ripper_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -194714,6 +196688,16 @@ if exist Apktool_R.lnk (
 ) else (
     echo "Apktool_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist TinyInst_A.lnk (
+    echo "TinyInst_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "TinyInst_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist TinyInst_R.lnk (
+    echo "TinyInst_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "TinyInst_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Snort_A.lnk (
     echo "Snort_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -194759,6 +196743,16 @@ if exist ffuf_R.lnk (
 ) else (
     echo "ffuf_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist feroxbuster_A.lnk (
+    echo "feroxbuster_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "feroxbuster_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist feroxbuster_R.lnk (
+    echo "feroxbuster_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "feroxbuster_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist Gitleaks_A.lnk (
     echo "Gitleaks_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -194788,6 +196782,16 @@ if exist TruffleHog_R.lnk (
     echo "TruffleHog_R.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "TruffleHog_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist WinAFL_A.lnk (
+    echo "WinAFL_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "WinAFL_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist WinAFL_R.lnk (
+    echo "WinAFL_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "WinAFL_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist MobaXterm_A.lnk (
     echo "MobaXterm_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -206482,6 +208486,36 @@ if exist GSUDO_O.lnk (
 ) else (
     echo "GSUDO_O.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist chisel_A.lnk (
+    echo "chisel_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "chisel_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist chisel_R.lnk (
+    echo "chisel_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "chisel_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist dalfox_A.lnk (
+    echo "dalfox_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "dalfox_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist dalfox_R.lnk (
+    echo "dalfox_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "dalfox_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist httpx_A.lnk (
+    echo "httpx_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "httpx_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist httpx_R.lnk (
+    echo "httpx_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "httpx_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist DDU_A.lnk (
     echo "DDU_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -206507,6 +208541,46 @@ if exist Ventoy_R.lnk (
 ) else (
     echo "Ventoy_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
+if exist gowitness_A.lnk (
+    echo "gowitness_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "gowitness_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist gowitness_R.lnk (
+    echo "gowitness_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "gowitness_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist katana_A.lnk (
+    echo "katana_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "katana_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist katana_R.lnk (
+    echo "katana_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "katana_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist mitmproxy_A.lnk (
+    echo "mitmproxy_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "mitmproxy_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist mitmproxy_R.lnk (
+    echo "mitmproxy_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "mitmproxy_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist nuclei_A.lnk (
+    echo "nuclei_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "nuclei_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist nuclei_R.lnk (
+    echo "nuclei_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "nuclei_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
 if exist WinSCP_A.lnk (
     echo "WinSCP_A.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
@@ -206521,6 +208595,51 @@ if exist WinSCP_O.lnk (
     echo "WinSCP_O.lnk" [38;2;0;255;0mcurrently exists[0m.
 ) else (
     echo "WinSCP_O.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist subfinder_A.lnk (
+    echo "subfinder_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "subfinder_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist subfinder_R.lnk (
+    echo "subfinder_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "subfinder_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist trivy_A.lnk (
+    echo "trivy_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "trivy_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist trivy_R.lnk (
+    echo "trivy_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "trivy_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist wazuh_A.lnk (
+    echo "wazuh_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "wazuh_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist wazuh_R.lnk (
+    echo "wazuh_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "wazuh_R.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist wazuh_S.lnk (
+    echo "wazuh_S.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "wazuh_S.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist yara_A.lnk (
+    echo "yara_A.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "yara_A.lnk" [38;2;255;0;0mdoes not exist[0m.
+)
+if exist yara_R.lnk (
+    echo "yara_R.lnk" [38;2;0;255;0mcurrently exists[0m.
+) else (
+    echo "yara_R.lnk" [38;2;255;0;0mdoes not exist[0m.
 )
 if exist Cloudflare_WARP_A.lnk (
     echo "Cloudflare_WARP_A.lnk" [38;2;0;255;0mcurrently exists[0m.
@@ -208036,6 +210155,8 @@ echo [38;2;0;0;255mChimeraX-A[0m
 echo [38;2;0;255;0mChimeraX-R[0m
 echo [38;2;255;255;0mChimeraX-I[0m
 echo [38;2;255;0;0mChimeraX-O[0m
+echo [38;2;0;0;255mchisel-A[0m
+echo [38;2;0;255;0mchisel-R[0m
 echo [38;2;0;0;255mChrome-Browser-A[0m
 echo [38;2;0;255;0mChrome-Browser-R[0m
 echo [38;2;255;255;0mChrome-Browser-I[0m
@@ -208141,6 +210262,8 @@ echo [38;2;0;0;255mCytoscape-A[0m
 echo [38;2;0;255;0mCytoscape-R[0m
 echo [38;2;255;255;0mCytoscape-I[0m
 echo [38;2;255;0;0mCytoscape-O[0m
+echo [38;2;0;0;255mdalfox-A[0m
+echo [38;2;0;255;0mdalfox-R[0m
 echo [38;2;0;0;255mDashcam-Viewer-A[0m
 echo [38;2;0;255;0mDashcam-Viewer-R[0m
 echo [38;2;255;255;0mDashcam-Viewer-I[0m
@@ -208240,6 +210363,8 @@ echo [38;2;0;255;0mDWISM-R[0m
 echo [38;2;0;0;255mDynacord-SoniCUE-A[0m
 echo [38;2;0;255;0mDynacord-SoniCUE-R[0m
 echo [38;2;255;255;0mDynacord-SoniCUE-I[0m
+echo [38;2;0;0;255mDynamoRIO-A[0m
+echo [38;2;0;255;0mDynamoRIO-R[0m
 echo [38;2;0;0;255mE-Start-A[0m
 echo [38;2;0;255;0mE-Start-R[0m
 echo [38;2;255;255;0mE-Start-I[0m
@@ -208465,6 +210590,8 @@ echo [38;2;0;0;255mFadCrypt-A[0m
 echo [38;2;0;255;0mFadCrypt-R[0m
 echo [38;2;255;255;0mFadCrypt-I[0m
 echo [38;2;255;0;0mFadCrypt-O[0m
+echo [38;2;0;0;255mferoxbuster-A[0m
+echo [38;2;0;255;0mferoxbuster-R[0m
 echo [38;2;0;0;255mffuf-A[0m
 echo [38;2;0;255;0mffuf-R[0m
 echo [38;2;0;0;255mFileZilla-Client-A[0m
@@ -208619,6 +210746,8 @@ echo [38;2;0;0;255mGoLand-A[0m
 echo [38;2;0;255;0mGoLand-R[0m
 echo [38;2;255;255;0mGoLand-I[0m
 echo [38;2;255;0;0mGoLand-O[0m
+echo [38;2;0;0;255mgowitness-A[0m
+echo [38;2;0;255;0mgowitness-R[0m
 echo [38;2;0;0;255mGood-Old-Games-A[0m
 echo [38;2;0;255;0mGood-Old-Games-R[0m
 echo [38;2;255;255;0mGood-Old-Games-I[0m
@@ -208715,6 +210844,8 @@ echo [38;2;0;0;255mHTML-Compiler-A[0m
 echo [38;2;0;255;0mHTML-Compiler-R[0m
 echo [38;2;255;255;0mHTML-Compiler-I[0m
 echo [38;2;255;0;0mHTML-Compiler-O[0m
+echo [38;2;0;0;255mhttpx-A[0m
+echo [38;2;0;255;0mhttpx-R[0m
 echo [38;2;0;0;255mHugo-A[0m
 echo [38;2;0;255;0mHugo-R[0m
 echo [38;2;0;0;255mHWiNFO-A[0m
@@ -208853,6 +210984,8 @@ echo [38;2;255;0;0mJRiver-Media-Center-O[0m
 echo [38;2;0;0;255mKART-A[0m
 echo [38;2;0;255;0mKART-R[0m
 echo [38;2;255;255;0mKART-I[0m
+echo [38;2;0;0;255mkatana-A[0m
+echo [38;2;0;255;0mkatana-R[0m
 echo [38;2;0;0;255mKeePass-A[0m
 echo [38;2;0;255;0mKeePass-R[0m
 echo [38;2;255;255;0mKeePass-I[0m
@@ -209012,6 +211145,8 @@ echo [38;2;0;0;255mMiniTool-Partition-Wizard-A[0m
 echo [38;2;0;255;0mMiniTool-Partition-Wizard-R[0m
 echo [38;2;255;255;0mMiniTool-Partition-Wizard-I[0m
 echo [38;2;255;0;0mMiniTool-Partition-Wizard-O[0m
+echo [38;2;0;0;255mmitmproxy-A[0m
+echo [38;2;0;255;0mmitmproxy-R[0m
 echo [38;2;255;255;0mMobaSSH-I[0m
 echo [38;2;0;0;255mMobaXterm-A[0m
 echo [38;2;0;255;0mMobaXterm-R[0m
@@ -209172,6 +211307,8 @@ echo [38;2;0;0;255mNSIS-A[0m
 echo [38;2;0;255;0mNSIS-R[0m
 echo [38;2;255;255;0mNSIS-I[0m
 echo [38;2;255;0;0mNSIS-O[0m
+echo [38;2;0;0;255mnuclei-A[0m
+echo [38;2;0;255;0mnuclei-R[0m
 echo [38;2;0;0;255mNuGet-A[0m
 echo [38;2;0;255;0mNuGet-R[0m
 echo [38;2;0;0;255mNVCleanstall-A[0m
@@ -209800,6 +211937,8 @@ echo [38;2;0;0;255mStreamFab-A[0m
 echo [38;2;0;255;0mStreamFab-R[0m
 echo [38;2;255;255;0mStreamFab-I[0m
 echo [38;2;255;0;0mStreamFab-O[0m
+echo [38;2;0;0;255msubfinder-A[0m
+echo [38;2;0;255;0msubfinder-R[0m
 echo [38;2;0;0;255mSublime-Text-A[0m
 echo [38;2;0;255;0mSublime-Text-R[0m
 echo [38;2;255;255;0mSublime-Text-I[0m
@@ -209890,6 +212029,8 @@ echo [38;2;255;0;0mTigerVNC-O[0m
 echo [38;2;0;0;255mTightVNC-A[0m
 echo [38;2;0;255;0mTightVNC-R[0m
 echo [38;2;255;255;0mTightVNC-I[0m
+echo [38;2;0;0;255mTinyInst-A[0m
+echo [38;2;0;255;0mTinyInst-R[0m
 echo [38;2;0;0;255mTI-Nspire-CX-Premium-Teacher-Software-A[0m
 echo [38;2;0;255;0mTI-Nspire-CX-Premium-Teacher-Software-R[0m
 echo [38;2;0;0;255mTI-Nspire-CX-CAS-Premium-Teacher-Software-A[0m
@@ -209941,6 +212082,8 @@ echo [38;2;0;0;255mTreeSize-A[0m
 echo [38;2;0;255;0mTreeSize-R[0m
 echo [38;2;255;255;0mTreeSize-I[0m
 echo [38;2;255;0;0mTreeSize-O[0m
+echo [38;2;0;0;255mtrivy-A[0m
+echo [38;2;0;255;0mtrivy-R[0m
 echo [38;2;0;0;255mTruffleHog-A[0m
 echo [38;2;0;255;0mTruffleHog-R[0m
 echo [38;2;0;0;255mTunePat-Amazon-Music-Converter-A[0m
@@ -210122,6 +212265,10 @@ echo [38;2;0;0;255mWaterfox-Browser-A[0m
 echo [38;2;0;255;0mWaterfox-Browser-R[0m
 echo [38;2;255;255;0mWaterfox-Browser-I[0m
 echo [38;2;255;0;0mWaterfox-Browser-O[0m
+echo [38;2;0;0;255mwazuh-A[0m
+echo [38;2;0;255;0mwazuh-R[0m
+echo [38;2;255;255;0mwazuh-I[0m
+echo [38;2;0;255;255mwazuh-S[0m
 echo [38;2;255;255;0mWDK-I[0m
 echo [38;2;0;0;255mWebStorm-A[0m
 echo [38;2;0;255;0mWebStorm-R[0m
@@ -210136,6 +212283,8 @@ echo [38;2;255;255;0mWhatsUp-Gold-I[0m
 echo [38;2;0;0;255mWinAce-A[0m
 echo [38;2;0;255;0mWinAce-R[0m
 echo [38;2;255;255;0mWinAce-I[0m
+echo [38;2;0;0;255mWinAFL-A[0m
+echo [38;2;0;255;0mWinAFL-R[0m
 echo [38;2;0;0;255mWinamp-A[0m
 echo [38;2;0;255;0mWinamp-R[0m
 echo [38;2;255;255;0mWinamp-I[0m
@@ -210251,6 +212400,8 @@ echo [38;2;255;255;0mXpra-I[0m
 echo [38;2;255;0;0mXpra-O[0m
 echo [38;2;0;0;255mXZ-A[0m
 echo [38;2;0;255;0mXZ-R[0m
+echo [38;2;0;0;255myara-A[0m
+echo [38;2;0;255;0myara-R[0m
 echo [38;2;0;0;255mYarn-A[0m
 echo [38;2;0;255;0mYarn-R[0m
 echo [38;2;0;0;255myEd-A[0m
