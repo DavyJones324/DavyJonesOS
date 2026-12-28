@@ -1,0 +1,16 @@
+
+echo ------------------------------------------------------------------------------------------------------------------------
+echo  Author/Developer: 
+echo     Software Type: 
+echo          Category: 
+echo      License Type: 
+echo           Website: 
+echo  Founded/Released: 
+echo         Publicity: 
+echo            Status: 
+echo    Current Update: 
+echo        Patch Date: 
+echo  Target Filenames: 
+echo   Additional Info: 
+echo                 +: 
+echo ------------------------------------------------------------------------------------------------------------------------
