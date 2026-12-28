@@ -1,4 +1,5 @@
 @echo off
+cd C:\CLI_Tools\GnuWin32\bin
 @set path=C:\CLI_Tools\GnuWin32\bin;%path%
 echo Options: Any EXE put there from the GNU installers can be invoked by its name.
 echo.

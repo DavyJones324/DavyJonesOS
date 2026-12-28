@@ -1,4 +1,5 @@
 @echo off
+cd C:\CLI_Tools\Go
 @set path=C:\CLI_Tools\Go%path%
 echo Main Options: go, gofmt
 echo.

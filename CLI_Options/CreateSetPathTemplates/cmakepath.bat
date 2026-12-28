@@ -15,6 +15,7 @@ if %errorlevel% == 0 (
     goto menuOptions
 )
 :startCMakeMainPrompt3
+cd C:\CLI_Tools\CMake\CMake_Legacy\bin
 @set path=C:\CLI_Tools\CMake\CMake_Legacy\bin;%path%
 echo Current version of CMake is:
 cmake --version
@@ -23,7 +24,8 @@ echo Options: cmake, cmake-gui, cmcldeps, cpack, ctest
 echo.
 goto :eof
 :startCMakeMainPrompt4
-@set path=C:\CLI_Tools\CMake\CMake_Latest_bin;%path%
+cd C:\CLI_Tools\CMake\CMake_Latest\bin
+@set path=C:\CLI_Tools\CMake\CMake_Latest\bin;%path%
 echo Current version of CMake is:
 cmake --version
 echo.

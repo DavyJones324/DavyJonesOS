@@ -1,4 +1,5 @@
 @echo off
+cd C:\CLI_Tools\LLVM\bin
 @set path=C:\CLI_Tools\LLVM\bin;%path%
 echo Clang Options: clang, clang-apply-replacements, clang-change-namespace, clang-check, clang-cl, clang-cpp, clang-doc,
 echo clang-extdef-mapping, clang-format, clang-include-cleaner, clang-include-fixer, clang-linker-wrapper, clang-move,

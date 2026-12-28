@@ -1,4 +1,5 @@
 @echo off
+cd C:\CLI_Tools\John_the_Ripper\run
 @set path=C:\CLI_Tools\John_the_Ripper\run;%path%
 echo Main Options: base64conv, bitlocker2john, calc_stat, cprepair, dmg2john, genmkvpwd, gpg2john, hccap2john, john,
 echo john-avx, john-avx-non-omp, john-avx2-non-omp, john-sse2, john-sse2-non-omp, john-sse41, john-sse41-non-omp, john-xop,

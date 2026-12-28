@@ -1,4 +1,5 @@
 @echo off
+cd C:\CLI_Tools\MinGW\bin
 @set path=C:\CLI_Tools\MinGW\bin;%path%
 echo MinGW Options: addr2line, ar, as, c++, c++filt, cpp, dlltool, dllwrap, elfedit, envsubst, g++, gcc, gcc-ar, gcc-nm,
 echo gcc-ranlib, gcov, gcov-tool, gdb, gdbserver, gettext, gfortran, gnat, gnatbind, gnatchop, gnatclean, gnatdll, gnatfind,

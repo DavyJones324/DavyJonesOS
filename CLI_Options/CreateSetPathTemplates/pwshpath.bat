@@ -15,6 +15,7 @@ if %errorlevel% == 0 (
     goto menuOptions
 )
 :startPowerShellMainPrompt6
+cd C:\CLI_Tools\PowerShell\6
 @set path=C:\CLI_Tools\PowerShell\6;%path%
 echo Current version of PowerShell is:
 pwsh -v
@@ -23,6 +24,7 @@ echo Options: createdump, pwsh
 echo.
 goto :eof
 :startPowerShellMainPrompt7
+cd C:\CLI_Tools\PowerShell\7
 @set path=C:\CLI_Tools\PowerShell\7;%path%
 echo Current version of PowerShell is:
 pwsh -v

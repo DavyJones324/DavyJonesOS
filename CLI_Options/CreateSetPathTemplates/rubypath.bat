@@ -34,8 +34,10 @@ if "%1"=="18" (
     call :startRubyMainPrompt34
 ) else if "%1"=="35" (
     call :startRubyMainPrompt35
-) else (
+) else if "%1"=="40" (
     call :startRubyMainPrompt40
+) else (
+    call :startRubyMainPrompt41
 )
 :checkAdmin
 net session > nul 2>&1
@@ -45,6 +47,7 @@ if %errorlevel% == 0 (
     goto menuOptions
 )
 :startRubyMainPrompt18
+cd C:\CLI_Tools\Ruby\Ruby18\bin
 @set path=C:\CLI_Tools\Ruby\Ruby18\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby18\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -55,6 +58,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt19
+cd C:\CLI_Tools\Ruby\Ruby19\bin
 @set path=C:\CLI_Tools\Ruby\Ruby19\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby19\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -65,6 +69,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt20
+cd C:\CLI_Tools\Ruby\Ruby20\bin
 @set path=C:\CLI_Tools\Ruby\Ruby20\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby20\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -75,6 +80,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt21
+cd C:\CLI_Tools\Ruby\Ruby21\bin
 @set path=C:\CLI_Tools\Ruby\Ruby21\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby21\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -85,6 +91,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt22
+cd C:\CLI_Tools\Ruby\Ruby22\bin
 @set path=C:\CLI_Tools\Ruby\Ruby22\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby22\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -95,6 +102,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt23
+cd C:\CLI_Tools\Ruby\Ruby23\bin
 @set path=C:\CLI_Tools\Ruby\Ruby23\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby23\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -105,6 +113,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt24
+cd C:\CLI_Tools\Ruby\Ruby24\bin
 @set path=C:\CLI_Tools\Ruby\Ruby24\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby24\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -115,6 +124,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt25
+cd C:\CLI_Tools\Ruby\Ruby25\bin
 @set path=C:\CLI_Tools\Ruby\Ruby25\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby25\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -125,6 +135,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt26
+cd C:\CLI_Tools\Ruby\Ruby26\bin
 @set path=C:\CLI_Tools\Ruby\Ruby26\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby26\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -135,6 +146,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt27
+cd C:\CLI_Tools\Ruby\Ruby27\bin
 @set path=C:\CLI_Tools\Ruby\Ruby27\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby27\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -145,6 +157,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt30
+cd C:\CLI_Tools\Ruby\Ruby30\bin
 @set path=C:\CLI_Tools\Ruby\Ruby30\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby30\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -155,6 +168,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt31
+cd C:\CLI_Tools\Ruby\Ruby31\bin
 @set path=C:\CLI_Tools\Ruby\Ruby31\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby31\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -165,6 +179,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt32
+cd C:\CLI_Tools\Ruby\Ruby32\bin
 @set path=C:\CLI_Tools\Ruby\Ruby32\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby32\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -175,6 +190,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt33
+cd C:\CLI_Tools\Ruby\Ruby33\bin
 @set path=C:\CLI_Tools\Ruby\Ruby33\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby33\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -185,6 +201,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt34
+cd C:\CLI_Tools\Ruby\Ruby34\bin
 @set path=C:\CLI_Tools\Ruby\Ruby34\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby34\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -195,6 +212,7 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt35
+cd C:\CLI_Tools\Ruby\Ruby35\bin
 @set path=C:\CLI_Tools\Ruby\Ruby35\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby35\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
@@ -205,8 +223,20 @@ echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setr
 echo.
 goto :eof
 :startRubyMainPrompt40
+cd C:\CLI_Tools\Ruby\Ruby40\bin
 @set path=C:\CLI_Tools\Ruby\Ruby40\bin;%path%
 set RB_EXE="C:\CLI_Tools\Ruby\Ruby40\bin\ruby.exe"
+set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
+echo Current version of Ruby is:
+ruby -v
+echo.
+echo Options: bundle, erb, gem, irb, racc, rake, rbs, rdoc, ri, ridk, ruby, setrbvars, typeprof
+echo.
+goto :eof
+:startRubyMainPrompt41
+cd C:\CLI_Tools\Ruby\Ruby41\bin
+@set path=C:\CLI_Tools\Ruby\Ruby41\bin;%path%
+set RB_EXE="C:\CLI_Tools\Ruby\Ruby41\bin\ruby.exe"
 set RB_PROGRAM_PATH="C:\CLI_Tools\Ruby\Ruby_Programs
 echo Current version of Ruby is:
 ruby -v
@@ -218,7 +248,7 @@ goto :eof
 Set input=0
 echo Press [ENTER] to activate COMSPEC, or enter the version number you want to start with (Requires manual restart).
 echo.
-echo Version Options: 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, 40
+echo Version Options: 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, 40, 41
 set /P input=%BS%
 if /I %input% EQU 0 goto startComspec
 if /I %input% EQU 18 call :checkAdminRubyPath18
@@ -238,6 +268,7 @@ if /I %input% EQU 33 call :checkAdminRubyPath33
 if /I %input% EQU 34 call :checkAdminRubyPath34
 if /I %input% EQU 35 call :checkAdminRubyPath35
 if /I %input% EQU 40 call :checkAdminRubyPath40
+if /I %input% EQU 41 call :checkAdminRubyPath41
 if /I %input% EQU about goto startAbout
 if /I %input% EQU cls cls&goto startRubyShortcutRedirectManager
 if /I %input% EQU exit goto exitBatchProgram
@@ -642,7 +673,7 @@ powershell -Command ^
 $WshShell = New-Object -ComObject WScript.Shell; ^
 $Shortcut = $WshShell.CreateShortcut('C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold\Ruby_A.lnk'); ^
 $Shortcut.TargetPath = 'CLI_Tools\Ruby\rubypath.bat'; ^
-$Shortcut.Arguments = ''; ^
+$Shortcut.Arguments = '40'; ^
 $Shortcut.WorkingDirectory = '%~dp0'; ^
 $Shortcut.Save(); ^
 $bytes = [System.IO.File]::ReadAllBytes('C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold\Ruby_A.lnk'); ^
@@ -653,11 +684,35 @@ echo The script will now exit.
 echo.
 pause
 goto exitBatchProgram
+:checkAdminRubyPath41
+echo.
+if exist C:\CLI_Tools\Ruby\Ruby41\bin\ruby.exe (
+    goto setRubyShortcutAdminReplacement41
+) else (
+    echo The selected Ruby version does not exist.
+)
+goto :eof
+:setRubyShortcutAdminReplacement41
+powershell -Command ^
+$WshShell = New-Object -ComObject WScript.Shell; ^
+$Shortcut = $WshShell.CreateShortcut('C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold\Ruby_A.lnk'); ^
+$Shortcut.TargetPath = 'CLI_Tools\Ruby\rubypath.bat'; ^
+$Shortcut.Arguments = ''; ^
+$Shortcut.WorkingDirectory = '%~dp0'; ^
+$Shortcut.Save(); ^
+$bytes = [System.IO.File]::ReadAllBytes('C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold\Ruby_A.lnk'); ^
+$bytes[0x15] = $bytes[0x15] -bor 0x20; ^
+[System.IO.File]::WriteAllBytes('C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold\Ruby_A.lnk', $bytes);
+call :startRubyMainPrompt41
+echo The script will now exit.
+echo.
+pause
+goto exitBatchProgram
 :menuOptions
 Set input=0
 echo Press [ENTER] to activate COMSPEC, or enter the version number you want to start with (Requires manual restart).
 echo.
-echo Version Options: 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, 40
+echo Version Options: 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, 40, 41
 set /P input=%BS%
 if /I %input% EQU 0 goto startComspec
 if /I %input% EQU 18 call :checkRubyPath18
@@ -677,6 +732,7 @@ if /I %input% EQU 33 call :checkRubyPath33
 if /I %input% EQU 34 call :checkRubyPath34
 if /I %input% EQU 35 call :checkRubyPath35
 if /I %input% EQU 40 call :checkRubyPath40
+if /I %input% EQU 41 call :checkRubyPath41
 if /I %input% EQU about goto startAbout
 if /I %input% EQU cls cls&goto startRubyShortcutRedirectManager
 if /I %input% EQU exit goto exitBatchProgram
@@ -1033,10 +1089,31 @@ powershell -Command ^
 $WshShell = New-Object -ComObject WScript.Shell; ^
 $Shortcut = $WshShell.CreateShortcut('C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold\Ruby_R.lnk'); ^
 $Shortcut.TargetPath = 'CLI_Tools\Ruby\rubypath.bat'; ^
-$Shortcut.Arguments = ''; ^
+$Shortcut.Arguments = '40'; ^
 $Shortcut.WorkingDirectory = '%~dp0'; ^
 $Shortcut.Save();
 call :startRubyMainPrompt40
+echo The script will now exit.
+echo.
+pause
+goto exitBatchProgram
+:checkRubyPath41
+echo.
+if exist C:\CLI_Tools\Ruby\Ruby41\bin\ruby.exe (
+    goto setRubyShortcutReplacement41
+) else (
+    echo The selected Ruby version does not exist.
+)
+goto :eof
+:setRubyShortcutReplacement41
+powershell -Command ^
+$WshShell = New-Object -ComObject WScript.Shell; ^
+$Shortcut = $WshShell.CreateShortcut('C:\CLI_Tools\Davy_Jones_OS\Remote_Manifold\Ruby_R.lnk'); ^
+$Shortcut.TargetPath = 'CLI_Tools\Ruby\rubypath.bat'; ^
+$Shortcut.Arguments = ''; ^
+$Shortcut.WorkingDirectory = '%~dp0'; ^
+$Shortcut.Save();
+call :startRubyMainPrompt41
 echo The script will now exit.
 echo.
 pause
