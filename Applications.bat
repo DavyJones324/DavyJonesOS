@@ -6573,7 +6573,7 @@ echo  Author/Developer: Yukihiro Matsumoto, et al.
 echo     Software Type: General-Purpose Object-Oriented Programming Language
 echo          Category: Freeware
 echo      License Type: Ruby License
-echo           Website: https://www.ruby-lang.org/en/
+echo           Website: https://www.ruby-lang.org/en/; for Windows: https://rubyinstaller.org/
 echo  Founded/Released: 1995
 echo         Publicity: Public
 echo            Status: Active
@@ -55315,7 +55315,7 @@ echo  Author/Developer: Yukihiro Matsumoto, et al.
 echo     Software Type: General-Purpose Object-Oriented Programming Language
 echo          Category: Freeware
 echo      License Type: Ruby License
-echo           Website: https://www.ruby-lang.org/en/
+echo           Website: https://www.ruby-lang.org/en/; for Windows: https://rubyinstaller.org/
 echo  Founded/Released: 1995
 echo         Publicity: Public
 echo            Status: Active
